@@ -1,0 +1,41 @@
+name: Bug
+description: Something in the app or the engine works wrong.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. …
+        2. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+      description: For a wrong strategy answer or count, name the reference that says what is correct.
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: App version and build
+      description: Settings → About → Version, or the TestFlight build number.
+      placeholder: 0.1.0 (1)
+  - type: input
+    id: device
+    attributes:
+      label: Device and iOS version
+      placeholder: iPhone 17, iOS 26.2 (or Simulator)
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or logs
