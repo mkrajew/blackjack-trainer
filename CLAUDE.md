@@ -6,6 +6,7 @@ Read before working on a feature:
 - [docs/VISION.md](docs/VISION.md) — what the app is and is not
 - [docs/LEARNING.md](docs/LEARNING.md) — learning path, drills, what each screen shows
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — modules, engine, data, build setup
+- [docs/DESIGN.md](docs/DESIGN.md) — visual design: colors, type, spacing, cards, board, haptics, motion
 - [docs/ROADMAP.md](docs/ROADMAP.md) — stages and tasks
 - [docs/DECISIONS.md](docs/DECISIONS.md) — decisions already made and why; do not re-open them without a reason
 
@@ -37,7 +38,7 @@ Target the newest platform conventions; the app must feel native, fast and polis
 
 - **iOS 26 minimum, iPhone only.** Swift 6 language mode with strict concurrency.
 - SwiftUI with native components (`TabView`, `NavigationStack`, sheets, menus, Swift Charts) and the system Liquid Glass look. No custom imitations of system controls.
-- Follow Apple's Human Interface Guidelines. SF Pro with **Dynamic Type** (text styles, no fixed font sizes), SF Symbols, light and dark mode, colors and spacing only from `DesignSystem`.
+- Follow Apple's Human Interface Guidelines. SF Pro with **Dynamic Type** (text styles, no fixed font sizes), SF Symbols, light and dark mode, colors and spacing only from `DesignSystem`, which follows [docs/DESIGN.md](docs/DESIGN.md).
 - Haptics with `sensoryFeedback`, spring animations, respect Reduce Motion.
 - Accessibility: VoiceOver labels, sufficient contrast, hit targets ≥ 44 pt.
 - State with `@Observable`, persistence with SwiftData, tests with Swift Testing.
