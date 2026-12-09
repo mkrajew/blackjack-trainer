@@ -1,0 +1,39 @@
+name: Task
+description: A piece of work for one branch and one pull request.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One task = one branch = one PR. Set the milestone (stage) and an `area:` label after creating the issue.
+        Check [ROADMAP](https://github.com/mkrajew/blackjack-trainer/blob/main/docs/ROADMAP.md) and [DECISIONS](https://github.com/mkrajew/blackjack-trainer/blob/main/docs/DECISIONS.md) first.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What this task achieves and why, in one or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What is in, and what is explicitly out.
+      placeholder: |
+        - …
+        Out of scope: …
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Checkable statements. Strategy or count data needs a named published reference.
+      value: |
+        - [ ] 
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: References, links, open questions.
