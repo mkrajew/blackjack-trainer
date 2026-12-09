@@ -90,7 +90,7 @@ Turns the domain into learning.
 
 ## DesignSystem
 
-Colors (light/dark), typography helpers over Dynamic Type text styles, spacing, `PlayingCardView` (drawn in SwiftUI, scalable, animatable), table felt background, answer buttons, numeric keypad, progress ring, haptic helpers. Includes a component gallery screen with previews.
+Colors (light/dark), typography helpers over Dynamic Type text styles, spacing, `PlayingCardView` (drawn in SwiftUI, scalable, animatable), the drill board background, answer pad, numeric keypad, progress ring, haptic helpers. Includes a component gallery screen with previews. Tokens and component specs: [DESIGN.md](DESIGN.md) (direction chosen in D15).
 
 ## BlackjackTrainer (app)
 

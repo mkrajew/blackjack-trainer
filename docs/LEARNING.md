@@ -74,7 +74,7 @@ Main navigation (tabs): **Learn** (map) · **Practice** · **Voice** (placeholde
 
 ### Chapter 2 — running count
 
-- Felt table, cards appear one by one in the centre; the previous one slides away. **The running count is never shown.**
+- The drill board (see [DESIGN.md](DESIGN.md)), cards appear one by one in the centre; the previous one slides away. **The running count is never shown.**
 - At a **random moment** the cards stop: "What's the running count?" with a custom numeric keypad (±, digits, delete, OK).
 - **Correct:** play continues smoothly. **Wrong:** correct value and a **Review** button showing the strip of all cards with the running count under each, so the user sees where they slipped.
 - Progression: faster pace → groups of 2–4 cards (cancellation) → **full-deck countdown** with a timer (harder variant: one card hidden, guess its group from the final count) → **table view** with dealer and several players at casino pace, question after one or more rounds.
