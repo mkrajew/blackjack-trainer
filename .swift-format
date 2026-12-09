@@ -1,0 +1,24 @@
+{
+  "version" : 1,
+  "lineLength" : 120,
+  "indentation" : {
+    "spaces" : 4
+  },
+  "tabWidth" : 4,
+  "maximumBlankLines" : 1,
+  "respectsExistingLineBreaks" : true,
+  "lineBreakBeforeEachArgument" : false,
+  "multiElementCollectionTrailingCommas" : true,
+  "indentConditionalCompilationBlocks" : false,
+  "rules" : {
+    "AlwaysUseLowerCamelCase" : true,
+    "DoNotUseSemicolons" : true,
+    "FileScopedDeclarationPrivacy" : true,
+    "NeverForceUnwrap" : false,
+    "NeverUseForceTry" : false,
+    "NoBlockComments" : true,
+    "OrderedImports" : true,
+    "UseShorthandTypeNames" : true,
+    "UseTripleSlashForDocumentationComments" : true
+  }
+}

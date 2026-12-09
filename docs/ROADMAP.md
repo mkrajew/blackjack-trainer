@@ -4,14 +4,14 @@ Stages in order. Each stage becomes a GitHub milestone; each bullet becomes one 
 
 ## Stage 0 — Foundation
 
-- `Package.swift` with targets `BlackjackCore`, `TrainingKit`, `DesignSystem`, `BlackjackTrainer` and test targets.
-- `project.yml` (XcodeGen), `xtool.yml`, `codemagic.yaml`, Info.plist; iOS 26, iPhone only, Swift 6.
+- Swift package `BlackjackKit` with targets `BlackjackCore`, `TrainingKit` and test targets.
+- `project.yml` (XcodeGen) with the app and `DesignSystem` targets, `codemagic.yaml`, Info.plist settings; iOS 26, iPhone only, Swift 6. (xtool dropped for now, see D14.)
 - Empty app with the tab bar: Learn, Practice, Voice (placeholder), Stats, Library; settings entry.
 - `Localizable.xcstrings` and asset catalog wired in; app icon placeholder.
 - `.gitignore`, swift-format config, `.claude/settings.json` (allow `swift test`, `swift build`).
 - GitHub Actions: `swift test` + iOS build on PRs.
 - Issue and PR templates, labels, milestones, project board.
-- **Verify:** the user builds in Xcode and runs on Simulator/device; the teammate builds with xtool. Only then continue.
+- **Verify:** the user builds in Xcode and runs on Simulator/device; the teammate installs a Codemagic build through TestFlight. Only then continue.
 - Branch protection on `main`: PR required, CI green required, approvals not required for now.
 
 ## Stage 1 — Visual design

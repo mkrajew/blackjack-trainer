@@ -1,0 +1,25 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "About" : {},
+    "Chapters, lessons and exams will appear here." : {},
+    "Free practice" : {},
+    "Game rules, counting system and haptics will be set here." : {},
+    "Hands-free training" : {},
+    "Learn" : {},
+    "Lessons and charts" : {},
+    "Lessons you have seen, interactive strategy charts and a glossary will appear here." : {},
+    "Library" : {},
+    "No statistics yet" : {},
+    "Practice" : {},
+    "Practice any drill from an unlocked chapter with your own settings." : {},
+    "Settings" : {},
+    "Stats" : {},
+    "Train with the screen locked: cards read aloud, count checks and strategy questions. Coming in a later version." : {},
+    "Version" : {},
+    "Voice" : {},
+    "Your accuracy, answer times and strategy mistakes will appear here after your first session." : {},
+    "Your learning path" : {}
+  },
+  "version" : "1.0"
+}

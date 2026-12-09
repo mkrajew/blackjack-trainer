@@ -40,4 +40,9 @@ Charts and deviation indices are transcribed from a named reference and covered 
 **Why:** free CI minutes (incl. macOS), portfolio. **Consequence:** no secrets in the repo, ever; the voice backend must be protected before the voice stage ships.
 
 ## D13 — Workflow
-One task = one branch = one PR into `main`, CI must be green. Approvals are not required for now; they can be switched on later. The user builds and runs the app; Claude runs only the logic tests (`swift test`).
+One task = one branch = one PR into `main`, CI must be green. Approvals are not required for now; they can be switched on later. The user builds and runs the app; Claude runs only the logic tests (`swift test --package-path BlackjackKit`).
+
+## D14 — Logic in its own package, app as XcodeGen targets, no xtool for now
+Replaces the "all code in SwiftPM targets" part of D3. `BlackjackCore` and `TrainingKit` form the Swift package `BlackjackKit/`; the app and `DesignSystem` are Xcode targets in `App/`, defined in `project.yml`. xtool is not used.
+**Why:** `swift test` builds every target of a package for the host (macOS, Linux), so iOS-only SwiftUI targets in the same package break the logic tests; a separate package keeps `swift test` working everywhere and enforces "logic imports Foundation only". The prototype's history showed that xtool was tried briefly and the teammate built through Codemagic and TestFlight instead; without xtool, app code can be a normal Xcode target (main-bundle strings and assets, one place for build settings).
+**Revisit if** the teammate wants local xtool builds on Windows: the app code would then move into a second package for xtool, with `project.yml` compiling the same files.

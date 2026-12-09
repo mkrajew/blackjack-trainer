@@ -1,0 +1,11 @@
+// Shared build settings for all targets. Referenced from project.yml.
+
+// The App Store bundle ID, registered on the team's paid Apple Developer account.
+BUNDLE_ID_BASE = pl.blackjacktrainer.app
+
+// Empty for the App Store build. A free Personal Team cannot register an ID that another team owns,
+// so set a suffix (for example .dev) in Config/Local.xcconfig.
+BUNDLE_ID_SUFFIX =
+
+// Personal signing settings, not committed. Copy Local.xcconfig.example to Local.xcconfig.
+#include? "Local.xcconfig"
