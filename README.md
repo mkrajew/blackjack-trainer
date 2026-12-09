@@ -20,6 +20,7 @@ iOS app for mastering blackjack: basic strategy, card counting (Hi-Lo and more),
 - [Architecture](docs/ARCHITECTURE.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Decisions](docs/DECISIONS.md)
+- [TestFlight builds](docs/TESTFLIGHT.md)
 
 ## Getting started
 
@@ -41,4 +42,4 @@ Logic tests (no simulator needed, also run on Linux):
 swift test --package-path BlackjackKit
 ```
 
-Layout and build setup: [Architecture](docs/ARCHITECTURE.md#repository-layout).
+Layout and build setup: [Architecture](docs/ARCHITECTURE.md#repository-layout). TestFlight builds through Codemagic: [TestFlight](docs/TESTFLIGHT.md).

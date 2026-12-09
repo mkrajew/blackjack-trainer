@@ -1,0 +1,46 @@
+# Codemagic: signed builds to TestFlight. Setup steps: docs/TESTFLIGHT.md.
+# All credentials live in Codemagic (App Store Connect integration), never in this repo.
+workflows:
+  ios-testflight:
+    name: iOS TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    # No `triggering` section: the workflow runs only when started by hand in Codemagic.
+    integrations:
+      # Name of the App Store Connect API key integration in the team's Codemagic account.
+      app_store_connect: AppsAuthenticator
+    environment:
+      # Same Xcode as the team and GitHub CI. Change all three together.
+      xcode: 27.2
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: pl.blackjacktrainer.app
+    scripts:
+      - name: Install XcodeGen
+        script: brew install xcodegen
+      - name: Generate Xcode project
+        script: xcodegen generate
+      - name: Apply App Store signing profiles
+        script: |
+          xcode-project use-profiles --custom-export-options='{"testFlightInternalTestingOnly": true}'
+      - name: Build signed IPA
+        # PROJECT_BUILD_NUMBER is Codemagic's build counter for this app: it only grows,
+        # so every upload gets a new CFBundleVersion (Info.plist takes it from CURRENT_PROJECT_VERSION).
+        script: |
+          echo "Build number: $PROJECT_BUILD_NUMBER"
+          xcode-project build-ipa \
+            --project BlackjackTrainer.xcodeproj \
+            --scheme BlackjackTrainer \
+            --config Release \
+            --archive-xcargs "CURRENT_PROJECT_VERSION=$PROJECT_BUILD_NUMBER"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM
+    publishing:
+      app_store_connect:
+        auth: integration
+        # Internal testing only: no beta review. Builds reach the internal group below.
+        submit_to_testflight: false
+        beta_groups:
+          - WPAM
