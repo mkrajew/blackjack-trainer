@@ -1,5 +1,7 @@
 # Blackjack Trainer
 
+[![CI](https://github.com/mkrajew/blackjack-trainer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mkrajew/blackjack-trainer/actions/workflows/ci.yml)
+
 iOS app for mastering blackjack: basic strategy, card counting (Hi-Lo and more), adaptive drills and casino table practice. Built with SwiftUI.
 
 > Status: planning done, implementation starting. See the [roadmap](docs/ROADMAP.md).

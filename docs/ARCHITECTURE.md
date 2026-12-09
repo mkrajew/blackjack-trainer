@@ -117,5 +117,8 @@ Moved and refactored from the prototype (WebRTC + OpenAI Realtime, ephemeral tok
 
 ## CI / builds
 
-- GitHub Actions on every PR: `swift test` for `BlackjackKit` on Linux; iOS build of the app with XcodeGen + `xcodebuild` on a macOS runner (public repo — free minutes).
+- GitHub Actions (`.github/workflows/ci.yml`) on every PR into `main` and on pushes to `main`. Two jobs, both required by branch protection:
+  - **Logic tests** (Ubuntu): `swift test` and `swift format lint --strict` for `BlackjackKit` and `App`. Linux proves the package stays Foundation only.
+  - **iOS build** (`xcode-27` runner, Xcode 27.2 like the team): XcodeGen + `xcodebuild build` for the Simulator, unsigned, Swift warnings as errors.
+  Job names are what branch protection requires; rename them only together with the protection rule. Public repo, so the minutes are free.
 - Codemagic: signed builds to TestFlight (same approach as the prototype).
