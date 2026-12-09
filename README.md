@@ -21,17 +21,22 @@ iOS app for mastering blackjack: basic strategy, card counting (Hi-Lo and more),
 
 ## Getting started
 
-Requirements: Xcode 26, [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+Requirements: Xcode 27, [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`). The app targets iOS 26 and iPhone.
+
+1. Personal signing: copy `Config/Local.xcconfig.example` to `Config/Local.xcconfig` and set your team ID. On a free Apple account, keep a bundle ID suffix such as `.dev` (the App Store bundle ID belongs to the paid team).
+2. Generate and open the project:
+
+   ```bash
+   xcodegen generate
+   open BlackjackTrainer.xcodeproj
+   ```
+
+   Run `xcodegen generate` again after changing `project.yml` or `Config/`. Files added in `App/` are picked up by Xcode automatically.
+
+Logic tests (no simulator needed, also run on Linux):
 
 ```bash
-xcodegen generate
-open BlackjackTrainer.xcodeproj
+swift test --package-path BlackjackKit
 ```
 
-Logic tests:
-
-```bash
-swift test
-```
-
-Build setup details land with Stage 0.
+Layout and build setup: [Architecture](docs/ARCHITECTURE.md#repository-layout).

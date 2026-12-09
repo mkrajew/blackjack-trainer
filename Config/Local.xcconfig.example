@@ -1,0 +1,8 @@
+// Personal signing settings. Copy this file to Config/Local.xcconfig (ignored by git) and fill it in.
+// Find your team ID in Xcode: Settings > Accounts > select the team.
+
+DEVELOPMENT_TEAM = ABCDE12345
+
+// Paid account that owns pl.blackjacktrainer.app: leave empty.
+// Free Personal Team: use your own suffix so the bundle ID is free to register.
+BUNDLE_ID_SUFFIX = .dev
