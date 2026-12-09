@@ -26,11 +26,12 @@ English is the base language; every string goes through the String Catalog so Po
 ## D8 — Learning path: five big chapters with adaptive difficulty
 Few big chapters instead of many small levels; difficulty adapts inside a chapter; exam at the end unlocks the next chapter; test-out for users who already know the material; free practice for unlocked content. **Why:** structure and visible progress without a grind of tiny levels. Details in [LEARNING.md](LEARNING.md).
 
-## D9 — Default rules: 6 decks, H17, DAS, late surrender, 3:2, ~75 % penetration
-The most common shoe game. All rules are configurable in settings; each rule set has its own strategy chart. *Proposed default — can still be changed before Stage 2.*
+## D9 — Default rules: 6 decks, S17, DAS, late surrender, 3:2, ~75 % penetration, dealer hole card
+Dealer **stands** on soft 17. **Why S17 rather than H17:** most learning material, strategy charts and the widely published Illustrious 18 / Fab 4 indices are for multi-deck S17; with H17 several indices differ, which would put the app at odds with what users read elsewhere. Late surrender stays so chapter 4 can teach the Fab 4. All rules are configurable in settings; each rule set has its own strategy chart.
+**Later:** a European no-hole-card (ENHC) rule set, common in European casinos, as an extra option in settings — it changes strategy (less doubling/splitting against a dealer ten or ace).
 
-## D10 — True count convention
-True count = running count ÷ decks remaining, decks remaining estimated in half-deck steps; the result is **floored** (rounded down) for betting and index plays. One convention across the whole app. *Proposed — confirm before Stage 2.*
+## D10 — True count convention follows the index reference
+True count = running count ÷ decks remaining; decks remaining are estimated in **half-deck steps**. How the result is rounded (floor vs truncation — they differ for negative counts, which matters for indices at 0 and −1) **must match the convention of the reference the deviation indices come from**. The convention is chosen in Stage 2 together with that reference, used consistently across the whole app, and explained in the true count lesson.
 
 ## D11 — Strategy and indices come from published references
 Charts and deviation indices are transcribed from a named reference and covered by test vectors. Never written from memory.

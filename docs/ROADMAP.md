@@ -23,9 +23,9 @@ Stages in order. Each stage becomes a GitHub milestone; each bullet becomes one 
 ## Stage 2 — BlackjackCore
 
 - Cards, shoe (seeded RNG, penetration, CSM mode), hands, rule set.
-- `CountingSystem` + Hi-Lo from JSON; running count, true count with the agreed rounding.
-- Strategy chart model + default chart (6D, H17, DAS, LS) from a verified reference; `StrategyAdvisor` with compound actions.
-- Deviations (Illustrious 18, Fab 4 for Hi-Lo) from a verified reference.
+- `CountingSystem` + Hi-Lo from JSON; running count, true count (half-deck steps).
+- Strategy chart model + default chart (6D, S17, DAS, LS) from a verified reference; `StrategyAdvisor` with compound actions.
+- Deviations (Illustrious 18, Fab 4 for Hi-Lo) from a verified reference; adopt that reference's true count rounding convention (D10).
 - Dealer play and full round settlement.
 - Test vectors in JSON; full test coverage of the above.
 

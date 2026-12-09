@@ -63,7 +63,7 @@ Pure game domain, deterministic.
       var sideCounts: [SideCount] { get }          // e.g. aces for Hi-Opt II
   }
   ```
-  `Counter` tracks running count; `TrueCount` converts using decks remaining and the rounding convention from DECISIONS.md.
+  `Counter` tracks running count; `TrueCount` converts using decks remaining and a single rounding convention matching the index reference (D10 in DECISIONS.md).
 - `StrategyChart` — per `RuleSet`, from JSON. Cells use compound actions (e.g. `Dh` = double if allowed, else hit; `Ds` = double else stand; `Rh` = surrender else hit; `P`/`Ph` split, split if DAS else hit).
 - `StrategyAdvisor` — resolves the action for a concrete situation (hand, dealer up card, what is allowed right now), plus `Deviation` lookup by counting system and true count.
 - `Round` / `Dealer` — plays a full round (dealing, player actions, dealer play, settlement) for the table mode and simulations.
@@ -71,7 +71,7 @@ Pure game domain, deterministic.
 ### Data and test vectors
 
 - Counting systems, charts and deviations live in JSON under `Sources/BlackjackCore/Resources`. **Every value is verified against a published reference** and that reference is named in the file.
-- `Tests/BlackjackCoreTests` contains **test vectors in JSON**: e.g. `{ "rules": "6D-H17-DAS-LS", "hand": ["T","6"], "dealer": "T", "tc": 0, "expected": "S" }`. They are the shared specification; any implementation must pass them.
+- `Tests/BlackjackCoreTests` contains **test vectors in JSON**: e.g. `{ "rules": "6D-S17-DAS-LS", "hand": ["T","6"], "dealer": "T", "tc": 0, "expected": "S" }`. They are the shared specification; any implementation must pass them.
 
 ## TrainingKit
 
