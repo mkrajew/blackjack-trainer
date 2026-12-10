@@ -1,0 +1,39 @@
+{
+  "id": "hi-lo-illustrious-18-fab-4",
+  "name": "Illustrious 18 and Fab 4",
+  "countingSystem": "hi-lo",
+  "trueCount": "floor",
+  "rules": ["4D-S17", "4D-S17-LS", "4D-S17-DAS", "4D-S17-DAS-LS", "5D-S17", "5D-S17-LS", "5D-S17-DAS", "5D-S17-DAS-LS", "6D-S17", "6D-S17-LS", "6D-S17-DAS", "6D-S17-DAS-LS", "7D-S17", "7D-S17-LS", "7D-S17-DAS", "7D-S17-DAS-LS", "8D-S17", "8D-S17-LS", "8D-S17-DAS", "8D-S17-DAS-LS"],
+  "reference": {
+    "source": "Don Schlesinger, Blackjack Attack: Playing the Pros' Way, 1st ed. (RGE Publishing, 1997), Table 5.1 'The Illustrious 18 and the Fab 4', p. 70; its index column comes from Stanford Wong, Professional Blackjack, Table A4",
+    "url": "https://wizardofodds.com/games/blackjack/card-counting/high-low/",
+    "checked": "2026-12-10",
+    "also": "The same values are in the 3rd edition (p. 62), as reprinted with permission on the Wizard of Odds High-Low page (url), and on bj21.com, 'Blackjack Deviations Chart and Index Plays'. Multi-deck, dealer stands on soft 17. True count convention from the same book, pp. 92 and 171-172: floor. Order is the book's order of value. See D16."
+  },
+  "insurance": { "order": 1, "index": 3 },
+  "plays": [
+    { "order": 2, "hand": "hard 16", "dealer": "T", "index": 0, "atOrAbove": "stand", "below": "hit" },
+    { "order": 3, "hand": "hard 15", "dealer": "T", "index": 4, "atOrAbove": "stand", "below": "hit" },
+    { "order": 4, "hand": "pair T", "dealer": "5", "index": 5, "atOrAbove": "split", "below": "stand" },
+    { "order": 5, "hand": "pair T", "dealer": "6", "index": 4, "atOrAbove": "split", "below": "stand" },
+    { "order": 6, "hand": "hard 10", "dealer": "T", "index": 4, "atOrAbove": "double", "below": "hit" },
+    { "order": 7, "hand": "hard 12", "dealer": "3", "index": 2, "atOrAbove": "stand", "below": "hit" },
+    { "order": 8, "hand": "hard 12", "dealer": "2", "index": 3, "atOrAbove": "stand", "below": "hit" },
+    { "order": 9, "hand": "hard 11", "dealer": "A", "index": 1, "atOrAbove": "double", "below": "hit" },
+    { "order": 10, "hand": "hard 9", "dealer": "2", "index": 1, "atOrAbove": "double", "below": "hit" },
+    { "order": 11, "hand": "hard 10", "dealer": "A", "index": 4, "atOrAbove": "double", "below": "hit" },
+    { "order": 12, "hand": "hard 9", "dealer": "7", "index": 3, "atOrAbove": "double", "below": "hit" },
+    { "order": 13, "hand": "hard 16", "dealer": "9", "index": 5, "atOrAbove": "stand", "below": "hit" },
+    { "order": 14, "hand": "hard 13", "dealer": "2", "index": -1, "atOrAbove": "stand", "below": "hit" },
+    { "order": 15, "hand": "hard 12", "dealer": "4", "index": 0, "atOrAbove": "stand", "below": "hit" },
+    { "order": 16, "hand": "hard 12", "dealer": "5", "index": -2, "atOrAbove": "stand", "below": "hit" },
+    { "order": 17, "hand": "hard 12", "dealer": "6", "index": -1, "atOrAbove": "stand", "below": "hit" },
+    { "order": 18, "hand": "hard 13", "dealer": "3", "index": -2, "atOrAbove": "stand", "below": "hit" }
+  ],
+  "surrenders": [
+    { "order": 1, "hand": "hard 14", "dealer": "T", "index": 3 },
+    { "order": 2, "hand": "hard 15", "dealer": "T", "index": 0 },
+    { "order": 3, "hand": "hard 15", "dealer": "9", "index": 2 },
+    { "order": 4, "hand": "hard 15", "dealer": "A", "index": 1 }
+  ]
+}
