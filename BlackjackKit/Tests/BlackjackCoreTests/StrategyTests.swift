@@ -152,7 +152,7 @@ struct StrategyTests {
     private func validChartJSON() throws -> [String: Any] {
         let url = try #require(
             ResourceBundle.bundle.url(
-                forResource: "4to8D-S17", withExtension: "json", subdirectory: "Resources/Strategy"))
+                forResource: "4to8D-S17", withExtension: "json", subdirectory: "Strategy"))
         return try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
     }
 }

@@ -65,3 +65,13 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             SWIFT_TREAT_WARNINGS_AS_ERRORS=YES \
             | xcbeautify --renderer github-actions
+
+      # The build above is unsigned, but builds in Xcode sign every bundle. Sign the built bundles and frameworks the
+      # same way ("Sign to Run Locally"), so a bundle that cannot be signed fails here and not on a teammate's Mac.
+      - name: Check that the built bundles can be signed
+        run: |
+          shopt -s nullglob
+          for item in build/DerivedData/Build/Products/Debug-iphonesimulator/*.{bundle,framework}; do
+            echo "Signing $item"
+            codesign --force --sign - --timestamp=none "$item"
+          done
