@@ -1,19 +1,36 @@
+import BlackjackCore
 import DesignSystem
 import SwiftUI
 
-/// Settings sheet: game rules, counting system, penetration, haptics. Placeholder until Stage 4.
+/// Settings sheet: game rules, counting system and haptics, then the design system gallery and the version.
 struct SettingsView: View {
+    @Environment(AppSettings.self) private var settings
     @Environment(\.dismiss) private var dismiss
 
+    private let countingSystems = (try? CountingSystem.builtIn()) ?? []
+
     var body: some View {
+        @Bindable var settings = settings
         NavigationStack {
             Form {
+                GameRulesSection(rules: $settings.rules)
                 Section {
-                    Label(
-                        "Game rules, counting system and haptics will be set here.",
-                        systemImage: "slider.horizontal.3"
-                    )
-                    .foregroundStyle(.secondary)
+                    Picker("Counting system", selection: $settings.countingSystemID) {
+                        ForEach(countingSystems, id: \.id) { system in
+                            Text(verbatim: system.name).tag(system.id)
+                        }
+                    }
+                } header: {
+                    Text("Counting")
+                } footer: {
+                    Text("More counting systems will come in a later version.")
+                        .foregroundStyle(Palette.textSecondary)
+                }
+                Section {
+                    Toggle("Haptics", isOn: $settings.hapticsEnabled)
+                } footer: {
+                    Text("Taps you feel for right and wrong answers, count checks and keypad keys.")
+                        .foregroundStyle(Palette.textSecondary)
                 }
                 Section("Developer") {
                     NavigationLink {
@@ -39,6 +56,76 @@ struct SettingsView: View {
     }
 }
 
+/// The table rules of D9, each one changeable, with a way back to the defaults.
+private struct GameRulesSection: View {
+    @Binding var rules: RuleSet
+
+    private static let deckCounts = [1, 2, 4, 6, 8]
+    /// Rule keys (`RuleSet.strategyKey`) that a shipped basic strategy chart covers.
+    private static let chartedRules = Set(((try? StrategyChart.builtIn()) ?? []).flatMap(\.rules))
+
+    var body: some View {
+        Section {
+            Picker("Decks", selection: $rules.decks) {
+                ForEach(Self.deckCounts, id: \.self) { decks in
+                    Text(decks, format: .number).tag(decks)
+                }
+            }
+            Picker("Dealer on soft 17", selection: $rules.dealerHitsSoft17) {
+                Text("Stands", comment: "Dealer on soft 17: the dealer stands").tag(false)
+                Text("Hits", comment: "Dealer on soft 17: the dealer takes another card").tag(true)
+            }
+            Toggle("Double after split", isOn: $rules.doubleAfterSplit)
+            Toggle("Late surrender", isOn: lateSurrender)
+            Picker("Blackjack pays", selection: $rules.blackjackPayout) {
+                Text(verbatim: "3:2").tag(RuleSet.BlackjackPayout.threeToTwo)
+                Text(verbatim: "6:5").tag(RuleSet.BlackjackPayout.sixToFive)
+            }
+            Stepper(value: penetrationPercent, in: 50...90, step: 5) {
+                LabeledContent("Penetration") {
+                    Text(rules.penetration, format: .percent.precision(.fractionLength(0)))
+                        .monospacedDigit()
+                }
+            }
+            Button("Restore defaults") {
+                rules = .standard
+            }
+            .disabled(rules == .standard)
+        } header: {
+            Text("Game rules")
+        } footer: {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                if !Self.chartedRules.contains(rules.strategyKey) {
+                    Label {
+                        Text("No basic strategy chart covers these rules yet, so strategy drills cannot use them.")
+                    } icon: {
+                        Image(systemName: "exclamationmark.triangle")
+                    }
+                }
+                Text("Penetration is how much of the shoe is dealt before it is shuffled.")
+            }
+            .foregroundStyle(Palette.textSecondary)
+        }
+    }
+
+    private var lateSurrender: Binding<Bool> {
+        Binding {
+            rules.surrender == .late
+        } set: { isOn in
+            rules.surrender = isOn ? .late : .none
+        }
+    }
+
+    /// Penetration in whole percent, so steps of 5 land on exact values (0.75, not 0.7500000000000002).
+    private var penetrationPercent: Binding<Int> {
+        Binding {
+            Int((rules.penetration * 100).rounded())
+        } set: { percent in
+            rules.penetration = Double(percent) / 100
+        }
+    }
+}
+
 extension Bundle {
     /// Marketing version and build number, for example "0.1.0 (1)". Not localized: it is a version string.
     fileprivate var appVersion: String {
@@ -48,6 +135,16 @@ extension Bundle {
     }
 }
 
-#Preview {
+#Preview("Default rules") {
     SettingsView()
+        .environment(AppSettings.preview)
+}
+
+#Preview("Rules without a chart, dark") {
+    let settings = AppSettings.preview
+    settings.rules.decks = 2
+    settings.rules.dealerHitsSoft17 = true
+    return SettingsView()
+        .environment(settings)
+        .preferredColorScheme(.dark)
 }

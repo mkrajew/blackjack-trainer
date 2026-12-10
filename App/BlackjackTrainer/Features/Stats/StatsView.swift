@@ -19,4 +19,5 @@ struct StatsView: View {
 
 #Preview {
     StatsView()
+        .environment(AppSettings.preview)
 }
