@@ -12,11 +12,36 @@
         }
       }
     },
+    "%@ against %@: %@, %lld of %lld wrong" : {
+      "comment" : "VoiceOver label of a strategy heatmap cell, e.g. 'Hard 16 against 10: stand, 3 of 10 wrong'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ against %2$@: %3$@, %4$lld of %5$lld wrong"
+          }
+        }
+      }
+    },
+    "%@ against %@: %@, not practised yet" : {
+      "comment" : "VoiceOver label of a strategy heatmap cell never asked, e.g. 'Hard 16 against 10: stand, not practised yet'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ against %2$@: %3$@, not practised yet"
+          }
+        }
+      }
+    },
     "%@ of %@" : {
       "comment" : "VoiceOver name of a playing card: the rank, then the suit, e.g. Ace of spades"
     },
     "Ace" : {
       "comment" : "Card rank for VoiceOver"
+    },
+    "Always right" : {
+      "comment" : "Strategy heatmap legend: a hand never answered wrong"
     },
     "Change sign" : {
       "comment" : "Count keypad key that switches the count between plus and minus"
@@ -63,14 +88,23 @@
     "Nine" : {
       "comment" : "Card rank for VoiceOver"
     },
+    "Not practised" : {
+      "comment" : "Strategy heatmap legend: a hand never asked in the flashcards"
+    },
     "OK" : {
       "comment" : "Count keypad button that submits the count"
+    },
+    "Often wrong" : {
+      "comment" : "Strategy heatmap legend: a hand answered wrong most often"
     },
     "Pause" : {
       "comment" : "Drill board button that pauses the drill"
     },
     "Queen" : {
       "comment" : "Card rank for VoiceOver"
+    },
+    "Rarely wrong" : {
+      "comment" : "Strategy heatmap legend: a hand answered wrong now and then"
     },
     "Resume" : {
       "comment" : "Drill board button that continues a paused drill"
@@ -80,6 +114,9 @@
     },
     "Six" : {
       "comment" : "Card rank for VoiceOver"
+    },
+    "Sometimes wrong" : {
+      "comment" : "Strategy heatmap legend: a hand answered wrong fairly often"
     },
     "Split" : {
       "comment" : "Answer button: split a pair into two hands"

@@ -465,6 +465,12 @@ struct ChartFragmentPage: View {
 
                 StrategyChartLegend(ActionTag.Action.allCases)
                     .gallerySection("Every chart letter")
+
+                VStack(alignment: .leading, spacing: Spacing.m) {
+                    StrategyHeatmapView.sample
+                    StrategyHeatmapLegend()
+                }
+                .gallerySection("Mistake heatmap, hard 12 to 16")
             }
             .padding(Spacing.m)
         }
