@@ -17,4 +17,5 @@ struct LibraryView: View {
 
 #Preview {
     LibraryView()
+        .environment(AppSettings.preview)
 }

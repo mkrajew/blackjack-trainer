@@ -19,4 +19,5 @@ struct VoiceView: View {
 
 #Preview {
     VoiceView()
+        .environment(AppSettings.preview)
 }

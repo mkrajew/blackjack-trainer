@@ -36,4 +36,5 @@ struct RootView: View {
 
 #Preview {
     RootView()
+        .environment(AppSettings.preview)
 }

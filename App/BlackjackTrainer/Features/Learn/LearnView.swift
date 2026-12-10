@@ -17,4 +17,5 @@ struct LearnView: View {
 
 #Preview {
     LearnView()
+        .environment(AppSettings.preview)
 }
