@@ -128,17 +128,21 @@ extension CountingSystem {
         case notFound(String)
     }
 
-    private static let folder = "Resources/CountingSystems"
+    private static let folder = "CountingSystems"
 
     /// Every system shipped in the package, sorted by name.
     public static func builtIn() throws -> [CountingSystem] {
-        let urls = Bundle.module.urls(forResourcesWithExtension: "json", subdirectory: folder) ?? []
-        return try urls.map { try CountingSystem(jsonData: Data(contentsOf: $0)) }.sorted { $0.name < $1.name }
+        try ResourceBundle.jsonFiles(in: folder).map { try CountingSystem(jsonData: Data(contentsOf: $0)) }.sorted {
+            $0.name < $1.name
+        }
     }
 
     /// The shipped system with this id (its file name without `.json`).
     public static func builtIn(id: String) throws -> CountingSystem {
-        guard let url = Bundle.module.url(forResource: id, withExtension: "json", subdirectory: folder) else {
+        guard
+            let url = ResourceBundle.bundle.url(
+                forResource: id, withExtension: "json", subdirectory: "Resources/\(folder)")
+        else {
             throw LoadError.notFound(id)
         }
         return try CountingSystem(jsonData: Data(contentsOf: url))
