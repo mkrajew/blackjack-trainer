@@ -31,7 +31,7 @@ extension RandomNumberGenerator {
     ///
     /// The standard library's `next(upperBound:)` does not promise the same algorithm across Swift versions, so
     /// shuffles use this one (Lemire's multiply-and-reject method) to stay reproducible.
-    mutating func uniform(below bound: Int) -> Int {
+    public mutating func uniform(below bound: Int) -> Int {
         precondition(bound > 0, "bound must be positive")
         let range = UInt64(bound)
         let threshold = (0 &- range) % range
@@ -44,7 +44,7 @@ extension RandomNumberGenerator {
 
 extension MutableCollection where Self: RandomAccessCollection {
     /// Fisher–Yates shuffle that gives the same order for the same generator state on every platform.
-    mutating func reproducibleShuffle(using generator: inout some RandomNumberGenerator) {
+    public mutating func reproducibleShuffle(using generator: inout some RandomNumberGenerator) {
         guard count > 1 else { return }
         var last = index(before: endIndex)
         while last > startIndex {
