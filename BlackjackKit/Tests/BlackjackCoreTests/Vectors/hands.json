@@ -1,0 +1,29 @@
+{
+  "description": "Hand totals. Cards are rank codes; suits do not matter. Checked by hand against the rule: aces count 1, one ace counts 11 when that does not bust the hand.",
+  "vectors": [
+    { "cards": [], "total": 0, "soft": false, "pair": false, "blackjack": false, "busted": false },
+    { "cards": ["5", "6"], "total": 11, "soft": false, "pair": false, "blackjack": false, "busted": false },
+    { "cards": ["T", "5"], "total": 15, "soft": false, "pair": false, "blackjack": false, "busted": false },
+    { "cards": ["8", "8"], "total": 16, "soft": false, "pair": true, "pairRank": "8", "blackjack": false, "busted": false },
+    { "cards": ["9", "9"], "total": 18, "soft": false, "pair": true, "pairRank": "9", "blackjack": false, "busted": false },
+    { "cards": ["T", "J"], "total": 20, "soft": false, "pair": true, "pairRank": "T", "blackjack": false, "busted": false },
+    { "cards": ["K", "Q"], "total": 20, "soft": false, "pair": true, "pairRank": "T", "blackjack": false, "busted": false },
+    { "cards": ["A", "A"], "total": 12, "soft": true, "pair": true, "pairRank": "A", "blackjack": false, "busted": false },
+    { "cards": ["A", "5"], "total": 16, "soft": true, "pair": false, "blackjack": false, "busted": false },
+    { "cards": ["A", "6"], "total": 17, "soft": true, "pair": false, "blackjack": false, "busted": false },
+    { "cards": ["A", "T"], "total": 21, "soft": true, "pair": false, "blackjack": true, "busted": false },
+    { "cards": ["K", "A"], "total": 21, "soft": true, "pair": false, "blackjack": true, "busted": false },
+    { "cards": ["A", "T"], "fromSplit": true, "total": 21, "soft": true, "pair": false, "blackjack": false, "busted": false },
+    { "cards": ["A", "5", "A"], "total": 17, "soft": true, "pair": false, "blackjack": false, "busted": false },
+    { "cards": ["A", "6", "5"], "total": 12, "soft": false, "pair": false, "blackjack": false, "busted": false },
+    { "cards": ["A", "6", "T"], "total": 17, "soft": false, "pair": false, "blackjack": false, "busted": false },
+    { "cards": ["A", "A", "9"], "total": 21, "soft": true, "pair": false, "blackjack": false, "busted": false },
+    { "cards": ["A", "9", "A"], "total": 21, "soft": true, "pair": false, "blackjack": false, "busted": false },
+    { "cards": ["A", "A", "A", "A"], "total": 14, "soft": true, "pair": false, "blackjack": false, "busted": false },
+    { "cards": ["A", "5", "5", "T"], "total": 21, "soft": false, "pair": false, "blackjack": false, "busted": false },
+    { "cards": ["K", "Q", "A"], "total": 21, "soft": false, "pair": false, "blackjack": false, "busted": false },
+    { "cards": ["7", "7", "7"], "total": 21, "soft": false, "pair": false, "blackjack": false, "busted": false },
+    { "cards": ["T", "6", "9"], "total": 25, "soft": false, "pair": false, "blackjack": false, "busted": true },
+    { "cards": ["A", "T", "T", "T"], "total": 31, "soft": false, "pair": false, "blackjack": false, "busted": true }
+  ]
+}

@@ -19,7 +19,12 @@ let package = Package(
     targets: [
         .target(name: "BlackjackCore", swiftSettings: swiftSettings),
         .target(name: "TrainingKit", dependencies: ["BlackjackCore"], swiftSettings: swiftSettings),
-        .testTarget(name: "BlackjackCoreTests", dependencies: ["BlackjackCore"], swiftSettings: swiftSettings),
+        .testTarget(
+            name: "BlackjackCoreTests",
+            dependencies: ["BlackjackCore"],
+            resources: [.copy("Vectors")],
+            swiftSettings: swiftSettings
+        ),
         .testTarget(name: "TrainingKitTests", dependencies: ["TrainingKit"], swiftSettings: swiftSettings),
     ]
 )
