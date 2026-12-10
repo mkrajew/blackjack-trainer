@@ -1788,6 +1788,28 @@
         }
       }
     },
+    "lesson.strategy-chart.reading.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A second letter is a backup. **Rh** means surrender, but hit if you cannot. **Ds** means double, but stand if you cannot."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.reading.text3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Ph** means split only if the table lets you double after splitting. If it does not, splitting is not worth it, so hit."
+          }
+        }
+      }
+    },
     "lesson.strategy-chart.reading.title" : {
       "extractionState" : "manual",
       "localizations" : {

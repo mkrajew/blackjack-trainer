@@ -99,7 +99,9 @@
           "blocks": [
             {"type": "text", "text": "lesson.strategy-chart.reading.text1"},
             {"type": "image", "image": "strategyChart", "rows": ["hard:15", "hard:16", "hard:17"]},
-            {"type": "image", "image": "chartLegend"}
+            {"type": "image", "image": "chartLegend"},
+            {"type": "text", "text": "lesson.strategy-chart.reading.text2"},
+            {"type": "text", "text": "lesson.strategy-chart.reading.text3"}
           ]
         },
         {
