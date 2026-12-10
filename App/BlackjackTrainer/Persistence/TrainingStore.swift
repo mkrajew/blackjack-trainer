@@ -4,7 +4,7 @@ import SwiftData
 import TrainingKit
 
 /// The user's training record: every finished session with its answers, exam results, and the learner's state
-/// (mastery, highest levels, passed exams, each drill's adaptive level).
+/// (mastery, highest levels, passed exams, seen lessons, each drill's adaptive level).
 ///
 /// The app creates one at its root and puts it in the environment. Screens record a finished session with
 /// ``record(_:exam:finishedAt:)`` and read ``progress`` and ``adaptiveState(for:)`` to start the next one, so the
@@ -74,6 +74,21 @@ final class TrainingStore {
         }
         progress = newProgress
         adaptiveStates = newStates
+    }
+
+    /// Remembers that the user has read a lesson to the end.
+    func markLessonSeen(_ id: String) throws {
+        guard !progress.seenLessons.contains(id) else { return }
+        var newProgress = progress
+        newProgress.seenLessons.insert(id)
+        do {
+            try saveState(progress: newProgress, adaptiveStates: adaptiveStates)
+            try context.save()
+        } catch {
+            context.rollback()
+            throw error
+        }
+        progress = newProgress
     }
 
     /// The latest `limit` answers of these drills, oldest first: what `Curriculum.needsReview` and

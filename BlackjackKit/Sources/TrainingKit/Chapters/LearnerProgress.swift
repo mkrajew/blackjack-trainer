@@ -9,15 +9,28 @@ public struct LearnerProgress: Hashable, Sendable, Codable {
     public var highestLevels: [DrillKind: Int]
     /// Chapter ids of passed exams, with the date of the first pass.
     public var passedExams: [String: Date]
+    /// Ids of the lessons the user has read to the end.
+    public var seenLessons: Set<String>
 
     public init(
         mastery: MasteryBook = MasteryBook(),
         highestLevels: [DrillKind: Int] = [:],
-        passedExams: [String: Date] = [:]
+        passedExams: [String: Date] = [:],
+        seenLessons: Set<String> = []
     ) {
         self.mastery = mastery
         self.highestLevels = highestLevels
         self.passedExams = passedExams
+        self.seenLessons = seenLessons
+    }
+
+    /// Progress stored by an earlier version has no `seenLessons`.
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        mastery = try container.decode(MasteryBook.self, forKey: .mastery)
+        highestLevels = try container.decode([DrillKind: Int].self, forKey: .highestLevels)
+        passedExams = try container.decode([String: Date].self, forKey: .passedExams)
+        seenLessons = try container.decodeIfPresent(Set<String>.self, forKey: .seenLessons) ?? []
     }
 
     /// Adds a finished session: its answers go into the mastery book and, for an adaptive session, its levels

@@ -1,53 +1,1579 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ against %@: %@" : {
+      "comment" : "VoiceOver label of a strategy chart cell: the hand, the dealer's card, the play"
+    },
+    "%lld of %lld cards" : {
+      "comment" : "Running count demo: cards turned so far, of the whole deck"
+    },
     "About" : {},
+    "Add %@" : {
+      "comment" : "VoiceOver label of a button that adds a card of this rank to a hand"
+    },
     "All your training history and levels will be deleted. This cannot be undone." : {},
+    "Blackjack" : {},
     "Blackjack pays" : {},
+    "Bust: %lld" : {
+      "comment" : "A hand over 21, with its total"
+    },
+    "Card %lld of %lld" : {
+      "comment" : "VoiceOver label of the lesson's page dots"
+    },
     "Chapters, lessons and exams will appear here." : {},
+    "Clear" : {},
+    "Close" : {},
+    "Continue" : {},
     "Counting" : {},
     "Counting system" : {},
+    "Dealer" : {},
     "Dealer on soft 17" : {},
     "Decks" : {},
     "Deletes every session, answer, exam result and level. Your settings stay." : {},
     "Design system" : {},
     "Developer" : {},
+    "Done" : {},
     "Double after split" : {},
     "Free practice" : {},
     "Game rules" : {},
     "Hands-free training" : {},
     "Haptics" : {},
+    "Hard %lld" : {
+      "comment" : "A hard hand total"
+    },
     "Hits" : {
       "comment" : "Dealer on soft 17: the dealer takes another card"
     },
     "Late surrender" : {},
     "Learn" : {},
+    "lesson.hi-lo-values.balance.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A deck has as many low cards as high cards: twenty of each. Count a whole deck without a mistake and you end at 0."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.balance.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That makes a good test: deal yourself a deck, count it, and see where you land."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.balance.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A full deck is zero"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.check.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cards from 2 to 6 count +1."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.check.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+1"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.check.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.check.option3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "−1"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.check.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What is this card worth in Hi-Lo?"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.check.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quick check"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.meaning.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each of these adds 1."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.meaning.caption2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each of these takes 1 away."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.meaning.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A low card leaving the shoe is good for you: the rest is richer in high cards. So it counts **+1**."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.meaning.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A ten or an ace leaving is bad for you, so it counts **−1**."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.meaning.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What the signs mean"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.pairs.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+1 and −1 cancel out."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.pairs.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The 8 is worth 0 and the ace −1."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.pairs.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+1"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.pairs.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.pairs.option3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "−1"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.pairs.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What do an 8 and an ace add up to?"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.pairs.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A low card and a high card together make zero. Spotting these pairs saves you work."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.pairs.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pairs that cancel"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.summary.point1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2, 3, 4, 5, 6: +1."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.summary.point2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7, 8, 9: 0."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.summary.point3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10, jack, queen, king, ace: −1."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.summary.point4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A low card and a high card cancel out."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.summary.point5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A full deck adds up to 0."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.summary.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheat sheet"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi-Lo card values"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.values.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Hi-Lo** gives every card one of three values."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.values.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Three groups"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.why.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The cards already dealt cannot come out again until the shuffle. When many tens and aces are still left, the odds move in your favor."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.why.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Counting is a simple way to keep track of what is left. You do not need to remember single cards."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.why.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Why count at all"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.choices.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Hit**: take another card.\n**Stand**: keep your hand."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.choices.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Double**: double your bet and take exactly one more card."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.choices.text3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Split**: turn a pair into two hands, each with its own bet."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.choices.text4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Surrender**: give up your first two cards and get half your bet back."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.choices.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your choices"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.deal.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After you bet, you get two cards face up. The dealer gets one face up and one face down."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.deal.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When the dealer shows an ace or a ten-value card, they first check the hidden card for blackjack."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.deal.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The deal"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.dealer.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It is a soft 17, and at the standard table the dealer stands on every 17."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.dealer.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer takes a card"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.dealer.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer stands"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.dealer.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer has an ace and a six. What happens?"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.dealer.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer draws until reaching 17 or more, then stops. At this app's standard table the dealer also stands on a soft 17."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.dealer.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer has no choice"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.goal.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An ace and a ten-value card as your first two cards are a blackjack, the best hand there is."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.goal.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You play against the dealer, not the other players. Win by finishing closer to 21 than the dealer, without going over."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.goal.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beat the dealer"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.summary.point1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get closer to 21 than the dealer without going over."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.summary.point2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jack, queen and king count 10. An ace counts 1 or 11."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.summary.point3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A soft hand has an ace counted as 11."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.summary.point4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your options: hit, stand, double, split, surrender."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.summary.point5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer draws to 16 and stands on 17."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.summary.point6" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blackjack pays 3 to 2. A tie is a push."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.summary.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheat sheet"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rules of the game"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.values.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cards 2 to 10 count as their number. Jacks, queens and kings count 10. An ace counts 1 or 11, whichever is better for you."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.values.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A hand with an ace counted as 11 is **soft**: one more card cannot bust it. Any other hand is **hard**."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.values.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What the cards are worth"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.winning.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A blackjack pays 3 to 2, so a bet of 10 wins 15."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.winning.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.winning.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "15"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.winning.option3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "20"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.winning.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You bet 10 and get a blackjack. The dealer does not. How much do you win?"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.winning.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go over 21 and you **bust**: you lose at once, even if the dealer busts later."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.winning.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otherwise the higher total wins. A tie is a **push**: you keep your bet. A blackjack pays 3 to 2."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.winning.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who wins"
+          }
+        }
+      }
+    },
+    "lesson.running-count.every.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+1, −1, +1, +1 and 0 add up to +2."
+          }
+        }
+      }
+    },
+    "lesson.running-count.every.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+1"
+          }
+        }
+      }
+    },
+    "lesson.running-count.every.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+2"
+          }
+        }
+      }
+    },
+    "lesson.running-count.every.option3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+3"
+          }
+        }
+      }
+    },
+    "lesson.running-count.every.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The count is 0. You see 4, queen, 6, 2 and 8. What is it now?"
+          }
+        }
+      }
+    },
+    "lesson.running-count.every.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your cards, other players' cards and the dealer's cards all count. Count the dealer's hidden card when it is turned over."
+          }
+        }
+      }
+    },
+    "lesson.running-count.every.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Count every card you see"
+          }
+        }
+      }
+    },
+    "lesson.running-count.example.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch the count change as each card appears."
+          }
+        }
+      }
+    },
+    "lesson.running-count.example.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Card by card"
+          }
+        }
+      }
+    },
+    "lesson.running-count.groups.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The 6 and the jack cancel. Only the 3 is left: +1."
+          }
+        }
+      }
+    },
+    "lesson.running-count.groups.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At a real table several cards appear at once. First cross out pairs that cancel, then add what is left."
+          }
+        }
+      }
+    },
+    "lesson.running-count.groups.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read cards in groups"
+          }
+        }
+      }
+    },
+    "lesson.running-count.shuffle.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After a shuffle nothing has been dealt yet, so the count is 0."
+          }
+        }
+      }
+    },
+    "lesson.running-count.shuffle.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+7"
+          }
+        }
+      }
+    },
+    "lesson.running-count.shuffle.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0"
+          }
+        }
+      }
+    },
+    "lesson.running-count.shuffle.option3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "−7"
+          }
+        }
+      }
+    },
+    "lesson.running-count.shuffle.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The count is +7 and the dealer shuffles. What is the count now?"
+          }
+        }
+      }
+    },
+    "lesson.running-count.shuffle.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When the dealer shuffles, every card is back in play. Start again from 0."
+          }
+        }
+      }
+    },
+    "lesson.running-count.shuffle.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A shuffle resets it"
+          }
+        }
+      }
+    },
+    "lesson.running-count.summary.point1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start at 0 after every shuffle."
+          }
+        }
+      }
+    },
+    "lesson.running-count.summary.point2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add the value of every card you see."
+          }
+        }
+      }
+    },
+    "lesson.running-count.summary.point3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel low and high cards in pairs."
+          }
+        }
+      }
+    },
+    "lesson.running-count.summary.point4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep one number in your head, not the cards."
+          }
+        }
+      }
+    },
+    "lesson.running-count.summary.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheat sheet"
+          }
+        }
+      }
+    },
+    "lesson.running-count.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The running count"
+          }
+        }
+      }
+    },
+    "lesson.running-count.try.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn the cards one at a time and watch each one move the count."
+          }
+        }
+      }
+    },
+    "lesson.running-count.try.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your turn"
+          }
+        }
+      }
+    },
+    "lesson.running-count.what.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The **running count** is the sum of the Hi-Lo values of every card you have seen since the shuffle. It starts at 0."
+          }
+        }
+      }
+    },
+    "lesson.running-count.what.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each new card moves it up, down, or leaves it where it is."
+          }
+        }
+      }
+    },
+    "lesson.running-count.what.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One number to remember"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.hard.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer is likely to bust with a 6 showing, so you stand and let it happen."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.hard.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hit"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.hard.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stand"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.hard.option3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surrender"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.hard.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have a hard 16 and the dealer shows a 6. What do you do?"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.hard.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With 17 or more, always stand. With 8 or less, always hit."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.hard.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With 13 to 16, stand when the dealer shows 2 to 6: the dealer is likely to bust. With 12, stand only against 4 to 6."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.hard.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hard hands"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.pairs.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pair of eights is always split. As one hand it is a 16, one of the worst totals."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.pairs.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stand"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.pairs.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Split"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.pairs.option3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surrender"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.pairs.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have two eights and the dealer shows a 10. What do you do?"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.pairs.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Always split aces and eights. Never split tens or fives: a pair of tens is already 20, and a pair of fives plays like a 10."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.pairs.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pairs"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.reading.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find your hand on the left and the dealer's card at the top. Where they meet is your play."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.reading.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rows and columns"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.soft.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A soft hand cannot bust with one more card, so you can be bolder: hit more often, and double against the dealer's weak cards."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.soft.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With soft 19 or more, stand."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.soft.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soft hands"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.summary.point1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hard 17 or more: stand. Hard 8 or less: hit."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.summary.point2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hard 13–16: stand against 2–6, otherwise hit or surrender."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.summary.point3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hard 11: double against 2–10. Hard 10: double against 2–9."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.summary.point4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soft 19 or more: stand."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.summary.point5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Always split aces and eights. Never split tens or fives."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.summary.point6" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surrender 16 against 9, 10 or ace, and 15 against 10."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.summary.point7" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Never take insurance."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.summary.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheat sheet"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.surrender.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A few hands lose so often that giving back half your bet is the cheaper choice: 16 against 9, 10 or ace, and 15 against 10."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.surrender.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If the table does not offer surrender, hit instead."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.surrender.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When to give up"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading the strategy chart"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.why.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your hand: hard 16. What you should do depends on what the dealer shows."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.why.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Basic strategy** is the best way to play each hand when you do not count cards. It looks at two things: your hand and the dealer's face-up card."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.why.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every hand has a best play"
+          }
+        }
+      }
+    },
     "Lessons and charts" : {},
     "Lessons you have seen, interactive strategy charts and a glossary will appear here." : {},
     "Library" : {},
     "More counting systems will come in a later version." : {},
+    "Next card" : {},
     "No basic strategy chart covers these rules yet, so strategy drills cannot use them." : {},
     "No statistics yet" : {},
     "Nothing was deleted. Try again later." : {},
     "OK" : {},
     "Penetration" : {},
     "Penetration is how much of the shoe is dealt before it is shuffled." : {},
+    "Play again" : {
+      "comment" : "Replays a lesson animation"
+    },
     "Practice" : {},
     "Practice any drill from an unlocked chapter with your own settings." : {},
     "Progress could not be reset" : {},
     "Reset progress" : {},
     "Reset progress?" : {},
     "Restore defaults" : {},
+    "Right answer" : {},
+    "Running count: %@" : {
+      "comment" : "The running count, signed, e.g. +2"
+    },
     "Settings" : {},
+    "Soft %lld" : {
+      "comment" : "A soft hand total"
+    },
     "Stands" : {
       "comment" : "Dealer on soft 17: the dealer stands"
     },
+    "Start over" : {},
     "Stats" : {},
+    "Tap a card to add it" : {},
     "Taps you feel for right and wrong answers, count checks and keypad keys." : {},
     "Train with the screen locked: cards read aloud, count checks and strategy questions. Coming in a later version." : {},
     "Version" : {},
     "Voice" : {},
+    "You" : {
+      "comment" : "The player's side of the table; also the column of the player's hands in a chart"
+    },
     "Your accuracy, answer times and strategy mistakes will appear here after your first session." : {},
+    "Your answer, not right" : {},
     "Your learning path" : {}
   },
   "version" : "1.0"
