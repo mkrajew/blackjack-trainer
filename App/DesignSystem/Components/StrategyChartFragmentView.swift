@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// A few rows of the basic strategy chart. The feedback panel shows it with one cell highlighted after a wrong
-/// flashcard answer (docs/DESIGN.md, Feedback panel); lessons show it without a highlight.
+/// Rows of the basic strategy chart. The feedback panel shows a few with one cell highlighted after a wrong
+/// flashcard answer (docs/DESIGN.md, Feedback panel); lessons show them without a highlight; the Library shows a
+/// whole part of the chart with cells to tap.
 ///
 /// Cells show the plain chart letters in the action tints (D17: the app maps the engine's chart codes to
 /// ``ActionTag/Action``). The highlighted cell is bold and scaled 1.12 with a 2 pt `background` gap and a 2 pt
@@ -38,15 +39,21 @@ public struct StrategyChartFragmentView: View {
     let rows: [Row]
     let highlightedRow: Int?
     let highlightedColumn: Int?
+    let onSelect: ((_ row: Int, _ column: Int) -> Void)?
 
     /// - Parameters:
     ///   - highlightedRow: Index in `rows` of the hand's row.
     ///   - highlightedColumn: Index in `columns` of the dealer's card.
-    public init(columns: [Column], rows: [Row], highlightedRow: Int? = nil, highlightedColumn: Int? = nil) {
+    ///   - onSelect: Makes every cell a button, 44 pt tall, that reports its row and column indices.
+    public init(
+        columns: [Column], rows: [Row], highlightedRow: Int? = nil, highlightedColumn: Int? = nil,
+        onSelect: ((_ row: Int, _ column: Int) -> Void)? = nil
+    ) {
         self.columns = columns
         self.rows = rows
         self.highlightedRow = highlightedRow
         self.highlightedColumn = highlightedColumn
+        self.onSelect = onSelect
     }
 
     /// The actions that appear in the fragment, in legend order, for the legend under it.
@@ -72,11 +79,22 @@ public struct StrategyChartFragmentView: View {
                         .padding(.trailing, Spacing.xxs)
                         .accessibilityHidden(true)
                     ForEach(row.cells.indices, id: \.self) { columnIndex in
-                        cell(
+                        let content = cell(
                             row.cells[columnIndex],
                             isHighlighted: rowIndex == highlightedRow && columnIndex == highlightedColumn
                         )
-                        .accessibilityLabel(accessibilityLabel(row: row, column: columnIndex))
+                        if let onSelect {
+                            Button {
+                                onSelect(rowIndex, columnIndex)
+                            } label: {
+                                content
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(accessibilityLabel(row: row, column: columnIndex))
+                        } else {
+                            content
+                                .accessibilityLabel(accessibilityLabel(row: row, column: columnIndex))
+                        }
                     }
                 }
             }
@@ -100,7 +118,7 @@ public struct StrategyChartFragmentView: View {
             .lineLimit(1)
             .minimumScaleFactor(0.6)
             .foregroundStyle(action.text)
-            .frame(maxWidth: .infinity, minHeight: 26)
+            .frame(maxWidth: .infinity, minHeight: onSelect == nil ? 26 : HitTarget.minimum)
             .background(action.fill, in: shape)
             .overlay {
                 if isHighlighted {

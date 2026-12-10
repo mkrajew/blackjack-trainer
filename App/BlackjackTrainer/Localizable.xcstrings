@@ -144,6 +144,9 @@
         }
       }
     },
+    "%lld decks" : {
+      "comment" : "A table rule, e.g. '6 decks'"
+    },
     "%lld hands from the whole chart" : {
       "comment" : "Exam condition, e.g. '50 hands from the whole chart'"
     },
@@ -326,6 +329,39 @@
     "Chapter exam" : {
       "comment" : "Exam board subtitle"
     },
+    "Glossary" : {},
+    "Hard" : {
+      "comment" : "Strategy chart tab: hard hands"
+    },
+    "Lessons you finish appear here, ready to read again." : {},
+    "No basic strategy chart covers your table rules yet. Change them in Settings." : {},
+    "No chart for these rules" : {},
+    "Reference" : {
+      "comment" : "Library section with the strategy chart and the glossary"
+    },
+    "Soft" : {
+      "comment" : "Strategy chart tab: soft hands"
+    },
+    "Strategy chart" : {},
+    "Your hand" : {},
+    "Your hand on the left, the dealer's card on top. Tap a cell to see why." : {},
+    "Your table doesn't allow %@ here, so %@ instead." : {
+      "comment" : "Chart cell detail, e.g. 'Your table doesn't allow surrender here, so hit instead.'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Your table doesn't allow %1$@ here, so %2$@ instead."
+          }
+        }
+      }
+    },
+    "Your table has no double after split, so %@ instead." : {
+      "comment" : "Chart cell detail, e.g. 'Your table has no double after split, so hit instead.'"
+    },
+    "Your table: %@." : {
+      "comment" : "Under the strategy chart, e.g. 'Your table: 6 decks, dealer stands on soft 17, …'"
+    },
     "chapter.basic-strategy.title" : {
       "comment" : "Title from TrainingKit's chapters.json",
       "extractionState" : "manual",
@@ -455,6 +491,12 @@
     "Double" : {
       "comment" : "A blackjack play: double the bet, take one card"
     },
+    "dealer hits soft 17" : {
+      "comment" : "A table rule"
+    },
+    "dealer stands on soft 17" : {
+      "comment" : "A table rule"
+    },
     "double" : {
       "comment" : "A blackjack play inside a sentence, e.g. 'double against 3–6'"
     },
@@ -544,6 +586,705 @@
     "Hit" : {
       "comment" : "A blackjack play: take another card"
     },
+    "double after split" : {
+      "comment" : "A table rule"
+    },
+    "glossary.basic-strategy.definition" : {
+      "comment" : "Glossary definition of 'Basic strategy'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The best play for every hand against every dealer up card when you don't count cards. It loses the least in the long run."
+          }
+        }
+      }
+    },
+    "glossary.basic-strategy.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basic strategy"
+          }
+        }
+      }
+    },
+    "glossary.blackjack.definition" : {
+      "comment" : "Glossary definition of 'Blackjack'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An ace and a ten-value card as your first two cards. It beats every other hand and usually pays 3:2. A 21 made after splitting does not count as blackjack."
+          }
+        }
+      }
+    },
+    "glossary.blackjack.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blackjack"
+          }
+        }
+      }
+    },
+    "glossary.bust.definition" : {
+      "comment" : "Glossary definition of 'Bust'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A hand over 21. It loses at once, even if the dealer busts afterwards."
+          }
+        }
+      }
+    },
+    "glossary.bust.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bust"
+          }
+        }
+      }
+    },
+    "glossary.card-counting.definition" : {
+      "comment" : "Glossary definition of 'Card counting'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keeping track of which cards have already been dealt, to know when the cards left in the shoe favour you."
+          }
+        }
+      }
+    },
+    "glossary.card-counting.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Card counting"
+          }
+        }
+      }
+    },
+    "glossary.cut-card.definition" : {
+      "comment" : "Glossary definition of 'Cut card'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A plastic card placed in the shoe. When it comes out, the dealer shuffles after the round."
+          }
+        }
+      }
+    },
+    "glossary.cut-card.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cut card"
+          }
+        }
+      }
+    },
+    "glossary.deviation.definition" : {
+      "comment" : "Glossary definition of 'Deviation'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A play that departs from basic strategy because the count makes another play better."
+          }
+        }
+      }
+    },
+    "glossary.deviation.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deviation"
+          }
+        }
+      }
+    },
+    "glossary.double-after-split.definition" : {
+      "comment" : "Glossary definition of 'Double after split (DAS)'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A table rule that lets you double down on a hand made by splitting a pair."
+          }
+        }
+      }
+    },
+    "glossary.double-after-split.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Double after split (DAS)"
+          }
+        }
+      }
+    },
+    "glossary.double-down.definition" : {
+      "comment" : "Glossary definition of 'Double down'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Double your bet and take exactly one more card."
+          }
+        }
+      }
+    },
+    "glossary.double-down.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Double down"
+          }
+        }
+      }
+    },
+    "glossary.even-money.definition" : {
+      "comment" : "Glossary definition of 'Even money'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An offer to be paid 1:1 right away when you have blackjack and the dealer shows an ace. It works out the same as taking insurance, so basic strategy says no."
+          }
+        }
+      }
+    },
+    "glossary.even-money.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Even money"
+          }
+        }
+      }
+    },
+    "glossary.hard-hand.definition" : {
+      "comment" : "Glossary definition of 'Hard hand'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A hand with no ace counted as 11, either because it has no ace or because counting one as 11 would bust it."
+          }
+        }
+      }
+    },
+    "glossary.hard-hand.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hard hand"
+          }
+        }
+      }
+    },
+    "glossary.hi-lo.definition" : {
+      "comment" : "Glossary definition of 'Hi-Lo'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A counting system: cards 2–6 count +1, cards 7–9 count 0, and tens, face cards and aces count −1."
+          }
+        }
+      }
+    },
+    "glossary.hi-lo.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi-Lo"
+          }
+        }
+      }
+    },
+    "glossary.hit.definition" : {
+      "comment" : "Glossary definition of 'Hit'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take another card."
+          }
+        }
+      }
+    },
+    "glossary.hit.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hit"
+          }
+        }
+      }
+    },
+    "glossary.hole-card.definition" : {
+      "comment" : "Glossary definition of 'Hole card'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer's face-down card."
+          }
+        }
+      }
+    },
+    "glossary.hole-card.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hole card"
+          }
+        }
+      }
+    },
+    "glossary.house-edge.definition" : {
+      "comment" : "Glossary definition of 'House edge'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The share of each bet the casino expects to keep in the long run."
+          }
+        }
+      }
+    },
+    "glossary.house-edge.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "House edge"
+          }
+        }
+      }
+    },
+    "glossary.insurance.definition" : {
+      "comment" : "Glossary definition of 'Insurance'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A side bet offered when the dealer shows an ace. It pays 2:1 if the dealer has blackjack. Basic strategy never takes it."
+          }
+        }
+      }
+    },
+    "glossary.insurance.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insurance"
+          }
+        }
+      }
+    },
+    "glossary.late-surrender.definition" : {
+      "comment" : "Glossary definition of 'Late surrender'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surrender offered on your first two cards, after the dealer has checked for blackjack."
+          }
+        }
+      }
+    },
+    "glossary.late-surrender.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Late surrender"
+          }
+        }
+      }
+    },
+    "glossary.pair.definition" : {
+      "comment" : "Glossary definition of 'Pair'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two starting cards of the same value, which you may split."
+          }
+        }
+      }
+    },
+    "glossary.pair.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pair"
+          }
+        }
+      }
+    },
+    "glossary.peek.definition" : {
+      "comment" : "Glossary definition of 'Peek'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With an ace or a ten-value card up, the dealer checks the hole card for blackjack before anyone plays."
+          }
+        }
+      }
+    },
+    "glossary.peek.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peek"
+          }
+        }
+      }
+    },
+    "glossary.penetration.definition" : {
+      "comment" : "Glossary definition of 'Penetration'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How much of the shoe is dealt before it is shuffled."
+          }
+        }
+      }
+    },
+    "glossary.penetration.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penetration"
+          }
+        }
+      }
+    },
+    "glossary.push.definition" : {
+      "comment" : "Glossary definition of 'Push'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A tie with the dealer. You get your bet back."
+          }
+        }
+      }
+    },
+    "glossary.push.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push"
+          }
+        }
+      }
+    },
+    "glossary.running-count.definition" : {
+      "comment" : "Glossary definition of 'Running count'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The sum of the count values of all cards seen since the last shuffle."
+          }
+        }
+      }
+    },
+    "glossary.running-count.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Running count"
+          }
+        }
+      }
+    },
+    "glossary.shoe.definition" : {
+      "comment" : "Glossary definition of 'Shoe'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The box that holds the shuffled decks the cards are dealt from."
+          }
+        }
+      }
+    },
+    "glossary.shoe.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shoe"
+          }
+        }
+      }
+    },
+    "glossary.soft-17-rule.definition" : {
+      "comment" : "Glossary definition of 'S17 and H17'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whether the dealer stands (S17) or hits (H17) on a soft 17."
+          }
+        }
+      }
+    },
+    "glossary.soft-17-rule.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S17 and H17"
+          }
+        }
+      }
+    },
+    "glossary.soft-hand.definition" : {
+      "comment" : "Glossary definition of 'Soft hand'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A hand with an ace counted as 11, such as ace and six (soft 17). One more card cannot bust it."
+          }
+        }
+      }
+    },
+    "glossary.soft-hand.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soft hand"
+          }
+        }
+      }
+    },
+    "glossary.split.definition" : {
+      "comment" : "Glossary definition of 'Split'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn a pair into two separate hands, adding a second bet equal to the first."
+          }
+        }
+      }
+    },
+    "glossary.split.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Split"
+          }
+        }
+      }
+    },
+    "glossary.stand.definition" : {
+      "comment" : "Glossary definition of 'Stand'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take no more cards."
+          }
+        }
+      }
+    },
+    "glossary.stand.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stand"
+          }
+        }
+      }
+    },
+    "glossary.surrender.definition" : {
+      "comment" : "Glossary definition of 'Surrender'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Give up your hand and get half of your bet back."
+          }
+        }
+      }
+    },
+    "glossary.surrender.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surrender"
+          }
+        }
+      }
+    },
+    "glossary.true-count.definition" : {
+      "comment" : "Glossary definition of 'True count'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The running count divided by the number of decks still to be dealt."
+          }
+        }
+      }
+    },
+    "glossary.true-count.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "True count"
+          }
+        }
+      }
+    },
+    "glossary.up-card.definition" : {
+      "comment" : "Glossary definition of 'Up card'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer's face-up card."
+          }
+        }
+      }
+    },
+    "glossary.up-card.term" : {
+      "comment" : "Glossary term",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Up card"
+          }
+        }
+      }
+    },
     "hit" : {
       "comment" : "A blackjack play inside a sentence, e.g. 'hit against 2'"
     },
@@ -580,6 +1321,9 @@
       "comment" : "Onboarding title: how training works"
     },
     "Learning path not available" : {},
+    "late surrender" : {
+      "comment" : "A table rule"
+    },
     "lesson.hi-lo-values.balance.text1" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2619,10 +3363,8 @@
       "comment" : "Continue: the next step is a lesson, e.g. 'Lesson: Your moves'"
     },
     "Lessons" : {
-      "comment" : "Learn map: heading above a chapter's lessons"
+      "comment" : "Learn map: heading above a chapter's lessons\nLibrary section with the lessons already read"
     },
-    "Lessons and charts" : {},
-    "Lessons you have seen, interactive strategy charts and a glossary will appear here." : {},
     "Level" : {
       "comment" : "Practice setting: how the level is chosen"
     },
@@ -2828,6 +3570,12 @@
       "comment" : "Exam result title when the exam was not passed"
     },
     "Nothing was deleted. Try again later." : {},
+    "no double after split" : {
+      "comment" : "A table rule"
+    },
+    "no surrender" : {
+      "comment" : "A table rule"
+    },
     "of %lld right · %lld needed to pass" : {
       "comment" : "Exam result under the score, e.g. 'of 50 right · 48 needed to pass'",
       "localizations" : {
@@ -2859,7 +3607,7 @@
       "comment" : "A pair of ten-valued cards"
     },
     "Pairs" : {
-      "comment" : "Flashcard category"
+      "comment" : "Flashcard category\nStrategy chart tab: pairs"
     },
     "Pass the chapter %lld exam to unlock" : {
       "comment" : "Learn map: a locked chapter, e.g. 'Pass the chapter 1 exam to unlock'"
