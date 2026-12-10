@@ -49,5 +49,6 @@ Target the newest platform conventions; the app must feel native, fast and polis
 ## Commands
 
 - Logic tests: `swift test --package-path BlackjackKit`
+- App tests (`BlackjackTrainerTests`, persistence): CI runs them on a simulator; the user runs them with ⌘U in Xcode
 - Format check: `swift format lint --strict --recursive BlackjackKit App`
 - Generate the Xcode project (user): `xcodegen generate`, then open `BlackjackTrainer.xcodeproj`

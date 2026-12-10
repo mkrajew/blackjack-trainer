@@ -1,11 +1,16 @@
 import BlackjackCore
 import DesignSystem
+import OSLog
 import SwiftUI
 
-/// Settings sheet: game rules, counting system and haptics, then the design system gallery and the version.
+/// Settings sheet: game rules, counting system and haptics, resetting progress, then the design system gallery and
+/// the version.
 struct SettingsView: View {
     @Environment(AppSettings.self) private var settings
+    @Environment(TrainingStore.self) private var training
     @Environment(\.dismiss) private var dismiss
+    @State private var isConfirmingReset = false
+    @State private var resetFailed = false
 
     private static let countingSystems = (try? CountingSystem.builtIn()) ?? []
 
@@ -33,6 +38,14 @@ struct SettingsView: View {
                     Text("Taps you feel for right and wrong answers, count checks and keypad keys.")
                         .foregroundStyle(Palette.textSecondary)
                 }
+                Section {
+                    Button("Reset progress", role: .destructive) {
+                        isConfirmingReset = true
+                    }
+                } footer: {
+                    Text("Deletes every session, answer, exam result and level. Your settings stay.")
+                        .foregroundStyle(Palette.textSecondary)
+                }
                 Section("Developer") {
                     NavigationLink {
                         DesignSystemGallery()
@@ -46,6 +59,16 @@ struct SettingsView: View {
             }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
+            .confirmationDialog("Reset progress?", isPresented: $isConfirmingReset, titleVisibility: .visible) {
+                Button("Reset progress", role: .destructive, action: resetProgress)
+            } message: {
+                Text("All your training history and levels will be deleted. This cannot be undone.")
+            }
+            .alert("Progress could not be reset", isPresented: $resetFailed) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Nothing was deleted. Try again later.")
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(role: .close) {
@@ -153,6 +176,17 @@ private struct SegmentedRow<Value: Hashable, Choices: View>: View {
     }
 }
 
+extension SettingsView {
+    private func resetProgress() {
+        do {
+            try training.reset()
+        } catch {
+            Logger.persistence.error("Reset progress failed: \(error)")
+            resetFailed = true
+        }
+    }
+}
+
 extension Bundle {
     /// Marketing version and build number, for example "0.1.0 (1)". Not localized: it is a version string.
     fileprivate var appVersion: String {
@@ -164,7 +198,7 @@ extension Bundle {
 
 #Preview("Default rules") {
     SettingsView()
-        .environment(AppSettings.preview)
+        .previewEnvironment()
 }
 
 #Preview("Rules without a chart, dark") {
@@ -173,5 +207,6 @@ extension Bundle {
     settings.rules.dealerHitsSoft17 = true
     return SettingsView()
         .environment(settings)
+        .environment(TrainingStore.preview())
         .preferredColorScheme(.dark)
 }

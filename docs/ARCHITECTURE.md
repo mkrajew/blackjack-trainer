@@ -33,6 +33,7 @@ codemagic.yaml             signed builds to TestFlight
 App/                       Xcode targets (synced folders: new files need no regeneration)
   BlackjackTrainer/        app: @main, Features/…, Localizable.xcstrings, Assets.xcassets, lessons JSON
   DesignSystem/            framework: tokens, components, haptics, component gallery
+  BlackjackTrainerTests/   unit tests of the app's own logic (persistence), hosted in the app
 BlackjackKit/              Swift package, Foundation only
   Package.swift
   Sources/
@@ -94,7 +95,7 @@ Colors (light/dark), typography helpers over Dynamic Type text styles, spacing, 
 
 - Feature folders: `Home`, `Lesson`, `Drills/…`, `Exam`, `Practice`, `Stats`, `Library`, `Settings`, `Onboarding`, `Voice` (placeholder).
 - `@Observable` view models per screen; they subscribe to `TrainingSession` events.
-- **SwiftData** models: session records, answers, per-situation mastery, chapter progress, settings.
+- **SwiftData** (`Persistence/`, D19): `TrainingSchemaV1` with `StoredSession` and its `StoredAnswer`s, `StoredExam`, and one `StoredProgress` row holding TrainingKit's `LearnerProgress` and each drill's `AdaptiveController.State` as JSON; a `TrainingMigrationPlan` for later versions. `TrainingStore` (`@Observable`, in the environment) records a finished `SessionSummary` (with its `ExamResult` for an exam) in one save and reads the progress, a drill's adaptive state, the latest answers of a chapter's drills (for `Curriculum.status`), practice days and exams; it can reset everything. Settings are not in SwiftData: `AppSettings` keeps them in `UserDefaults`.
 - `Localizable.xcstrings` for all strings; lessons JSON uses string keys from the catalog.
 - Navigation: `TabView` (Learn, Practice, Voice, Stats, Library) with a `NavigationStack` per tab.
 
@@ -110,6 +111,7 @@ Moved and refactored from the prototype (WebRTC + OpenAI Realtime, ephemeral tok
 ## Testing
 
 - **Logic**: Swift Testing in `BlackjackCoreTests` and `TrainingKitTests`, including JSON test vectors and seeded simulations. Run with `swift test --package-path BlackjackKit`; required in CI.
+- **App**: Swift Testing in `BlackjackTrainerTests` (persistence, with an in-memory store), run on a simulator in CI and with ⌘U in Xcode.
 - **UI**: `#Preview` for every screen and component; a few UI tests for the main flows (finish a drill, pass an exam).
 - **Manual**: the user builds and checks on the Simulator and device; TestFlight after each larger stage.
 
@@ -117,6 +119,6 @@ Moved and refactored from the prototype (WebRTC + OpenAI Realtime, ephemeral tok
 
 - GitHub Actions (`.github/workflows/ci.yml`) on every PR into `main` and on pushes to `main`. Two jobs, both required by branch protection:
   - **Logic tests** (Ubuntu): `swift test` and `swift format lint --strict` for `BlackjackKit` and `App`. Linux proves the package stays Foundation only.
-  - **iOS build** (`xcode-27` runner, Xcode 27.2 like the team): XcodeGen + `xcodebuild build` for the Simulator, unsigned, Swift warnings as errors; then every built bundle and framework is signed ad hoc, as Xcode does locally, so a bundle that cannot be signed fails CI.
+  - **iOS build** (`xcode-27` runner, Xcode 27.2 like the team): XcodeGen + `xcodebuild build-for-testing` for the Simulator, unsigned, Swift warnings as errors; then every built bundle and framework is signed ad hoc, as Xcode does locally, so a bundle that cannot be signed fails CI; then `BlackjackTrainerTests` run on an available iPhone simulator.
   Job names are what branch protection requires; rename them only together with the protection rule. Public repo, so the minutes are free.
 - Codemagic (`codemagic.yaml`): workflow `ios-testflight`, started by hand, signs with the team's App Store profile and uploads to TestFlight for internal testing (same approach as the prototype). Setup: [TESTFLIGHT.md](TESTFLIGHT.md).

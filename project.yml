@@ -73,9 +73,27 @@ targets:
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
     scheme:
       testTargets:
+        - BlackjackTrainerTests
         - package: BlackjackKit/BlackjackCoreTests
         - package: BlackjackKit/TrainingKitTests
       gatherCoverageData: true
+
+  # Unit tests of the app's own logic (persistence), hosted in the app. They reach TrainingKit and BlackjackCore through
+  # the app, so they do not link the packages a second time.
+  BlackjackTrainerTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: App/BlackjackTrainerTests
+        type: syncedFolder
+    dependencies:
+      - target: BlackjackTrainer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID_BASE)$(BUNDLE_ID_SUFFIX).tests
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        GENERATE_INFOPLIST_FILE: YES
 
   DesignSystem:
     type: framework
