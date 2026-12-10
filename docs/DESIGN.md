@@ -2,9 +2,9 @@
 
 The visual design of the app: direction, tokens and component specs. Chosen in Stage 1 ([D15](DECISIONS.md)); built as code in the `DesignSystem` target in Stage 4. Colors and spacing in the app come only from `DesignSystem`, and `DesignSystem` follows this file.
 
-Reference mockups (private claude.ai artifacts, shared within the team):
-- [Instrument Direction Mockup](https://claude.ai/artifact/UMWrE9VCdBDJZbekU2ajiF): the chosen direction, four screens in light and dark.
-- [Trainer Visual Directions](https://claude.ai/artifact/631vFuaL9eJ56TVsZo77JT): the three directions we compared.
+Reference mockups (private claude.ai artifacts, with copies in [artifacts/](artifacts/) that open in any browser):
+- Instrument Direction Mockup ([copy](artifacts/stage1-instrument-direction.html), [live](https://claude.ai/artifact/UMWrE9VCdBDJZbekU2ajiF)): the chosen direction, four screens in light and dark.
+- Trainer Visual Directions ([copy](artifacts/stage1-visual-directions.html), [live](https://claude.ai/artifact/631vFuaL9eJ56TVsZo77JT)): the three directions we compared.
 
 The mockups are HTML, so Liquid Glass, SF Symbols and SF Pro are only approximated there. Where a mockup and this file differ, this file wins.
 

@@ -24,5 +24,8 @@ Config/Local.xcconfig
 .env.*
 !.env.example
 
+# Local copies of copyrighted reference books (e.g. Blackjack Attack): never commit, the repo is public
+/references/
+
 # Claude Code personal settings
 .claude/settings.local.json
