@@ -207,6 +207,16 @@ struct TrainingStoreTests {
                 == .needsReview)
     }
 
+    @Test("A seen lesson survives a restart and is cleared by reset")
+    func seenLessons() throws {
+        try store.markLessonSeen("hi-lo-values")
+        try store.markLessonSeen("hi-lo-values")
+        #expect(store.progress.seenLessons == ["hi-lo-values"])
+        #expect(TrainingStore(container: container).progress.seenLessons == ["hi-lo-values"])
+        try store.reset()
+        #expect(store.progress.seenLessons.isEmpty)
+    }
+
     @Test("Reset deletes every session, answer, exam and level")
     func reset() throws {
         try store.record(

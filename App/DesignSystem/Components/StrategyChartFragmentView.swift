@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// A few rows of the basic strategy chart with one cell highlighted: the feedback panel shows it after a wrong
-/// flashcard answer (docs/DESIGN.md, Feedback panel).
+/// A few rows of the basic strategy chart. The feedback panel shows it with one cell highlighted after a wrong
+/// flashcard answer (docs/DESIGN.md, Feedback panel); lessons show it without a highlight.
 ///
 /// Cells show the plain chart letters in the action tints (D17: the app maps the engine's chart codes to
 /// ``ActionTag/Action``). The highlighted cell is bold and scaled 1.12 with a 2 pt `background` gap and a 2 pt
@@ -36,13 +36,13 @@ public struct StrategyChartFragmentView: View {
 
     let columns: [Column]
     let rows: [Row]
-    let highlightedRow: Int
-    let highlightedColumn: Int
+    let highlightedRow: Int?
+    let highlightedColumn: Int?
 
     /// - Parameters:
     ///   - highlightedRow: Index in `rows` of the hand's row.
     ///   - highlightedColumn: Index in `columns` of the dealer's card.
-    public init(columns: [Column], rows: [Row], highlightedRow: Int, highlightedColumn: Int) {
+    public init(columns: [Column], rows: [Row], highlightedRow: Int? = nil, highlightedColumn: Int? = nil) {
         self.columns = columns
         self.rows = rows
         self.highlightedRow = highlightedRow

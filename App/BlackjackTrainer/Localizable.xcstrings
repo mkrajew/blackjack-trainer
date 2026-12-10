@@ -122,7 +122,7 @@
       }
     },
     "%lld of %lld cards" : {
-      "comment" : "Session summary under the accuracy",
+      "comment" : "Running count demo: cards turned so far, of the whole deck",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -174,18 +174,17 @@
     "A hand against the dealer's card: pick the basic strategy play." : {
       "comment" : "Drill description"
     },
-    "About" : {
-
-    },
+    "About" : {},
     "Accuracy" : {
       "comment" : "Session summary: label under the accuracy numeral"
     },
     "Adaptive" : {
       "comment" : "Practice setting: the level follows the user's answers"
     },
-    "All your training history and levels will be deleted. This cannot be undone." : {
-
+    "Add %@" : {
+      "comment" : "VoiceOver label of a button that adds a card of this rank to a hand"
     },
+    "All your training history and levels will be deleted. This cannot be undone." : {},
     "As you master them" : {
       "comment" : "Flashcard setting: categories join one by one"
     },
@@ -201,14 +200,15 @@
     "Blackjack" : {
       "comment" : "Rules quiz answer: a natural 21"
     },
-    "Blackjack pays" : {
-
-    },
+    "Blackjack pays" : {},
     "Bust" : {
       "comment" : "Rules quiz answer: over 21"
     },
+    "Bust: %lld" : {
+      "comment" : "A hand over 21, with its total"
+    },
     "Card %lld of %lld" : {
-      "comment" : "Deck countdown: how far through the deck, e.g. 'Card 12 of 52'",
+      "comment" : "VoiceOver label of the lesson's page dots",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -237,518 +237,6 @@
           }
         }
       }
-    },
-    "Chapters, lessons and exams will appear here." : {
-
-    },
-    "Check %lld, after %lld cards" : {
-      "comment" : "A running count mistake in the summary, e.g. 'Check 3, after 12 cards'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Check %1$lld, after %2$lld cards"
-          }
-        }
-      }
-    },
-    "Check after %lld cards" : {
-      "comment" : "A deck countdown check in the summary"
-    },
-    "Clean session. Nothing to review." : {
-      "comment" : "Session summary without mistakes"
-    },
-    "Continue" : {
-      "comment" : "Button that moves on after the feedback"
-    },
-    "Correct" : {
-      "comment" : "VoiceOver value of the tapped choice when it was right"
-    },
-    "Correct answer" : {
-      "comment" : "VoiceOver value of the right choice after a wrong answer"
-    },
-    "Correct, %@" : {
-      "comment" : "Toast after a right count, e.g. 'Correct, +2'"
-    },
-    "Count after the deck" : {
-      "comment" : "The deck countdown's final count"
-    },
-    "Counting" : {
-
-    },
-    "Counting system" : {
-
-    },
-    "Counting system not available" : {
-
-    },
-    "Dealer" : {
-      "comment" : "Board zone label above the dealer's cards"
-    },
-    "Dealer on soft 17" : {
-
-    },
-    "Deck countdown" : {
-      "comment" : "Drill name: count a whole deck"
-    },
-    "Decks" : {
-
-    },
-    "Deletes every session, answer, exam result and level. Your settings stay." : {
-
-    },
-    "Design system" : {
-
-    },
-    "Developer" : {
-
-    },
-    "Difficulty" : {
-      "comment" : "Practice settings section"
-    },
-    "Does the dealer hit or stand?" : {
-      "comment" : "Rules quiz question about the dealer"
-    },
-    "Done" : {
-      "comment" : "Closes the session summary\nDeck countdown: after the last card, goes to the question"
-    },
-    "Double" : {
-      "comment" : "A blackjack play: double the bet, take one card"
-    },
-    "Double after split" : {
-
-    },
-    "Every milestone of this drill is done." : {
-      "comment" : "Session summary"
-    },
-    "Every rules topic" : {
-      "comment" : "Rules quiz level"
-    },
-    "Fixed" : {
-      "comment" : "Practice setting: the user picks the level"
-    },
-    "Fixed level %lld · %@" : {
-      "comment" : "Practice row: a level the user fixed, e.g. 'Fixed level 4 · 5 s per hand'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Fixed level %1$lld · %2$@"
-          }
-        }
-      }
-    },
-    "Fixed level: %@" : {
-      "comment" : "Session summary: practice at a level the user chose"
-    },
-    "Flip a whole deck against the clock, then give the count." : {
-      "comment" : "Drill description"
-    },
-    "Game rules" : {
-
-    },
-    "Groups of %lld–%lld every %@ s" : {
-      "comment" : "Running count level, e.g. 'Groups of 2–4 every 0.8 s'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Groups of %1$lld–%2$lld every %3$@ s"
-          }
-        }
-      }
-    },
-    "Hands" : {
-      "comment" : "Practice settings section: which flashcard hands to ask\nSession summary stat: hands seen"
-    },
-    "Hands-free training" : {
-
-    },
-    "Haptics" : {
-
-    },
-    "Hard %lld" : {
-      "comment" : "A hard hand total, e.g. 'Hard 16'"
-    },
-    "Hard hands" : {
-      "comment" : "Flashcard category"
-    },
-    "Hard hands first; soft hands, pairs and surrender join as you master the ones before." : {
-      "comment" : "Practice settings: explains progressive flashcard categories"
-    },
-    "Hard totals" : {
-      "comment" : "Rules quiz level"
-    },
-    "High" : {
-      "comment" : "Card group: cards that lower the count"
-    },
-    "Hit" : {
-      "comment" : "A blackjack play: take another card"
-    },
-    "Hits" : {
-      "comment" : "Dealer on soft 17: the dealer takes another card"
-    },
-    "In %@ s" : {
-      "comment" : "Deck countdown: how long the user took, e.g. 'In 28.4 s'"
-    },
-    "Late surrender" : {
-
-    },
-    "Learn" : {
-
-    },
-    "Lessons and charts" : {
-
-    },
-    "Lessons you have seen, interactive strategy charts and a glossary will appear here." : {
-
-    },
-    "Level" : {
-      "comment" : "Practice setting: how the level is chosen"
-    },
-    "Level %lld of %lld" : {
-      "comment" : "Practice setting: the fixed level, e.g. 'Level 4 of 5'\nPractice setting: the stored adaptive level, e.g. 'Level 2 of 5'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Level %1$lld of %2$lld"
-          }
-        }
-      }
-    },
-    "Level %lld of %lld · %@" : {
-      "comment" : "Practice row: the adaptive level, e.g. 'Level 2 of 8 · A card every 1.5 s'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Level %1$lld of %2$lld · %3$@"
-          }
-        }
-      }
-    },
-    "Level down: %@" : {
-      "comment" : "Session summary: the level went down, e.g. 'Level down: 7 s per hand'"
-    },
-    "Level up: %@" : {
-      "comment" : "Session summary: the level went up, e.g. 'Level up: A card every 1 s'"
-    },
-    "Library" : {
-
-    },
-    "Lose %@" : {
-      "comment" : "Rules quiz answer: the player loses, e.g. 'Lose 10'"
-    },
-    "Low" : {
-      "comment" : "Card group: cards that raise the count"
-    },
-    "Milestone reached: %@" : {
-      "comment" : "Session summary: this session completed a milestone, e.g. 'Milestone reached: Hard hands'"
-    },
-    "Milestones reached" : {
-      "comment" : "Session summary: no milestone left for this drill"
-    },
-    "Mistakes to review" : {
-      "comment" : "Session summary section title"
-    },
-    "More counting systems will come in a later version." : {
-
-    },
-    "Neutral" : {
-      "comment" : "Card group: cards that do not change the count"
-    },
-    "Next card" : {
-      "comment" : "Deck countdown: flips the next card"
-    },
-    "No answer" : {
-      "comment" : "Session summary: the time ran out"
-    },
-    "No answer in time, right: %@" : {
-      "comment" : "Session summary: a timed out answer"
-    },
-    "No answer in time, the count was %@" : {
-      "comment" : "Session summary: a count that timed out"
-    },
-    "No basic strategy chart covers these rules yet, so strategy drills cannot use them." : {
-
-    },
-    "No statistics yet" : {
-
-    },
-    "No strategy chart for these rules" : {
-
-    },
-    "Nothing was deleted. Try again later." : {
-
-    },
-    "OK" : {
-
-    },
-    "One card at a time: give its count value." : {
-      "comment" : "Drill description"
-    },
-    "Pair of %@s" : {
-      "comment" : "A pair of number cards, e.g. 'Pair of 8s'"
-    },
-    "Pair of aces" : {
-      "comment" : "A pair of aces"
-    },
-    "Pair of tens" : {
-      "comment" : "A pair of ten-valued cards"
-    },
-    "Pairs" : {
-      "comment" : "Flashcard category"
-    },
-    "Paused" : {
-      "comment" : "Drill board while paused"
-    },
-    "Penetration" : {
-
-    },
-    "Penetration is how much of the shoe is dealt before it is shuffled." : {
-
-    },
-    "Pick another counting system in Settings." : {
-
-    },
-    "Pick at least one kind of hand." : {
-      "comment" : "Practice settings: no flashcard category chosen"
-    },
-    "Practice" : {
-
-    },
-    "Practice again" : {
-      "comment" : "Starts another session of the same drill"
-    },
-    "Practice at a fixed level does not change your level." : {
-      "comment" : "Session summary for a fixed level session"
-    },
-    "Practice these mistakes" : {
-      "comment" : "Starts another session; missed hands come back first"
-    },
-    "Progress could not be reset" : {
-
-    },
-    "Push: nothing won or lost" : {
-      "comment" : "Rules quiz answer: a tie"
-    },
-    "Questions" : {
-      "comment" : "Session summary stat: questions answered"
-    },
-    "Reset progress" : {
-
-    },
-    "Reset progress?" : {
-
-    },
-    "Restore defaults" : {
-
-    },
-    "Resume" : {
-      "comment" : "Button that continues a paused drill"
-    },
-    "Review" : {
-      "comment" : "Button that shows every card since the last count check"
-    },
-    "Right" : {
-      "comment" : "Session summary: label before the right play"
-    },
-    "Right, the count is %@" : {
-      "comment" : "Count check: a right count, e.g. 'Right, the count is +2'"
-    },
-    "Rules quiz" : {
-      "comment" : "Drill name"
-    },
-    "Running count" : {
-      "comment" : "Drill name"
-    },
-    "Same level: %@" : {
-      "comment" : "Session summary: the level did not change"
-    },
-    "Session complete" : {
-      "comment" : "Session summary title"
-    },
-    "Settings" : {
-
-    },
-    "Shuffle" : {
-      "comment" : "Running count drill: the shoe is shuffled"
-    },
-    "Soft %lld" : {
-      "comment" : "A soft hand total, e.g. 'Soft 17'"
-    },
-    "Soft hands" : {
-      "comment" : "Flashcard category"
-    },
-    "Split" : {
-      "comment" : "A blackjack play: split a pair into two hands"
-    },
-    "Stand" : {
-      "comment" : "A blackjack play: take no more cards"
-    },
-    "Stands" : {
-      "comment" : "Dealer on soft 17: the dealer stands"
-    },
-    "Start" : {
-      "comment" : "Starts a practice session"
-    },
-    "Started at %@" : {
-      "comment" : "Review strip: the count before its first card"
-    },
-    "Starts where you left off and moves with your answers." : {
-      "comment" : "Practice settings: explains the adaptive level"
-    },
-    "Stats" : {
-
-    },
-    "Strategy drills need a basic strategy chart for your table rules. Change the rules in Settings." : {
-
-    },
-    "Strategy flashcards" : {
-      "comment" : "Drill name"
-    },
-    "Surrender" : {
-      "comment" : "A blackjack play: give up half the bet\nFlashcard category"
-    },
-    "Taps you feel for right and wrong answers, count checks and keypad keys." : {
-
-    },
-    "The clock runs from the first card to your answer." : {
-      "comment" : "Hint at the bottom of the deck countdown"
-    },
-    "The count is never shown. A check comes at a random moment." : {
-      "comment" : "Hint at the bottom of the running count drill until the first check"
-    },
-    "The count starts again at %@." : {
-      "comment" : "Running count drill after a shuffle, e.g. 'The count starts again at 0.'"
-    },
-    "The count was %@" : {
-      "comment" : "Count check: the right count, e.g. 'The count was +2'"
-    },
-    "The dealer hits" : {
-      "comment" : "Rules quiz answer"
-    },
-    "The dealer stands" : {
-      "comment" : "Rules quiz answer"
-    },
-    "The hidden card" : {
-      "comment" : "The deck countdown's hidden card question"
-    },
-    "The hidden card was a high card" : {
-      "comment" : "Deck countdown: the hidden card's group"
-    },
-    "The hidden card was a low card" : {
-      "comment" : "Deck countdown: the hidden card's group"
-    },
-    "The hidden card was a neutral card" : {
-      "comment" : "Deck countdown: the hidden card's group"
-    },
-    "The right play is %@" : {
-      "comment" : "Feedback panel title, e.g. 'The right play is Double'"
-    },
-    "This hand comes from a split." : {
-      "comment" : "Rules quiz: the hand was split from a pair"
-    },
-    "This session could not be saved." : {
-      "comment" : "Session summary when saving failed"
-    },
-    "Time's up" : {
-      "comment" : "Feedback when no answer came in time"
-    },
-    "Totals and who wins" : {
-      "comment" : "Rules quiz level"
-    },
-    "Totals, blackjack and bust" : {
-      "comment" : "Rules quiz level"
-    },
-    "Totals, blackjack, who wins and what the dealer does." : {
-      "comment" : "Drill description"
-    },
-    "Train with the screen locked: cards read aloud, count checks and strategy questions. Coming in a later version." : {
-
-    },
-    "Unlock every chapter in Practice" : {
-
-    },
-    "Unlocking chapters lets you try their drills before passing the exams. Your progress stays as it is." : {
-
-    },
-    "Version" : {
-
-    },
-    "Voice" : {
-
-    },
-    "Well done." : {
-      "comment" : "Session summary after a milestone"
-    },
-    "What is this hand?" : {
-      "comment" : "Rules quiz question about a hand's value"
-    },
-    "What's the running count?" : {
-      "comment" : "Count check sheet title"
-    },
-    "Which card was hidden?" : {
-      "comment" : "Deck countdown: question about the card that was never shown"
-    },
-    "Which of these can you do now?" : {
-      "comment" : "Rules quiz question about allowed actions"
-    },
-    "Win %@" : {
-      "comment" : "Rules quiz answer: the player wins, e.g. 'Win 15'"
-    },
-    "Wrong" : {
-      "comment" : "VoiceOver value of the tapped choice when it was wrong"
-    },
-    "You" : {
-      "comment" : "Board zone label under the player's cards\nSession summary: label before the user's play"
-    },
-    "You bet %@. What do you win or lose?" : {
-      "comment" : "Rules quiz question about a finished round, e.g. 'You bet 10. What do you win or lose?'"
-    },
-    "You chose %@" : {
-      "comment" : "Deck countdown: the group the user chose, e.g. 'You chose High'\nFeedback panel, e.g. 'You chose Stand'"
-    },
-    "You doubled" : {
-      "comment" : "Rules quiz: the player doubled this hand"
-    },
-    "You said %@" : {
-      "comment" : "Card values feedback, e.g. 'You said +1'\nCount check: the user's wrong count, e.g. 'You said +1'"
-    },
-    "You said %@, right: %@" : {
-      "comment" : "Session summary: a wrong answer in words",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "You said %1$@, right: %2$@"
-          }
-        }
-      }
-    },
-    "You said %@, the count was %@" : {
-      "comment" : "Session summary: a wrong count, e.g. 'You said +4, the count was +5'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "You said %1$@, the count was %2$@"
-          }
-        }
-      }
-    },
-    "You surrendered" : {
-      "comment" : "Rules quiz: the player surrendered this hand"
-    },
-    "Your accuracy, answer times and strategy mistakes will appear here after your first session." : {
-
-    },
-    "Your answers still count for mastery, but your level does not change." : {
-      "comment" : "Practice settings: explains a fixed level"
-    },
-    "Your learning path" : {
-
     },
     "chapter.basic-strategy.title" : {
       "comment" : "Title from TrainingKit's chapters.json",
@@ -810,11 +298,2220 @@
         }
       }
     },
+    "Chapters, lessons and exams will appear here." : {},
+    "Check %lld, after %lld cards" : {
+      "comment" : "A running count mistake in the summary, e.g. 'Check 3, after 12 cards'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Check %1$lld, after %2$lld cards"
+          }
+        }
+      }
+    },
+    "Check after %lld cards" : {
+      "comment" : "A deck countdown check in the summary"
+    },
+    "Clean session. Nothing to review." : {
+      "comment" : "Session summary without mistakes"
+    },
+    "Clear" : {},
+    "Close" : {},
+    "Continue" : {
+      "comment" : "Button that moves on after the feedback"
+    },
+    "Correct" : {
+      "comment" : "VoiceOver value of the tapped choice when it was right"
+    },
+    "Correct answer" : {
+      "comment" : "VoiceOver value of the right choice after a wrong answer"
+    },
+    "Correct, %@" : {
+      "comment" : "Toast after a right count, e.g. 'Correct, +2'"
+    },
+    "Count after the deck" : {
+      "comment" : "The deck countdown's final count"
+    },
+    "Counting" : {},
+    "Counting system" : {},
+    "Counting system not available" : {},
+    "Dealer" : {
+      "comment" : "Board zone label above the dealer's cards"
+    },
+    "Dealer on soft 17" : {},
+    "Deck countdown" : {
+      "comment" : "Drill name: count a whole deck"
+    },
+    "Decks" : {},
+    "Deletes every session, answer, exam result and level. Your settings stay." : {},
+    "Design system" : {},
+    "Developer" : {},
+    "Difficulty" : {
+      "comment" : "Practice settings section"
+    },
+    "Does the dealer hit or stand?" : {
+      "comment" : "Rules quiz question about the dealer"
+    },
+    "Done" : {
+      "comment" : "Closes the session summary\nDeck countdown: after the last card, goes to the question"
+    },
+    "Double" : {
+      "comment" : "A blackjack play: double the bet, take one card"
+    },
     "double" : {
       "comment" : "A blackjack play inside a sentence, e.g. 'double against 3–6'"
     },
+    "Double after split" : {},
+    "Every milestone of this drill is done." : {
+      "comment" : "Session summary"
+    },
+    "Every rules topic" : {
+      "comment" : "Rules quiz level"
+    },
+    "Fixed" : {
+      "comment" : "Practice setting: the user picks the level"
+    },
+    "Fixed level %lld · %@" : {
+      "comment" : "Practice row: a level the user fixed, e.g. 'Fixed level 4 · 5 s per hand'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Fixed level %1$lld · %2$@"
+          }
+        }
+      }
+    },
+    "Fixed level: %@" : {
+      "comment" : "Session summary: practice at a level the user chose"
+    },
+    "Flip a whole deck against the clock, then give the count." : {
+      "comment" : "Drill description"
+    },
+    "Game rules" : {},
+    "Groups of %lld–%lld every %@ s" : {
+      "comment" : "Running count level, e.g. 'Groups of 2–4 every 0.8 s'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Groups of %1$lld–%2$lld every %3$@ s"
+          }
+        }
+      }
+    },
+    "Hands" : {
+      "comment" : "Practice settings section: which flashcard hands to ask\nSession summary stat: hands seen"
+    },
+    "Hands-free training" : {},
+    "Haptics" : {},
+    "Hard %lld" : {
+      "comment" : "A hard hand total"
+    },
+    "Hard hands" : {
+      "comment" : "Flashcard category"
+    },
+    "Hard hands first; soft hands, pairs and surrender join as you master the ones before." : {
+      "comment" : "Practice settings: explains progressive flashcard categories"
+    },
+    "Hard totals" : {
+      "comment" : "Rules quiz level"
+    },
+    "High" : {
+      "comment" : "Card group: cards that lower the count"
+    },
+    "Hit" : {
+      "comment" : "A blackjack play: take another card"
+    },
     "hit" : {
       "comment" : "A blackjack play inside a sentence, e.g. 'hit against 2'"
+    },
+    "Hits" : {
+      "comment" : "Dealer on soft 17: the dealer takes another card"
+    },
+    "In %@ s" : {
+      "comment" : "Deck countdown: how long the user took, e.g. 'In 28.4 s'"
+    },
+    "Late surrender" : {},
+    "Learn" : {},
+    "lesson.hi-lo-values.balance.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A deck has as many low cards as high cards: twenty of each. Count a whole deck without a mistake and you end at 0."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.balance.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That makes a good test: deal yourself a deck, count it, and see where you land."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.balance.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A full deck is zero"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.check.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cards from 2 to 6 count +1."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.check.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+1"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.check.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.check.option3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "−1"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.check.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What is this card worth in Hi-Lo?"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.check.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quick check"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.meaning.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each of these adds 1."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.meaning.caption2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each of these takes 1 away."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.meaning.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A low card leaving the shoe is good for you: the rest is richer in high cards. So it counts **+1**."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.meaning.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A ten or an ace leaving is bad for you, so it counts **−1**."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.meaning.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What the signs mean"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.pairs.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+1 and −1 cancel out."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.pairs.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The 8 is worth 0 and the ace −1."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.pairs.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+1"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.pairs.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.pairs.option3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "−1"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.pairs.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What do an 8 and an ace add up to?"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.pairs.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A low card and a high card together make zero. Spotting these pairs saves you work."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.pairs.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pairs that cancel"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.summary.point1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2, 3, 4, 5, 6: +1."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.summary.point2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7, 8, 9: 0."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.summary.point3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10, jack, queen, king, ace: −1."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.summary.point4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A low card and a high card cancel out."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.summary.point5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A full deck adds up to 0."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.summary.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheat sheet"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi-Lo card values"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.values.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Hi-Lo** gives every card one of three values."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.values.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Three groups"
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.why.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The cards already dealt cannot come out again until the shuffle. When many tens and aces are still left, the odds move in your favor."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.why.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Counting is a simple way to keep track of what is left. You do not need to remember single cards."
+          }
+        }
+      }
+    },
+    "lesson.hi-lo-values.why.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Why count at all"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.choices.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Hit**: take another card."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.choices.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Stand**: keep your hand."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.choices.text3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Double**: double your bet and take exactly one more card."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.choices.text4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Split**: turn a pair into two hands, each with its own bet."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.choices.text5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Surrender**: give up your first two cards and get half your bet back."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.choices.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your choices"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.deal.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After you bet, you get two cards face up. The dealer gets one face up and one face down."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.deal.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If the dealer's face-up card is an ace or worth 10, the dealer peeks at the hidden card before you play. If the two make a blackjack, the round ends at once and you lose your bet, unless you have a blackjack too."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.deal.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The deal"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.dealer.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It is a soft 17, and at the standard table the dealer stands on every 17."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.dealer.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer takes a card"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.dealer.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer stands"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.dealer.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer has an ace and a six. What happens?"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.dealer.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer draws until reaching 17 or more, then stops. At this app's standard table the dealer also stands on a soft 17."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.dealer.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer has no choice"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.goal.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An ace and a ten-value card as your first two cards are a blackjack, the best hand there is."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.goal.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You play against the dealer, not the other players. Win by finishing closer to 21 than the dealer, without going over."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.goal.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beat the dealer"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.soft.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ace and 6: the ace counts 11, so this is soft 17."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.soft.caption2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A 10 arrives. Counting the ace as 11 would make 27, so it counts 1: now a hard 17."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.soft.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A hand is **soft** when it holds an ace that counts as 11."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.soft.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One more card cannot bust a soft hand. If 11 would take you over 21, the ace simply counts 1 instead."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.soft.text3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A **hard** hand has no ace, or its ace can only count 1. Here the next card can bust you."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.soft.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soft and hard hands"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.summary.point1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get closer to 21 than the dealer without going over."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.summary.point2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jack, queen and king count 10. An ace counts 1 or 11."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.summary.point3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A soft hand has an ace counted as 11."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.summary.point4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your options: hit, stand, double, split, surrender."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.summary.point5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer draws to 16 and stands on 17."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.summary.point6" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blackjack pays 3 to 2. A tie is a push."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.summary.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheat sheet"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rules of the game"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.values.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cards 2 to 10 count as their number. Jacks, queens and kings count 10. An ace counts 1 or 11, whichever is better for you."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.values.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try it: add cards and watch the total."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.values.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What the cards are worth"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.winning.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A blackjack pays 3 to 2, so a bet of 10 wins 15."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.winning.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.winning.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "15"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.winning.option3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "20"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.winning.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You bet 10 and get a blackjack. The dealer does not. How much do you win?"
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.winning.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go over 21 and you **bust**: you lose at once, even if the dealer busts later."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.winning.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otherwise the higher total wins. A tie is a **push**: you keep your bet. A blackjack pays 3 to 2."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.winning.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who wins"
+          }
+        }
+      }
+    },
+    "lesson.running-count.every.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+1, −1, +1, +1 and 0 add up to +2."
+          }
+        }
+      }
+    },
+    "lesson.running-count.every.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+1"
+          }
+        }
+      }
+    },
+    "lesson.running-count.every.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+2"
+          }
+        }
+      }
+    },
+    "lesson.running-count.every.option3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+3"
+          }
+        }
+      }
+    },
+    "lesson.running-count.every.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The count is 0. You see 4, queen, 6, 2 and 8. What is it now?"
+          }
+        }
+      }
+    },
+    "lesson.running-count.every.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your cards, other players' cards and the dealer's cards all count. Count the dealer's hidden card when it is turned over."
+          }
+        }
+      }
+    },
+    "lesson.running-count.every.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Count every card you see"
+          }
+        }
+      }
+    },
+    "lesson.running-count.example.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch the count change as each card appears."
+          }
+        }
+      }
+    },
+    "lesson.running-count.example.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Card by card"
+          }
+        }
+      }
+    },
+    "lesson.running-count.groups.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The 6 and the jack cancel. Only the 3 is left: +1."
+          }
+        }
+      }
+    },
+    "lesson.running-count.groups.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At a real table several cards appear at once. First cross out pairs that cancel, then add what is left."
+          }
+        }
+      }
+    },
+    "lesson.running-count.groups.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read cards in groups"
+          }
+        }
+      }
+    },
+    "lesson.running-count.shuffle.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After a shuffle nothing has been dealt yet, so the count is 0."
+          }
+        }
+      }
+    },
+    "lesson.running-count.shuffle.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+7"
+          }
+        }
+      }
+    },
+    "lesson.running-count.shuffle.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0"
+          }
+        }
+      }
+    },
+    "lesson.running-count.shuffle.option3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "−7"
+          }
+        }
+      }
+    },
+    "lesson.running-count.shuffle.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The count is +7 and the dealer shuffles. What is the count now?"
+          }
+        }
+      }
+    },
+    "lesson.running-count.shuffle.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When the dealer shuffles, every card is back in play. Start again from 0."
+          }
+        }
+      }
+    },
+    "lesson.running-count.shuffle.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A shuffle resets it"
+          }
+        }
+      }
+    },
+    "lesson.running-count.summary.point1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start at 0 after every shuffle."
+          }
+        }
+      }
+    },
+    "lesson.running-count.summary.point2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add the value of every card you see."
+          }
+        }
+      }
+    },
+    "lesson.running-count.summary.point3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel low and high cards in pairs."
+          }
+        }
+      }
+    },
+    "lesson.running-count.summary.point4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep one number in your head, not the cards."
+          }
+        }
+      }
+    },
+    "lesson.running-count.summary.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheat sheet"
+          }
+        }
+      }
+    },
+    "lesson.running-count.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The running count"
+          }
+        }
+      }
+    },
+    "lesson.running-count.try.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn the cards one at a time and watch each one move the count."
+          }
+        }
+      }
+    },
+    "lesson.running-count.try.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your turn"
+          }
+        }
+      }
+    },
+    "lesson.running-count.what.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The **running count** is the sum of the Hi-Lo values of every card you have seen since the shuffle. It starts at 0."
+          }
+        }
+      }
+    },
+    "lesson.running-count.what.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each new card moves it up, down, or leaves it where it is."
+          }
+        }
+      }
+    },
+    "lesson.running-count.what.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One number to remember"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.hard.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer is likely to bust with a 6 showing, so you stand and let it happen."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.hard.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hit"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.hard.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stand"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.hard.option3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surrender"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.hard.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have a hard 16 and the dealer shows a 6. What do you do?"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.hard.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With 17 or more, always stand. With 8 or less, always hit."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.hard.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With 13 to 16, stand when the dealer shows 2 to 6: the dealer is likely to bust. With 12, stand only against 4 to 6."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.hard.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hard hands"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.pairs.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pair of eights is always split. As one hand it is a 16, one of the worst totals."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.pairs.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stand"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.pairs.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Split"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.pairs.option3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surrender"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.pairs.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have two eights and the dealer shows a 10. What do you do?"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.pairs.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Always split aces and eights. Never split tens or fives: a pair of tens is already 20, and a pair of fives plays like a 10."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.pairs.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pairs"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.reading.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find your hand on the left and the dealer's card at the top. Where they meet is your play."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.reading.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A second letter is a backup. **Rh** means surrender, but hit if you cannot. **Ds** means double, but stand if you cannot."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.reading.text3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Ph** means split only if the table lets you double after splitting. If it does not, splitting is not worth it, so hit."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.reading.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rows and columns"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.soft.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A soft hand cannot bust with one more card, so you can be bolder: hit more often, and double against the dealer's weak cards."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.soft.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With soft 19 or more, stand."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.soft.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soft hands"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.summary.point1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hard 17 or more: stand. Hard 8 or less: hit."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.summary.point2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hard 13–16: stand against 2–6, otherwise hit or surrender."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.summary.point3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hard 11: double against 2–10. Hard 10: double against 2–9."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.summary.point4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soft 19 or more: stand."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.summary.point5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Always split aces and eights. Never split tens or fives."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.summary.point6" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surrender 16 against 9, 10 or ace, and 15 against 10."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.summary.point7" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Never take insurance."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.summary.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheat sheet"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.surrender.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A few hands lose so often that giving back half your bet is the cheaper choice: 16 against 9, 10 or ace, and 15 against 10."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.surrender.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If the table does not offer surrender, hit instead."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.surrender.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When to give up"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading the strategy chart"
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.why.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your hand: hard 16. What you should do depends on what the dealer shows."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.why.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Basic strategy** is the best way to play each hand when you do not count cards. It looks at two things: your hand and the dealer's face-up card."
+          }
+        }
+      }
+    },
+    "lesson.strategy-chart.why.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every hand has a best play"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double-after-split.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your first hand is 11, a great hand to double."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double-after-split.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 on the doubled hand's first bet, 10 more to double it, and 10 on the other hand: 30."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double-after-split.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "20"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double-after-split.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double-after-split.option3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "40"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double-after-split.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You bet 10, split, and double one of the two hands. How much do you have on the table?"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double-after-split.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A hand made by splitting is a normal hand. At most tables you can double it too."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double-after-split.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This makes splitting small pairs worth more. Some tables forbid it, and then a few of those pairs are better just hit. The chart marks them **Ph**."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double-after-split.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Double after a split"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You bet 10 and have 11. You double: 10 more goes on the table."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double.caption2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You get one card. Win now and you win 20 instead of 10."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doubling puts 20 on the hand, so you can win 20 or lose 20."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "15"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double.option3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "20"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You bet 10, double, and lose. How much do you lose?"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Double** means you add a second bet, as big as your first. In return you get exactly one more card, and that hand is finished."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Double"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.hit.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have 12 and hit."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.hit.caption2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A 7 arrives: now you have 19."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.hit.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Hit** means you take one more card. You can hit again and again, until you stop or go over 21."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.hit.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Stand** means you take no more cards. With 19, that is what you do."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.hit.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hit and stand"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.split.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pair of eights: one poor hand of 16."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.split.caption2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First hand."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.split.caption3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Second hand."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.split.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When your two cards are a pair, you can **split** them into two hands. You add a second bet for the new hand."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.split.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each eight now starts its own hand and gets a second card. You play the two hands one after the other."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.split.text3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Split aces are the exception: each gets only one more card."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.split.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Split"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.summary.point1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hit: take a card. Stand: take no more."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.summary.point2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Double: double your bet, take exactly one card."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.summary.point3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Split: turn a pair into two hands, each with its own bet."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.summary.point4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After a split you can usually double either hand."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.summary.point5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surrender: give up your first two cards, get half your bet back."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.summary.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheat sheet"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.surrender.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You bet 10 on this 16. Surrender and you get 5 back."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.surrender.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Surrender** means you give up before taking any card. You get half your bet back and lose the other half."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.surrender.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can only do it as your very first move, and not every table allows it."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.surrender.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surrender"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your moves"
+          }
+        }
+      }
+    },
+    "Lessons and charts" : {},
+    "Lessons you have seen, interactive strategy charts and a glossary will appear here." : {},
+    "Level" : {
+      "comment" : "Practice setting: how the level is chosen"
+    },
+    "Level %lld of %lld" : {
+      "comment" : "Practice setting: the fixed level, e.g. 'Level 4 of 5'\nPractice setting: the stored adaptive level, e.g. 'Level 2 of 5'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Level %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Level %lld of %lld · %@" : {
+      "comment" : "Practice row: the adaptive level, e.g. 'Level 2 of 8 · A card every 1.5 s'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Level %1$lld of %2$lld · %3$@"
+          }
+        }
+      }
+    },
+    "Level down: %@" : {
+      "comment" : "Session summary: the level went down, e.g. 'Level down: 7 s per hand'"
+    },
+    "Level up: %@" : {
+      "comment" : "Session summary: the level went up, e.g. 'Level up: A card every 1 s'"
+    },
+    "Library" : {},
+    "Lose %@" : {
+      "comment" : "Rules quiz answer: the player loses, e.g. 'Lose 10'"
+    },
+    "Low" : {
+      "comment" : "Card group: cards that raise the count"
+    },
+    "Milestone reached: %@" : {
+      "comment" : "Session summary: this session completed a milestone, e.g. 'Milestone reached: Hard hands'"
     },
     "milestone.basic-strategy.hard" : {
       "comment" : "Title from TrainingKit's chapters.json",
@@ -936,15 +2633,279 @@
         }
       }
     },
+    "Milestones reached" : {
+      "comment" : "Session summary: no milestone left for this drill"
+    },
+    "Mistakes to review" : {
+      "comment" : "Session summary section title"
+    },
+    "More counting systems will come in a later version." : {},
+    "Neutral" : {
+      "comment" : "Card group: cards that do not change the count"
+    },
+    "Next card" : {
+      "comment" : "Deck countdown: flips the next card"
+    },
+    "No answer" : {
+      "comment" : "Session summary: the time ran out"
+    },
+    "No answer in time, right: %@" : {
+      "comment" : "Session summary: a timed out answer"
+    },
+    "No answer in time, the count was %@" : {
+      "comment" : "Session summary: a count that timed out"
+    },
+    "No basic strategy chart covers these rules yet, so strategy drills cannot use them." : {},
+    "No statistics yet" : {},
+    "No strategy chart for these rules" : {},
+    "Nothing was deleted. Try again later." : {},
+    "OK" : {},
+    "One card at a time: give its count value." : {
+      "comment" : "Drill description"
+    },
+    "Pair of %@s" : {
+      "comment" : "A pair of number cards, e.g. 'Pair of 8s'"
+    },
+    "Pair of aces" : {
+      "comment" : "A pair of aces"
+    },
+    "Pair of tens" : {
+      "comment" : "A pair of ten-valued cards"
+    },
+    "Pairs" : {
+      "comment" : "Flashcard category"
+    },
+    "Paused" : {
+      "comment" : "Drill board while paused"
+    },
+    "Penetration" : {},
+    "Penetration is how much of the shoe is dealt before it is shuffled." : {},
+    "Pick another counting system in Settings." : {},
+    "Pick at least one kind of hand." : {
+      "comment" : "Practice settings: no flashcard category chosen"
+    },
+    "Play again" : {
+      "comment" : "Replays a lesson animation"
+    },
+    "Practice" : {},
+    "Practice again" : {
+      "comment" : "Starts another session of the same drill"
+    },
+    "Practice at a fixed level does not change your level." : {
+      "comment" : "Session summary for a fixed level session"
+    },
+    "Practice these mistakes" : {
+      "comment" : "Starts another session; missed hands come back first"
+    },
+    "Progress could not be reset" : {},
+    "Push: nothing won or lost" : {
+      "comment" : "Rules quiz answer: a tie"
+    },
+    "Questions" : {
+      "comment" : "Session summary stat: questions answered"
+    },
+    "Reset progress" : {},
+    "Reset progress?" : {},
+    "Restore defaults" : {},
+    "Resume" : {
+      "comment" : "Button that continues a paused drill"
+    },
+    "Review" : {
+      "comment" : "Button that shows every card since the last count check"
+    },
+    "Right" : {
+      "comment" : "Session summary: label before the right play"
+    },
+    "Right answer" : {},
+    "Right, the count is %@" : {
+      "comment" : "Count check: a right count, e.g. 'Right, the count is +2'"
+    },
+    "Rules quiz" : {
+      "comment" : "Drill name"
+    },
+    "Running count" : {
+      "comment" : "Drill name"
+    },
+    "Running count: %@" : {
+      "comment" : "The running count, signed, e.g. +2"
+    },
+    "Same level: %@" : {
+      "comment" : "Session summary: the level did not change"
+    },
+    "Session complete" : {
+      "comment" : "Session summary title"
+    },
+    "Settings" : {},
+    "Shuffle" : {
+      "comment" : "Running count drill: the shoe is shuffled"
+    },
+    "Soft %lld" : {
+      "comment" : "A soft hand total"
+    },
+    "Soft hands" : {
+      "comment" : "Flashcard category"
+    },
     "split" : {
       "comment" : "A blackjack play inside a sentence, e.g. 'split against 2'"
+    },
+    "Split" : {
+      "comment" : "A blackjack play: split a pair into two hands"
     },
     "stand" : {
       "comment" : "A blackjack play inside a sentence, e.g. 'stand against 2'"
     },
+    "Stand" : {
+      "comment" : "A blackjack play: take no more cards"
+    },
+    "Stands" : {
+      "comment" : "Dealer on soft 17: the dealer stands"
+    },
+    "Start" : {
+      "comment" : "Starts a practice session"
+    },
+    "Start over" : {},
+    "Started at %@" : {
+      "comment" : "Review strip: the count before its first card"
+    },
+    "Starts where you left off and moves with your answers." : {
+      "comment" : "Practice settings: explains the adaptive level"
+    },
+    "Stats" : {},
+    "Strategy drills need a basic strategy chart for your table rules. Change the rules in Settings." : {},
+    "Strategy flashcards" : {
+      "comment" : "Drill name"
+    },
     "surrender" : {
       "comment" : "A blackjack play inside a sentence, e.g. 'surrender against 10'"
-    }
+    },
+    "Surrender" : {
+      "comment" : "A blackjack play: give up half the bet\nFlashcard category"
+    },
+    "Tap a card to add it" : {},
+    "Taps you feel for right and wrong answers, count checks and keypad keys." : {},
+    "The clock runs from the first card to your answer." : {
+      "comment" : "Hint at the bottom of the deck countdown"
+    },
+    "The count is never shown. A check comes at a random moment." : {
+      "comment" : "Hint at the bottom of the running count drill until the first check"
+    },
+    "The count starts again at %@." : {
+      "comment" : "Running count drill after a shuffle, e.g. 'The count starts again at 0.'"
+    },
+    "The count was %@" : {
+      "comment" : "Count check: the right count, e.g. 'The count was +2'"
+    },
+    "The dealer hits" : {
+      "comment" : "Rules quiz answer"
+    },
+    "The dealer stands" : {
+      "comment" : "Rules quiz answer"
+    },
+    "The hidden card" : {
+      "comment" : "The deck countdown's hidden card question"
+    },
+    "The hidden card was a high card" : {
+      "comment" : "Deck countdown: the hidden card's group"
+    },
+    "The hidden card was a low card" : {
+      "comment" : "Deck countdown: the hidden card's group"
+    },
+    "The hidden card was a neutral card" : {
+      "comment" : "Deck countdown: the hidden card's group"
+    },
+    "The right play is %@" : {
+      "comment" : "Feedback panel title, e.g. 'The right play is Double'"
+    },
+    "This hand comes from a split." : {
+      "comment" : "Rules quiz: the hand was split from a pair"
+    },
+    "This session could not be saved." : {
+      "comment" : "Session summary when saving failed"
+    },
+    "Time's up" : {
+      "comment" : "Feedback when no answer came in time"
+    },
+    "Totals and who wins" : {
+      "comment" : "Rules quiz level"
+    },
+    "Totals, blackjack and bust" : {
+      "comment" : "Rules quiz level"
+    },
+    "Totals, blackjack, who wins and what the dealer does." : {
+      "comment" : "Drill description"
+    },
+    "Train with the screen locked: cards read aloud, count checks and strategy questions. Coming in a later version." : {},
+    "Unlock every chapter in Practice" : {},
+    "Unlocking chapters lets you try their drills before passing the exams. Your progress stays as it is." : {},
+    "Version" : {},
+    "Voice" : {},
+    "Well done." : {
+      "comment" : "Session summary after a milestone"
+    },
+    "What is this hand?" : {
+      "comment" : "Rules quiz question about a hand's value"
+    },
+    "What's the running count?" : {
+      "comment" : "Count check sheet title"
+    },
+    "Which card was hidden?" : {
+      "comment" : "Deck countdown: question about the card that was never shown"
+    },
+    "Which of these can you do now?" : {
+      "comment" : "Rules quiz question about allowed actions"
+    },
+    "Win %@" : {
+      "comment" : "Rules quiz answer: the player wins, e.g. 'Win 15'"
+    },
+    "Wrong" : {
+      "comment" : "VoiceOver value of the tapped choice when it was wrong"
+    },
+    "You" : {
+      "comment" : "The player's side of the table; also the column of the player's hands in a chart"
+    },
+    "You bet %@. What do you win or lose?" : {
+      "comment" : "Rules quiz question about a finished round, e.g. 'You bet 10. What do you win or lose?'"
+    },
+    "You chose %@" : {
+      "comment" : "Deck countdown: the group the user chose, e.g. 'You chose High'\nFeedback panel, e.g. 'You chose Stand'"
+    },
+    "You doubled" : {
+      "comment" : "Rules quiz: the player doubled this hand"
+    },
+    "You said %@" : {
+      "comment" : "Card values feedback, e.g. 'You said +1'\nCount check: the user's wrong count, e.g. 'You said +1'"
+    },
+    "You said %@, right: %@" : {
+      "comment" : "Session summary: a wrong answer in words",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You said %1$@, right: %2$@"
+          }
+        }
+      }
+    },
+    "You said %@, the count was %@" : {
+      "comment" : "Session summary: a wrong count, e.g. 'You said +4, the count was +5'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You said %1$@, the count was %2$@"
+          }
+        }
+      }
+    },
+    "You surrendered" : {
+      "comment" : "Rules quiz: the player surrendered this hand"
+    },
+    "Your accuracy, answer times and strategy mistakes will appear here after your first session." : {},
+    "Your answer, not right" : {},
+    "Your answers still count for mastery, but your level does not change." : {
+      "comment" : "Practice settings: explains a fixed level"
+    },
+    "Your learning path" : {}
   },
   "version" : "1.0"
 }

@@ -1,0 +1,346 @@
+{
+  "lessons": [
+    {
+      "id": "rules-of-the-game",
+      "chapter": "basic-strategy",
+      "title": "lesson.rules-of-the-game.title",
+      "cards": [
+        {
+          "id": "goal",
+          "title": "lesson.rules-of-the-game.goal.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.rules-of-the-game.goal.text1"},
+            {"type": "image", "image": "cards", "cards": ["As", "Kh"], "total": true, "caption": "lesson.rules-of-the-game.goal.caption1"}
+          ]
+        },
+        {
+          "id": "values",
+          "title": "lesson.rules-of-the-game.values.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.rules-of-the-game.values.text1"},
+            {"type": "text", "text": "lesson.rules-of-the-game.values.text2"},
+            {"type": "interactive", "demo": "handValue"}
+          ]
+        },
+        {
+          "id": "soft",
+          "title": "lesson.rules-of-the-game.soft.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.rules-of-the-game.soft.text1"},
+            {"type": "image", "image": "cards", "cards": ["Ad", "6s"], "total": true, "caption": "lesson.rules-of-the-game.soft.caption1"},
+            {"type": "text", "text": "lesson.rules-of-the-game.soft.text2"},
+            {"type": "image", "image": "cards", "cards": ["Ad", "6s", "Th"], "total": true, "caption": "lesson.rules-of-the-game.soft.caption2"},
+            {"type": "text", "text": "lesson.rules-of-the-game.soft.text3"}
+          ]
+        },
+        {
+          "id": "deal",
+          "title": "lesson.rules-of-the-game.deal.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.rules-of-the-game.deal.text1"},
+            {"type": "animation", "animation": "deal", "cards": ["9h", "Ts", "7c", "Kd"]},
+            {"type": "text", "text": "lesson.rules-of-the-game.deal.text2"}
+          ]
+        },
+        {
+          "id": "choices",
+          "title": "lesson.rules-of-the-game.choices.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.rules-of-the-game.choices.text1"},
+            {"type": "text", "text": "lesson.rules-of-the-game.choices.text2"},
+            {"type": "text", "text": "lesson.rules-of-the-game.choices.text3"},
+            {"type": "text", "text": "lesson.rules-of-the-game.choices.text4"},
+            {"type": "text", "text": "lesson.rules-of-the-game.choices.text5"}
+          ]
+        },
+        {
+          "id": "dealer",
+          "title": "lesson.rules-of-the-game.dealer.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.rules-of-the-game.dealer.text1"},
+            {"type": "image", "image": "cards", "cards": ["Ad", "6s"], "total": true},
+            {"type": "question", "prompt": "lesson.rules-of-the-game.dealer.question", "options": ["lesson.rules-of-the-game.dealer.option1", "lesson.rules-of-the-game.dealer.option2"], "answer": 1, "explanation": "lesson.rules-of-the-game.dealer.explanation"}
+          ]
+        },
+        {
+          "id": "winning",
+          "title": "lesson.rules-of-the-game.winning.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.rules-of-the-game.winning.text1"},
+            {"type": "text", "text": "lesson.rules-of-the-game.winning.text2"},
+            {"type": "question", "prompt": "lesson.rules-of-the-game.winning.question", "options": ["lesson.rules-of-the-game.winning.option1", "lesson.rules-of-the-game.winning.option2", "lesson.rules-of-the-game.winning.option3"], "answer": 1, "explanation": "lesson.rules-of-the-game.winning.explanation"}
+          ]
+        },
+        {
+          "id": "summary",
+          "title": "lesson.rules-of-the-game.summary.title",
+          "blocks": [
+            {"type": "summary", "points": ["lesson.rules-of-the-game.summary.point1", "lesson.rules-of-the-game.summary.point2", "lesson.rules-of-the-game.summary.point3", "lesson.rules-of-the-game.summary.point4", "lesson.rules-of-the-game.summary.point5", "lesson.rules-of-the-game.summary.point6"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "your-moves",
+      "chapter": "basic-strategy",
+      "title": "lesson.your-moves.title",
+      "cards": [
+        {
+          "id": "hit",
+          "title": "lesson.your-moves.hit.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.your-moves.hit.text1"},
+            {"type": "image", "image": "cards", "cards": ["Th", "2c"], "total": true, "caption": "lesson.your-moves.hit.caption1"},
+            {"type": "image", "image": "cards", "cards": ["Th", "2c", "7d"], "total": true, "caption": "lesson.your-moves.hit.caption2"},
+            {"type": "text", "text": "lesson.your-moves.hit.text2"}
+          ]
+        },
+        {
+          "id": "double",
+          "title": "lesson.your-moves.double.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.your-moves.double.text1"},
+            {"type": "image", "image": "cards", "cards": ["6h", "5c"], "total": true, "caption": "lesson.your-moves.double.caption1"},
+            {"type": "image", "image": "cards", "cards": ["6h", "5c", "Kd"], "total": true, "caption": "lesson.your-moves.double.caption2"},
+            {"type": "question", "prompt": "lesson.your-moves.double.question", "options": ["lesson.your-moves.double.option1", "lesson.your-moves.double.option2", "lesson.your-moves.double.option3"], "answer": 2, "explanation": "lesson.your-moves.double.explanation"}
+          ]
+        },
+        {
+          "id": "split",
+          "title": "lesson.your-moves.split.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.your-moves.split.text1"},
+            {"type": "image", "image": "cards", "cards": ["8h", "8c"], "total": true, "caption": "lesson.your-moves.split.caption1"},
+            {"type": "text", "text": "lesson.your-moves.split.text2"},
+            {"type": "image", "image": "cards", "cards": ["8h", "3d"], "total": true, "caption": "lesson.your-moves.split.caption2"},
+            {"type": "image", "image": "cards", "cards": ["8c", "Th"], "total": true, "caption": "lesson.your-moves.split.caption3"},
+            {"type": "text", "text": "lesson.your-moves.split.text3"}
+          ]
+        },
+        {
+          "id": "double-after-split",
+          "title": "lesson.your-moves.double-after-split.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.your-moves.double-after-split.text1"},
+            {"type": "image", "image": "cards", "cards": ["8h", "3d"], "total": true, "caption": "lesson.your-moves.double-after-split.caption1"},
+            {"type": "text", "text": "lesson.your-moves.double-after-split.text2"},
+            {"type": "question", "prompt": "lesson.your-moves.double-after-split.question", "options": ["lesson.your-moves.double-after-split.option1", "lesson.your-moves.double-after-split.option2", "lesson.your-moves.double-after-split.option3"], "answer": 1, "explanation": "lesson.your-moves.double-after-split.explanation"}
+          ]
+        },
+        {
+          "id": "surrender",
+          "title": "lesson.your-moves.surrender.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.your-moves.surrender.text1"},
+            {"type": "image", "image": "cards", "cards": ["Th", "6c"], "total": true, "caption": "lesson.your-moves.surrender.caption1"},
+            {"type": "text", "text": "lesson.your-moves.surrender.text2"}
+          ]
+        },
+        {
+          "id": "summary",
+          "title": "lesson.your-moves.summary.title",
+          "blocks": [
+            {"type": "summary", "points": ["lesson.your-moves.summary.point1", "lesson.your-moves.summary.point2", "lesson.your-moves.summary.point3", "lesson.your-moves.summary.point4", "lesson.your-moves.summary.point5"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strategy-chart",
+      "chapter": "basic-strategy",
+      "title": "lesson.strategy-chart.title",
+      "cards": [
+        {
+          "id": "why",
+          "title": "lesson.strategy-chart.why.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.strategy-chart.why.text1"},
+            {"type": "image", "image": "cards", "cards": ["Th", "6c"], "total": true, "caption": "lesson.strategy-chart.why.caption1"}
+          ]
+        },
+        {
+          "id": "reading",
+          "title": "lesson.strategy-chart.reading.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.strategy-chart.reading.text1"},
+            {"type": "image", "image": "strategyChart", "rows": ["hard:15", "hard:16", "hard:17"]},
+            {"type": "image", "image": "chartLegend"},
+            {"type": "text", "text": "lesson.strategy-chart.reading.text2"},
+            {"type": "text", "text": "lesson.strategy-chart.reading.text3"}
+          ]
+        },
+        {
+          "id": "hard",
+          "title": "lesson.strategy-chart.hard.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.strategy-chart.hard.text1"},
+            {"type": "text", "text": "lesson.strategy-chart.hard.text2"},
+            {"type": "image", "image": "strategyChart", "rows": ["hard:8", "hard:9", "hard:10", "hard:11", "hard:12", "hard:13", "hard:16", "hard:17"]},
+            {"type": "question", "prompt": "lesson.strategy-chart.hard.question", "options": ["lesson.strategy-chart.hard.option1", "lesson.strategy-chart.hard.option2", "lesson.strategy-chart.hard.option3"], "answer": 1, "explanation": "lesson.strategy-chart.hard.explanation"}
+          ]
+        },
+        {
+          "id": "soft",
+          "title": "lesson.strategy-chart.soft.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.strategy-chart.soft.text1"},
+            {"type": "image", "image": "strategyChart", "rows": ["soft:13", "soft:15", "soft:17", "soft:18", "soft:19"]},
+            {"type": "text", "text": "lesson.strategy-chart.soft.text2"}
+          ]
+        },
+        {
+          "id": "pairs",
+          "title": "lesson.strategy-chart.pairs.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.strategy-chart.pairs.text1"},
+            {"type": "image", "image": "strategyChart", "rows": ["pair:5", "pair:8", "pair:9", "pair:T", "pair:A"]},
+            {"type": "question", "prompt": "lesson.strategy-chart.pairs.question", "options": ["lesson.strategy-chart.pairs.option1", "lesson.strategy-chart.pairs.option2", "lesson.strategy-chart.pairs.option3"], "answer": 1, "explanation": "lesson.strategy-chart.pairs.explanation"}
+          ]
+        },
+        {
+          "id": "surrender",
+          "title": "lesson.strategy-chart.surrender.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.strategy-chart.surrender.text1"},
+            {"type": "image", "image": "strategyChart", "rows": ["hard:15", "hard:16"]},
+            {"type": "text", "text": "lesson.strategy-chart.surrender.text2"}
+          ]
+        },
+        {
+          "id": "summary",
+          "title": "lesson.strategy-chart.summary.title",
+          "blocks": [
+            {"type": "summary", "points": ["lesson.strategy-chart.summary.point1", "lesson.strategy-chart.summary.point2", "lesson.strategy-chart.summary.point3", "lesson.strategy-chart.summary.point4", "lesson.strategy-chart.summary.point5", "lesson.strategy-chart.summary.point6", "lesson.strategy-chart.summary.point7"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hi-lo-values",
+      "chapter": "running-count",
+      "title": "lesson.hi-lo-values.title",
+      "cards": [
+        {
+          "id": "why",
+          "title": "lesson.hi-lo-values.why.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.hi-lo-values.why.text1"},
+            {"type": "text", "text": "lesson.hi-lo-values.why.text2"}
+          ]
+        },
+        {
+          "id": "values",
+          "title": "lesson.hi-lo-values.values.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.hi-lo-values.values.text1"},
+            {"type": "image", "image": "countValues"}
+          ]
+        },
+        {
+          "id": "meaning",
+          "title": "lesson.hi-lo-values.meaning.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.hi-lo-values.meaning.text1"},
+            {"type": "image", "image": "cards", "cards": ["2s", "4h", "6d"], "caption": "lesson.hi-lo-values.meaning.caption1"},
+            {"type": "text", "text": "lesson.hi-lo-values.meaning.text2"},
+            {"type": "image", "image": "cards", "cards": ["Tc", "Qs", "Ah"], "caption": "lesson.hi-lo-values.meaning.caption2"}
+          ]
+        },
+        {
+          "id": "check",
+          "title": "lesson.hi-lo-values.check.title",
+          "blocks": [
+            {"type": "image", "image": "cards", "cards": ["5h"]},
+            {"type": "question", "prompt": "lesson.hi-lo-values.check.question", "options": ["lesson.hi-lo-values.check.option1", "lesson.hi-lo-values.check.option2", "lesson.hi-lo-values.check.option3"], "answer": 0, "explanation": "lesson.hi-lo-values.check.explanation"}
+          ]
+        },
+        {
+          "id": "pairs",
+          "title": "lesson.hi-lo-values.pairs.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.hi-lo-values.pairs.text1"},
+            {"type": "image", "image": "cards", "cards": ["5c", "Kd"], "caption": "lesson.hi-lo-values.pairs.caption1"},
+            {"type": "question", "prompt": "lesson.hi-lo-values.pairs.question", "options": ["lesson.hi-lo-values.pairs.option1", "lesson.hi-lo-values.pairs.option2", "lesson.hi-lo-values.pairs.option3"], "answer": 2, "explanation": "lesson.hi-lo-values.pairs.explanation"}
+          ]
+        },
+        {
+          "id": "balance",
+          "title": "lesson.hi-lo-values.balance.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.hi-lo-values.balance.text1"},
+            {"type": "text", "text": "lesson.hi-lo-values.balance.text2"}
+          ]
+        },
+        {
+          "id": "summary",
+          "title": "lesson.hi-lo-values.summary.title",
+          "blocks": [
+            {"type": "summary", "points": ["lesson.hi-lo-values.summary.point1", "lesson.hi-lo-values.summary.point2", "lesson.hi-lo-values.summary.point3", "lesson.hi-lo-values.summary.point4", "lesson.hi-lo-values.summary.point5"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "running-count",
+      "chapter": "running-count",
+      "title": "lesson.running-count.title",
+      "cards": [
+        {
+          "id": "what",
+          "title": "lesson.running-count.what.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.running-count.what.text1"},
+            {"type": "text", "text": "lesson.running-count.what.text2"}
+          ]
+        },
+        {
+          "id": "example",
+          "title": "lesson.running-count.example.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.running-count.example.text1"},
+            {"type": "animation", "animation": "countAlong", "cards": ["5s", "Kh", "3d", "9c", "2h"]}
+          ]
+        },
+        {
+          "id": "try",
+          "title": "lesson.running-count.try.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.running-count.try.text1"},
+            {"type": "interactive", "demo": "runningCount"}
+          ]
+        },
+        {
+          "id": "every",
+          "title": "lesson.running-count.every.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.running-count.every.text1"},
+            {"type": "question", "prompt": "lesson.running-count.every.question", "options": ["lesson.running-count.every.option1", "lesson.running-count.every.option2", "lesson.running-count.every.option3"], "answer": 1, "explanation": "lesson.running-count.every.explanation"}
+          ]
+        },
+        {
+          "id": "groups",
+          "title": "lesson.running-count.groups.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.running-count.groups.text1"},
+            {"type": "image", "image": "cards", "cards": ["6h", "Js", "3c"], "caption": "lesson.running-count.groups.caption1"}
+          ]
+        },
+        {
+          "id": "shuffle",
+          "title": "lesson.running-count.shuffle.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.running-count.shuffle.text1"},
+            {"type": "question", "prompt": "lesson.running-count.shuffle.question", "options": ["lesson.running-count.shuffle.option1", "lesson.running-count.shuffle.option2", "lesson.running-count.shuffle.option3"], "answer": 1, "explanation": "lesson.running-count.shuffle.explanation"}
+          ]
+        },
+        {
+          "id": "summary",
+          "title": "lesson.running-count.summary.title",
+          "blocks": [
+            {"type": "summary", "points": ["lesson.running-count.summary.point1", "lesson.running-count.summary.point2", "lesson.running-count.summary.point3", "lesson.running-count.summary.point4"]}
+          ]
+        }
+      ]
+    }
+  ]
+}
