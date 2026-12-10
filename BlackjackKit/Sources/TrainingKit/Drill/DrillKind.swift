@@ -1,5 +1,5 @@
 /// The drills of chapters 1 and 2. Records, adaptive settings and mastery are kept per kind.
-public enum DrillKind: String, CaseIterable, Codable, Hashable, Sendable {
+public enum DrillKind: String, CaseIterable, Codable, CodingKeyRepresentable, Hashable, Sendable {
     /// Multiple choice questions about the rules: totals, soft or hard, blackjack, bust, who wins, the dealer.
     case rulesQuiz
     /// A two-card hand against a dealer up card; the answer is the basic strategy play.
@@ -10,6 +10,17 @@ public enum DrillKind: String, CaseIterable, Codable, Hashable, Sendable {
     case runningCount
     /// One deck flipped by the user; the answer comes at the end, against the clock.
     case deckCountdown
+
+    /// Levels in the drill's ladder.
+    public var levelCount: Int {
+        switch self {
+        case .rulesQuiz: RulesQuizDrill.ladder.count
+        case .strategyFlashcards: StrategyFlashcardsDrill.ladder.count
+        case .hiLoValues: CardValuesDrill.ladder.count
+        case .runningCount: RunningCountDrill.ladder.count
+        case .deckCountdown: DeckCountdownDrill.ladder.count
+        }
+    }
 
     /// Questions in one practice session (D18): a deck countdown is one deck, so one question.
     public var questionsPerSession: Int {

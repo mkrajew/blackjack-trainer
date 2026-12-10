@@ -1,0 +1,37 @@
+{
+  "chapters": [
+    {
+      "id": "basic-strategy",
+      "number": 1,
+      "title": "chapter.basic-strategy.title",
+      "available": true,
+      "drills": ["rulesQuiz", "strategyFlashcards"],
+      "milestones": [
+        { "id": "rules", "title": "milestone.basic-strategy.rules", "kind": "level", "drill": "rulesQuiz", "level": 4 },
+        { "id": "hard", "title": "milestone.basic-strategy.hard", "kind": "mastery", "category": "hard", "share": 0.9 },
+        { "id": "soft", "title": "milestone.basic-strategy.soft", "kind": "mastery", "category": "soft", "share": 0.9 },
+        { "id": "pairs", "title": "milestone.basic-strategy.pairs", "kind": "mastery", "category": "pairs", "share": 0.9 },
+        { "id": "surrender", "title": "milestone.basic-strategy.surrender", "kind": "mastery", "category": "surrender", "share": 1 }
+      ],
+      "exam": { "drill": "strategyFlashcards", "level": 5, "questions": 50, "passAt": 48 }
+    },
+    {
+      "id": "running-count",
+      "number": 2,
+      "title": "chapter.running-count.title",
+      "available": true,
+      "drills": ["hiLoValues", "runningCount", "deckCountdown"],
+      "milestones": [
+        { "id": "card-values", "title": "milestone.running-count.card-values", "kind": "level", "drill": "hiLoValues", "level": 5 },
+        { "id": "single-cards", "title": "milestone.running-count.single-cards", "kind": "level", "drill": "runningCount", "level": 3 },
+        { "id": "fast-cards", "title": "milestone.running-count.fast-cards", "kind": "level", "drill": "runningCount", "level": 5 },
+        { "id": "groups", "title": "milestone.running-count.groups", "kind": "level", "drill": "runningCount", "level": 8 },
+        { "id": "countdown", "title": "milestone.running-count.countdown", "kind": "level", "drill": "deckCountdown", "level": 4 }
+      ],
+      "exam": { "drill": "deckCountdown", "level": 5, "checks": 2, "questions": 3, "passAt": 3 }
+    },
+    { "id": "true-count-and-betting", "number": 3, "title": "chapter.true-count-and-betting.title", "available": false },
+    { "id": "deviations", "number": 4, "title": "chapter.deviations.title", "available": false },
+    { "id": "casino-table", "number": 5, "title": "chapter.casino-table.title", "available": false }
+  ]
+}

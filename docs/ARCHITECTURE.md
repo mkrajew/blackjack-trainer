@@ -37,7 +37,7 @@ BlackjackKit/              Swift package, Foundation only
   Package.swift
   Sources/
     BlackjackCore/         + Resources/ (counting systems, strategy charts, deviations as JSON)
-    TrainingKit/
+    TrainingKit/           + Resources/Chapters (chapters, milestones and exams as JSON)
   Tests/
     BlackjackCoreTests/    + test vectors (JSON)
     TrainingKitTests/
@@ -77,7 +77,7 @@ Turns the domain into learning.
 - **`TrainingSession`** (actor) — runs a drill and emits **events** as an `AsyncStream` (`showCards`, `shuffled`, `askQuestion`, `answerEvaluated`, `difficultyChanged`, `finished`). The presenter drives the pace (`start`, `advance`, `submit`, `end`); the session measures answer times with an injected `TrainingClock`, so a late answer counts as wrong. The visual UI and, later, the voice bridge both consume the same events — that is what makes the voice mode a new presentation, not new logic.
 - **`AdaptiveController`** — reads a window of recent results and moves the level up or down. Thresholds in one `AdaptiveConfig` per drill (D18); its state is Codable so the level carries over between sessions.
 - **Mastery & spaced repetition** — `StrategySituation` lists the 330 two-card decisions, derived from the strategy chart; `MasteryBook` keeps a Leitner box per item; `ReviewScheduler` picks the next item (missed items back after a few questions, then due items, new items, the rest) with a seeded generator.
-- **Chapters, milestones, exams** — chapter definitions (which drills, milestone criteria, exam conditions) as data.
+- **Chapters, milestones, exams** — `Curriculum` loads and validates `Resources/Chapters/chapters.json` (drills, milestone criteria, exam conditions; titles are String Catalog keys) and computes milestones, unlocking, test-out and "needs review" from `LearnerProgress` and the stored `AnswerRecord`s. `Exam` builds a session with no adaptation and no feedback, and grades it into an `ExamResult`.
 - **Results** — plain value types that the app persists; TrainingKit itself does not depend on SwiftData.
 
 ## DesignSystem
