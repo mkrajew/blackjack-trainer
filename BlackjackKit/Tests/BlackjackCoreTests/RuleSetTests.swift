@@ -88,4 +88,17 @@ struct RuleSetTests {
             try JSONDecoder().decode(RuleSet.self, from: Data(json.utf8))
         }
     }
+
+    @Test("The dealer draws below 17 and on soft 17 only when the rules say so")
+    func dealerDraws() {
+        var h17 = RuleSet.standard
+        h17.dealerHitsSoft17 = true
+        let hands = [
+            ["T", "6"], ["T", "7"], ["A", "6"], ["A", "7"], ["5", "A", "A"], ["4", "A", "A"], ["T", "6", "5"],
+        ].map {
+            Hand(cards($0))
+        }
+        #expect(hands.map(RuleSet.standard.dealerHits) == [true, false, false, false, false, true, false])
+        #expect(hands.map(h17.dealerHits) == [true, false, true, false, true, true, false])
+    }
 }

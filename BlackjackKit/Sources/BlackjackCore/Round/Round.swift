@@ -212,25 +212,25 @@ public struct Round: Sendable {
             if live || blackjacks { dealer.add(try draw()) }
         }
         if live && !dealer.isBlackjack {
-            while dealerHits {
+            while rules.dealerHits(dealer) {
                 dealer.add(try draw())
             }
         }
         settle()
     }
 
-    private var dealerHits: Bool {
-        dealer.total < 17 || (dealer.total == 17 && dealer.isSoft && rules.dealerHitsSoft17)
-    }
-
     // MARK: - Settlement
 
     private mutating func settle() {
-        let ratio = rules.blackjackPayout.ratio
         for spotIndex in spots.indices {
             for handIndex in spots[spotIndex].hands.indices {
                 let playerHand = spots[spotIndex].hands[handIndex]
-                let (outcome, net) = Self.result(of: playerHand, against: dealer, blackjackRatio: ratio)
+                let (outcome, net) = Self.settlement(
+                    of: playerHand.hand,
+                    bet: playerHand.bet,
+                    against: dealer,
+                    blackjackPayout: rules.blackjackPayout
+                )
                 spots[spotIndex].hands[handIndex].outcome = outcome
                 spots[spotIndex].hands[handIndex].net = net
                 spots[spotIndex].hands[handIndex].isFinished = true
@@ -244,17 +244,20 @@ public struct Round: Sendable {
         shoe.endRound()
     }
 
-    private static func result(
-        of playerHand: PlayerHand,
+    /// How a finished hand settles against the dealer's final hand: the outcome and the player's net win (a loss
+    /// is negative). A doubled hand plays for twice the bet; a surrendered hand loses half.
+    public static func settlement(
+        of hand: Hand,
+        bet: Double,
         against dealer: Hand,
-        blackjackRatio ratio: (numerator: Int, denominator: Int)
-    ) -> (Outcome, Double) {
-        let hand = playerHand.hand
-        let wager = playerHand.wager
+        blackjackPayout: RuleSet.BlackjackPayout
+    ) -> (outcome: Outcome, net: Double) {
+        let wager = hand.isDoubled ? 2 * bet : bet
         if hand.isSurrendered { return (.surrender, -wager / 2) }
         if hand.isBusted { return (.bust, -wager) }
         if hand.isBlackjack {
             if dealer.isBlackjack { return (.push, 0) }
+            let ratio = blackjackPayout.ratio
             return (.blackjack, wager * Double(ratio.numerator) / Double(ratio.denominator))
         }
         if dealer.isBlackjack || (!dealer.isBusted && dealer.total > hand.total) { return (.loss, -wager) }

@@ -113,6 +113,11 @@ public struct RuleSet: Hashable, Sendable {
         }
     }
 
+    /// Whether the dealer must draw to this hand: below 17, and on soft 17 when the dealer hits soft 17.
+    public func dealerHits(_ hand: Hand) -> Bool {
+        hand.total < 17 || (hand.total == 17 && hand.isSoft && dealerHitsSoft17)
+    }
+
     /// Throws when a value is outside what the engine supports.
     public func validate() throws(ValidationError) {
         guard (1...8).contains(decks) else { throw .decks(decks) }
