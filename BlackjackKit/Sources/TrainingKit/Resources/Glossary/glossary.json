@@ -1,0 +1,33 @@
+{
+  "terms": [
+    {"id": "basic-strategy", "term": "glossary.basic-strategy.term", "definition": "glossary.basic-strategy.definition"},
+    {"id": "blackjack", "term": "glossary.blackjack.term", "definition": "glossary.blackjack.definition"},
+    {"id": "bust", "term": "glossary.bust.term", "definition": "glossary.bust.definition"},
+    {"id": "card-counting", "term": "glossary.card-counting.term", "definition": "glossary.card-counting.definition"},
+    {"id": "cut-card", "term": "glossary.cut-card.term", "definition": "glossary.cut-card.definition"},
+    {"id": "deviation", "term": "glossary.deviation.term", "definition": "glossary.deviation.definition"},
+    {"id": "double-after-split", "term": "glossary.double-after-split.term", "definition": "glossary.double-after-split.definition"},
+    {"id": "double-down", "term": "glossary.double-down.term", "definition": "glossary.double-down.definition"},
+    {"id": "even-money", "term": "glossary.even-money.term", "definition": "glossary.even-money.definition"},
+    {"id": "hard-hand", "term": "glossary.hard-hand.term", "definition": "glossary.hard-hand.definition"},
+    {"id": "hi-lo", "term": "glossary.hi-lo.term", "definition": "glossary.hi-lo.definition"},
+    {"id": "hit", "term": "glossary.hit.term", "definition": "glossary.hit.definition"},
+    {"id": "hole-card", "term": "glossary.hole-card.term", "definition": "glossary.hole-card.definition"},
+    {"id": "house-edge", "term": "glossary.house-edge.term", "definition": "glossary.house-edge.definition"},
+    {"id": "insurance", "term": "glossary.insurance.term", "definition": "glossary.insurance.definition"},
+    {"id": "late-surrender", "term": "glossary.late-surrender.term", "definition": "glossary.late-surrender.definition"},
+    {"id": "pair", "term": "glossary.pair.term", "definition": "glossary.pair.definition"},
+    {"id": "peek", "term": "glossary.peek.term", "definition": "glossary.peek.definition"},
+    {"id": "penetration", "term": "glossary.penetration.term", "definition": "glossary.penetration.definition"},
+    {"id": "push", "term": "glossary.push.term", "definition": "glossary.push.definition"},
+    {"id": "running-count", "term": "glossary.running-count.term", "definition": "glossary.running-count.definition"},
+    {"id": "shoe", "term": "glossary.shoe.term", "definition": "glossary.shoe.definition"},
+    {"id": "soft-17-rule", "term": "glossary.soft-17-rule.term", "definition": "glossary.soft-17-rule.definition"},
+    {"id": "soft-hand", "term": "glossary.soft-hand.term", "definition": "glossary.soft-hand.definition"},
+    {"id": "split", "term": "glossary.split.term", "definition": "glossary.split.definition"},
+    {"id": "stand", "term": "glossary.stand.term", "definition": "glossary.stand.definition"},
+    {"id": "surrender", "term": "glossary.surrender.term", "definition": "glossary.surrender.definition"},
+    {"id": "true-count", "term": "glossary.true-count.term", "definition": "glossary.true-count.definition"},
+    {"id": "up-card", "term": "glossary.up-card.term", "definition": "glossary.up-card.definition"}
+  ]
+}
