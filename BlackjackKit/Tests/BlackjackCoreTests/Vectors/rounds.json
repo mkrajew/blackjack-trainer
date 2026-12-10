@@ -1,0 +1,206 @@
+{
+  "description": "Scripted rounds on stacked shoes. 'shoe' lists rank codes in dealing order: one card to each spot, the dealer's up card, a second card to each spot, the hole card (hole-card games only), then hits, doubles, split cards and dealer draws. 'insurance' lists the spots that buy insurance when it is offered. 'actions' are played on whichever hand is current. Nets are in betting units.",
+  "vectors": [
+    {
+      "name": "Dealer stands on soft 17 under S17",
+      "rules": { "decks": 6, "dealerHitsSoft17": false, "doubleAfterSplit": true, "surrender": "late" },
+      "shoe": ["T", "6", "8", "A", "3"],
+      "bets": [1],
+      "actions": ["stand"],
+      "expected": {
+        "dealer": ["6", "A"],
+        "revealed": ["T", "6", "8", "A"],
+        "spots": [{ "net": 1, "hands": [{ "cards": ["T", "8"], "outcome": "win", "net": 1 }] }]
+      }
+    },
+    {
+      "name": "Dealer hits soft 17 under H17",
+      "rules": { "decks": 6, "dealerHitsSoft17": true, "doubleAfterSplit": true, "surrender": "late" },
+      "shoe": ["T", "6", "8", "A", "3"],
+      "bets": [1],
+      "actions": ["stand"],
+      "expected": {
+        "dealer": ["6", "A", "3"],
+        "revealed": ["T", "6", "8", "A", "3"],
+        "spots": [{ "net": -1, "hands": [{ "cards": ["T", "8"], "outcome": "loss", "net": -1 }] }]
+      }
+    },
+    {
+      "name": "Dealer blackjack with insurance taken: insurance pays 2:1",
+      "rules": { "decks": 6, "dealerHitsSoft17": false, "doubleAfterSplit": true, "surrender": "late" },
+      "shoe": ["T", "A", "9", "K"],
+      "bets": [1],
+      "insurance": [0],
+      "actions": [],
+      "expected": {
+        "dealer": ["A", "K"],
+        "revealed": ["T", "A", "9", "K"],
+        "spots": [{ "net": 0, "insuranceNet": 1, "hands": [{ "cards": ["T", "9"], "outcome": "loss", "net": -1 }] }]
+      }
+    },
+    {
+      "name": "Dealer blackjack with insurance declined",
+      "rules": { "decks": 6, "dealerHitsSoft17": false, "doubleAfterSplit": true, "surrender": "late" },
+      "shoe": ["T", "A", "9", "K"],
+      "bets": [1],
+      "insurance": [],
+      "actions": [],
+      "expected": {
+        "dealer": ["A", "K"],
+        "spots": [{ "net": -1, "hands": [{ "cards": ["T", "9"], "outcome": "loss", "net": -1 }] }]
+      }
+    },
+    {
+      "name": "Insurance taken, dealer has no blackjack: insurance is lost and play goes on",
+      "rules": { "decks": 6, "dealerHitsSoft17": false, "doubleAfterSplit": true, "surrender": "late" },
+      "shoe": ["T", "A", "T", "7"],
+      "bets": [2],
+      "insurance": [0],
+      "actions": ["stand"],
+      "expected": {
+        "dealer": ["A", "7"],
+        "spots": [{ "net": 1, "insuranceNet": -1, "hands": [{ "cards": ["T", "T"], "outcome": "win", "net": 2 }] }]
+      }
+    },
+    {
+      "name": "Player and dealer blackjack push",
+      "rules": { "decks": 6, "dealerHitsSoft17": false, "doubleAfterSplit": true, "surrender": "late" },
+      "shoe": ["A", "A", "K", "K"],
+      "bets": [1],
+      "insurance": [],
+      "actions": [],
+      "expected": {
+        "dealer": ["A", "K"],
+        "spots": [{ "net": 0, "hands": [{ "cards": ["A", "K"], "outcome": "push", "net": 0 }] }]
+      }
+    },
+    {
+      "name": "Player blackjack pays 3:2 and the dealer does not draw",
+      "rules": { "decks": 6, "dealerHitsSoft17": false, "doubleAfterSplit": true, "surrender": "late" },
+      "shoe": ["A", "9", "K", "7", "5"],
+      "bets": [1],
+      "actions": [],
+      "expected": {
+        "dealer": ["9", "7"],
+        "spots": [{ "net": 1.5, "hands": [{ "cards": ["A", "K"], "outcome": "blackjack", "net": 1.5 }] }]
+      }
+    },
+    {
+      "name": "Player blackjack pays 6:5 where the rules say so",
+      "rules": { "decks": 6, "dealerHitsSoft17": false, "doubleAfterSplit": true, "surrender": "late", "blackjackPayout": "6:5" },
+      "shoe": ["A", "9", "K", "7"],
+      "bets": [10],
+      "actions": [],
+      "expected": {
+        "dealer": ["9", "7"],
+        "spots": [{ "net": 12, "hands": [{ "cards": ["A", "K"], "outcome": "blackjack", "net": 12 }] }]
+      }
+    },
+    {
+      "name": "Late surrender after the dealer checks a ten: half the bet back",
+      "rules": { "decks": 6, "dealerHitsSoft17": false, "doubleAfterSplit": true, "surrender": "late" },
+      "shoe": ["T", "T", "6", "7", "5"],
+      "bets": [1],
+      "actions": ["surrender"],
+      "expected": {
+        "dealer": ["T", "7"],
+        "spots": [{ "net": -0.5, "hands": [{ "cards": ["T", "6"], "outcome": "surrender", "net": -0.5 }] }]
+      }
+    },
+    {
+      "name": "Player busts before the dealer plays; the dealer turns the hole card and stops",
+      "rules": { "decks": 6, "dealerHitsSoft17": false, "doubleAfterSplit": true, "surrender": "late" },
+      "shoe": ["T", "6", "6", "T", "9", "5"],
+      "bets": [1],
+      "actions": ["hit"],
+      "expected": {
+        "dealer": ["6", "T"],
+        "revealed": ["T", "6", "6", "9", "T"],
+        "spots": [{ "net": -1, "hands": [{ "cards": ["T", "6", "9"], "outcome": "bust", "net": -1 }] }]
+      }
+    },
+    {
+      "name": "Hitting to 21 ends the hand",
+      "rules": { "decks": 6, "dealerHitsSoft17": false, "doubleAfterSplit": true, "surrender": "late" },
+      "shoe": ["5", "T", "6", "7", "T"],
+      "bets": [1],
+      "actions": ["hit"],
+      "expected": {
+        "dealer": ["T", "7"],
+        "spots": [{ "net": 1, "hands": [{ "cards": ["5", "6", "T"], "outcome": "win", "net": 1 }] }]
+      }
+    },
+    {
+      "name": "Equal totals push",
+      "rules": { "decks": 6, "dealerHitsSoft17": false, "doubleAfterSplit": true, "surrender": "late" },
+      "shoe": ["T", "9", "9", "T"],
+      "bets": [1],
+      "actions": ["stand"],
+      "expected": {
+        "dealer": ["9", "T"],
+        "spots": [{ "net": 0, "hands": [{ "cards": ["T", "9"], "outcome": "push", "net": 0 }] }]
+      }
+    },
+    {
+      "name": "Split aces get one card each, and 21 after a split is not a blackjack",
+      "rules": { "decks": 6, "dealerHitsSoft17": false, "doubleAfterSplit": true, "surrender": "late" },
+      "shoe": ["A", "6", "A", "T", "9", "K", "5"],
+      "bets": [1],
+      "actions": ["split"],
+      "expected": {
+        "dealer": ["6", "T", "5"],
+        "revealed": ["A", "6", "A", "9", "K", "T", "5"],
+        "spots": [{
+          "net": -1,
+          "hands": [
+            { "cards": ["A", "9"], "outcome": "loss", "net": -1 },
+            { "cards": ["A", "K"], "outcome": "push", "net": 0 }
+          ]
+        }]
+      }
+    },
+    {
+      "name": "Double after split when the rules allow it; the second split hand gets its card when play reaches it",
+      "rules": { "decks": 6, "dealerHitsSoft17": false, "doubleAfterSplit": true, "surrender": "late" },
+      "shoe": ["8", "5", "8", "T", "3", "T", "2", "9"],
+      "bets": [1],
+      "actions": ["split", "double", "stand"],
+      "expected": {
+        "dealer": ["5", "T", "9"],
+        "revealed": ["8", "5", "8", "3", "T", "2", "T", "9"],
+        "spots": [{
+          "net": 3,
+          "hands": [
+            { "cards": ["8", "3", "T"], "outcome": "win", "net": 2 },
+            { "cards": ["8", "2"], "outcome": "win", "net": 1 }
+          ]
+        }]
+      }
+    },
+    {
+      "name": "Two spots: the dealer plays for the hand that is still live",
+      "rules": { "decks": 6, "dealerHitsSoft17": false, "doubleAfterSplit": true, "surrender": "late" },
+      "shoe": ["T", "T", "5", "6", "8", "7", "9", "3", "T"],
+      "bets": [1, 2],
+      "actions": ["hit", "stand"],
+      "expected": {
+        "dealer": ["5", "7", "3", "T"],
+        "spots": [
+          { "net": -1, "hands": [{ "cards": ["T", "6", "9"], "outcome": "bust", "net": -1 }] },
+          { "net": 2, "hands": [{ "cards": ["T", "8"], "outcome": "win", "net": 2 }] }
+        ]
+      }
+    },
+    {
+      "name": "No hole card (ENHC): a dealer blackjack also takes the doubled bet",
+      "rules": { "decks": 6, "dealerHitsSoft17": false, "doubleAfterSplit": true, "surrender": "none", "holeCard": "none" },
+      "shoe": ["6", "A", "5", "9", "K"],
+      "bets": [1],
+      "actions": ["double"],
+      "expected": {
+        "dealer": ["A", "K"],
+        "spots": [{ "net": -2, "hands": [{ "cards": ["6", "5", "9"], "outcome": "loss", "net": -2 }] }]
+      }
+    }
+  ]
+}
