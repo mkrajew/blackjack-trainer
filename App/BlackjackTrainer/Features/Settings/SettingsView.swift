@@ -7,7 +7,7 @@ struct SettingsView: View {
     @Environment(AppSettings.self) private var settings
     @Environment(\.dismiss) private var dismiss
 
-    private let countingSystems = (try? CountingSystem.builtIn()) ?? []
+    private static let countingSystems = (try? CountingSystem.builtIn()) ?? []
 
     var body: some View {
         @Bindable var settings = settings
@@ -16,10 +16,11 @@ struct SettingsView: View {
                 GameRulesSection(rules: $settings.rules)
                 Section {
                     Picker("Counting system", selection: $settings.countingSystemID) {
-                        ForEach(countingSystems, id: \.id) { system in
+                        ForEach(Self.countingSystems, id: \.id) { system in
                             Text(verbatim: system.name).tag(system.id)
                         }
                     }
+                    .pickerStyle(.navigationLink)
                 } header: {
                     Text("Counting")
                 } footer: {
@@ -66,18 +67,18 @@ private struct GameRulesSection: View {
 
     var body: some View {
         Section {
-            Picker("Decks", selection: $rules.decks) {
+            SegmentedRow("Decks", selection: $rules.decks) {
                 ForEach(Self.deckCounts, id: \.self) { decks in
                     Text(decks, format: .number).tag(decks)
                 }
             }
-            Picker("Dealer on soft 17", selection: $rules.dealerHitsSoft17) {
+            SegmentedRow("Dealer on soft 17", selection: $rules.dealerHitsSoft17) {
                 Text("Stands", comment: "Dealer on soft 17: the dealer stands").tag(false)
                 Text("Hits", comment: "Dealer on soft 17: the dealer takes another card").tag(true)
             }
             Toggle("Double after split", isOn: $rules.doubleAfterSplit)
             Toggle("Late surrender", isOn: lateSurrender)
-            Picker("Blackjack pays", selection: $rules.blackjackPayout) {
+            SegmentedRow("Blackjack pays", selection: $rules.blackjackPayout) {
                 Text(verbatim: "3:2").tag(RuleSet.BlackjackPayout.threeToTwo)
                 Text(verbatim: "6:5").tag(RuleSet.BlackjackPayout.sixToFive)
             }
@@ -123,6 +124,32 @@ private struct GameRulesSection: View {
         } set: { percent in
             rules.penetration = Double(percent) / 100
         }
+    }
+}
+
+/// A setting with a few short choices: its title above a segmented control, so every choice is visible and one tap
+/// picks it, with no menu to open.
+private struct SegmentedRow<Value: Hashable, Choices: View>: View {
+    let title: LocalizedStringKey
+    @Binding var selection: Value
+    let choices: Choices
+
+    init(_ title: LocalizedStringKey, selection: Binding<Value>, @ViewBuilder choices: () -> Choices) {
+        self.title = title
+        _selection = selection
+        self.choices = choices()
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            Text(title)
+            Picker(title, selection: $selection) {
+                choices
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+        }
+        .padding(.vertical, Spacing.xxs)
     }
 }
 
