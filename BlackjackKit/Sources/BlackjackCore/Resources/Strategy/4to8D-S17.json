@@ -1,0 +1,56 @@
+{
+  "id": "4to8D-S17",
+  "name": "4 to 8 decks, dealer stands on soft 17",
+  "rules": ["4D-S17", "4D-S17-LS", "4D-S17-DAS", "4D-S17-DAS-LS", "5D-S17", "5D-S17-LS", "5D-S17-DAS", "5D-S17-DAS-LS", "6D-S17", "6D-S17-LS", "6D-S17-DAS", "6D-S17-DAS-LS", "7D-S17", "7D-S17-LS", "7D-S17-DAS", "7D-S17-DAS-LS", "8D-S17", "8D-S17-LS", "8D-S17-DAS", "8D-S17-DAS-LS"],
+  "reference": {
+    "source": "Wizard of Odds (Michael Shackleford), 4-Deck to 8-Deck Blackjack Strategy: chart '4-8 Decks, Dealer Stands on Soft 17' and the page's 'Basic Strategy in Text'",
+    "url": "https://wizardofodds.com/games/blackjack/strategy/4-decks/",
+    "checked": "2026-12-10",
+    "also": "Checked against the Wizard of Odds strategy calculator (https://wizardofodds.com/games/blackjack/strategy/calculator/) set to 4 or more decks, dealer stands on soft 17, double after split allowed, surrender allowed with any upcard, dealer peeks: the same table, with P in the Ph cells. Pairs 5,5 and T,T come from the calculator (the chart sends them to hard 10 and 20). Soft 12, a pair of aces that cannot be split, follows the page's note: double against a 6, otherwise hit. See D16."
+  },
+  "dealer": ["2", "3", "4", "5", "6", "7", "8", "9", "T", "A"],
+  "hard": {
+    "4": ["H", "H", "H", "H", "H", "H", "H", "H", "H", "H"],
+    "5": ["H", "H", "H", "H", "H", "H", "H", "H", "H", "H"],
+    "6": ["H", "H", "H", "H", "H", "H", "H", "H", "H", "H"],
+    "7": ["H", "H", "H", "H", "H", "H", "H", "H", "H", "H"],
+    "8": ["H", "H", "H", "H", "H", "H", "H", "H", "H", "H"],
+    "9": ["H", "Dh", "Dh", "Dh", "Dh", "H", "H", "H", "H", "H"],
+    "10": ["Dh", "Dh", "Dh", "Dh", "Dh", "Dh", "Dh", "Dh", "H", "H"],
+    "11": ["Dh", "Dh", "Dh", "Dh", "Dh", "Dh", "Dh", "Dh", "Dh", "H"],
+    "12": ["H", "H", "S", "S", "S", "H", "H", "H", "H", "H"],
+    "13": ["S", "S", "S", "S", "S", "H", "H", "H", "H", "H"],
+    "14": ["S", "S", "S", "S", "S", "H", "H", "H", "H", "H"],
+    "15": ["S", "S", "S", "S", "S", "H", "H", "H", "Rh", "H"],
+    "16": ["S", "S", "S", "S", "S", "H", "H", "Rh", "Rh", "Rh"],
+    "17": ["S", "S", "S", "S", "S", "S", "S", "S", "S", "S"],
+    "18": ["S", "S", "S", "S", "S", "S", "S", "S", "S", "S"],
+    "19": ["S", "S", "S", "S", "S", "S", "S", "S", "S", "S"],
+    "20": ["S", "S", "S", "S", "S", "S", "S", "S", "S", "S"],
+    "21": ["S", "S", "S", "S", "S", "S", "S", "S", "S", "S"]
+  },
+  "soft": {
+    "12": ["H", "H", "H", "H", "Dh", "H", "H", "H", "H", "H"],
+    "13": ["H", "H", "H", "Dh", "Dh", "H", "H", "H", "H", "H"],
+    "14": ["H", "H", "H", "Dh", "Dh", "H", "H", "H", "H", "H"],
+    "15": ["H", "H", "Dh", "Dh", "Dh", "H", "H", "H", "H", "H"],
+    "16": ["H", "H", "Dh", "Dh", "Dh", "H", "H", "H", "H", "H"],
+    "17": ["H", "Dh", "Dh", "Dh", "Dh", "H", "H", "H", "H", "H"],
+    "18": ["S", "Ds", "Ds", "Ds", "Ds", "S", "S", "H", "H", "H"],
+    "19": ["S", "S", "S", "S", "S", "S", "S", "S", "S", "S"],
+    "20": ["S", "S", "S", "S", "S", "S", "S", "S", "S", "S"],
+    "21": ["S", "S", "S", "S", "S", "S", "S", "S", "S", "S"]
+  },
+  "pairs": {
+    "2": ["Ph", "Ph", "P", "P", "P", "P", "H", "H", "H", "H"],
+    "3": ["Ph", "Ph", "P", "P", "P", "P", "H", "H", "H", "H"],
+    "4": ["H", "H", "H", "Ph", "Ph", "H", "H", "H", "H", "H"],
+    "5": ["Dh", "Dh", "Dh", "Dh", "Dh", "Dh", "Dh", "Dh", "H", "H"],
+    "6": ["Ph", "P", "P", "P", "P", "H", "H", "H", "H", "H"],
+    "7": ["P", "P", "P", "P", "P", "P", "H", "H", "H", "H"],
+    "8": ["P", "P", "P", "P", "P", "P", "P", "P", "P", "P"],
+    "9": ["P", "P", "P", "P", "P", "S", "P", "P", "S", "S"],
+    "T": ["S", "S", "S", "S", "S", "S", "S", "S", "S", "S"],
+    "A": ["P", "P", "P", "P", "P", "P", "P", "P", "P", "P"]
+  }
+}
