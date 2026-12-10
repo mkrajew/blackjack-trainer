@@ -5,9 +5,10 @@ import SwiftUI
 /// cue (docs/DESIGN.md, Actions).
 public struct ActionTag: View {
     public nonisolated enum Action: CaseIterable, Hashable, Sendable {
-        case hit, stand, double, doubleElseStand, split, surrender
+        case hit, stand, double, doubleElseStand, split, splitElseHit, surrender, surrenderElseHit, surrenderElseStand
+        case surrenderElseSplit
 
-        /// The chart letter: H, S, D, Ds, P, R. Not localized: charts everywhere use these letters.
+        /// The chart letter: H, S, D, Ds, P, Ph, R, Rh, Rs, Rp. Not localized: charts everywhere use these letters.
         public var letter: String {
             switch self {
             case .hit: "H"
@@ -15,7 +16,11 @@ public struct ActionTag: View {
             case .double: "D"
             case .doubleElseStand: "Ds"
             case .split: "P"
+            case .splitElseHit: "Ph"
             case .surrender: "R"
+            case .surrenderElseHit: "Rh"
+            case .surrenderElseStand: "Rs"
+            case .surrenderElseSplit: "Rp"
             }
         }
 
@@ -36,9 +41,25 @@ public struct ActionTag: View {
                     comment: "Strategy chart legend: what the letters Ds mean (double if allowed, otherwise stand)")
             case .split:
                 String(localized: "split", bundle: #bundle, comment: "Strategy chart legend: what the letter P means")
+            case .splitElseHit:
+                String(
+                    localized: "split if double after split, else hit", bundle: #bundle,
+                    comment: "Strategy chart legend: what the letters Ph mean")
             case .surrender:
                 String(
                     localized: "surrender", bundle: #bundle, comment: "Strategy chart legend: what the letter R means")
+            case .surrenderElseHit:
+                String(
+                    localized: "surrender, else hit", bundle: #bundle,
+                    comment: "Strategy chart legend: what the letters Rh mean (surrender if allowed, otherwise hit)")
+            case .surrenderElseStand:
+                String(
+                    localized: "surrender, else stand", bundle: #bundle,
+                    comment: "Strategy chart legend: what the letters Rs mean (surrender if allowed, otherwise stand)")
+            case .surrenderElseSplit:
+                String(
+                    localized: "surrender, else split", bundle: #bundle,
+                    comment: "Strategy chart legend: what the letters Rp mean (surrender if allowed, otherwise split)")
             }
         }
 
@@ -47,8 +68,8 @@ public struct ActionTag: View {
             case .hit: Palette.hit
             case .stand: Palette.stand
             case .double, .doubleElseStand: Palette.double
-            case .split: Palette.split
-            case .surrender: Palette.surrender
+            case .split, .splitElseHit: Palette.split
+            case .surrender, .surrenderElseHit, .surrenderElseStand, .surrenderElseSplit: Palette.surrender
             }
         }
 
@@ -57,8 +78,8 @@ public struct ActionTag: View {
             case .hit: Palette.onHit
             case .stand: Palette.onStand
             case .double, .doubleElseStand: Palette.onDouble
-            case .split: Palette.onSplit
-            case .surrender: Palette.onSurrender
+            case .split, .splitElseHit: Palette.onSplit
+            case .surrender, .surrenderElseHit, .surrenderElseStand, .surrenderElseSplit: Palette.onSurrender
             }
         }
     }

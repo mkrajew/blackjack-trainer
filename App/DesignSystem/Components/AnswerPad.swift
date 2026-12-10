@@ -45,8 +45,8 @@ public struct AnswerPad: View {
         case none
         /// The answer was right.
         case correct(Answer)
-        /// The answer was wrong; `correct` is the right play.
-        case wrong(chosen: Answer, correct: Answer)
+        /// The answer was wrong; `correct` is the right play. `chosen` is `nil` when the time ran out.
+        case wrong(chosen: Answer?, correct: Answer)
     }
 
     let feedback: Feedback

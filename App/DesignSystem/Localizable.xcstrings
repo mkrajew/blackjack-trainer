@@ -1,6 +1,17 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ against %@: %@" : {
+      "comment" : "VoiceOver label of a strategy chart cell, e.g. 'Soft 17 against 5: double, else hit'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ against %2$@: %3$@"
+          }
+        }
+      }
+    },
     "%@ of %@" : {
       "comment" : "VoiceOver name of a playing card: the rank, then the suit, e.g. Ace of spades"
     },
@@ -121,11 +132,23 @@
     "split" : {
       "comment" : "Strategy chart legend: what the letter P means"
     },
+    "split if double after split, else hit" : {
+      "comment" : "Strategy chart legend: what the letters Ph mean"
+    },
     "stand" : {
       "comment" : "Strategy chart legend: what the letter S means"
     },
     "surrender" : {
       "comment" : "Strategy chart legend: what the letter R means"
+    },
+    "surrender, else hit" : {
+      "comment" : "Strategy chart legend: what the letters Rh mean (surrender if allowed, otherwise hit)"
+    },
+    "surrender, else split" : {
+      "comment" : "Strategy chart legend: what the letters Rp mean (surrender if allowed, otherwise split)"
+    },
+    "surrender, else stand" : {
+      "comment" : "Strategy chart legend: what the letters Rs mean (surrender if allowed, otherwise stand)"
     }
   },
   "version" : "1.0"
