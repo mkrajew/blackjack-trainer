@@ -5,9 +5,7 @@
 /// hand in turn with ``perform(_:)``; ``allowedActions`` lists what the rules allow right now. When the last hand is
 /// done the dealer plays and every hand is settled. Take the shoe back from ``shoe`` for the next round.
 public struct Round: Sendable {
-    public enum Action: String, Codable, CaseIterable, Hashable, Sendable {
-        case hit, stand, double, split, surrender
-    }
+    public typealias Action = PlayerAction
 
     public enum Phase: Hashable, Sendable {
         /// The dealer shows an ace and offers insurance (and even money on a blackjack).
@@ -97,21 +95,7 @@ public struct Round: Sendable {
     public var allowedActions: Set<Action> {
         guard case .player(let spotIndex, let handIndex) = phase else { return [] }
         let spot = spots[spotIndex]
-        let hand = spot.hands[handIndex].hand
-        let canSplit =
-            hand.isPair && spot.hands.count < rules.maxHands
-            && (hand.pairRank != .ace || !hand.isFromSplit || rules.resplitAces)
-        if hand.isSplitAces && !rules.hitSplitAces {
-            return canSplit ? [.stand, .split] : [.stand]
-        }
-        var actions: Set<Action> = [.stand]
-        if hand.total < 21 { actions.insert(.hit) }
-        if rules.allowsDouble(on: hand) { actions.insert(.double) }
-        if canSplit { actions.insert(.split) }
-        if rules.surrender == .late && spot.hands.count == 1 && hand.cards.count == 2 && !hand.isFromSplit {
-            actions.insert(.surrender)
-        }
-        return actions
+        return rules.allowedActions(for: spot.hands[handIndex].hand, handsOnSpot: spot.hands.count)
     }
 
     /// Answers the insurance offer: the spots in `spots` buy insurance for half their bet. A spot with a blackjack
