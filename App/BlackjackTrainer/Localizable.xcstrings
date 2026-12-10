@@ -251,6 +251,9 @@
     "Based on your last %lld answers" : {
       "comment" : "Session summary"
     },
+    "Basic strategy is the best move for every hand against every dealer card: hit, stand, double, split or surrender." : {
+      "comment" : "Onboarding text: basic strategy"
+    },
     "Best streak" : {
       "comment" : "Session summary stat: most right answers in a row"
     },
@@ -547,6 +550,15 @@
     "Hits" : {
       "comment" : "Dealer on soft 17: the dealer takes another card"
     },
+    "I know basic strategy" : {
+      "comment" : "Onboarding answer: opens the chapter 1 test-out"
+    },
+    "I'm new" : {
+      "comment" : "Onboarding answer: starts chapter 1"
+    },
+    "If you already know basic strategy, pass a test and go straight to counting." : {
+      "comment" : "Onboarding text under the level question"
+    },
     "In %@ s" : {
       "comment" : "Deck countdown: how long the user took, e.g. 'In 28.4 s'"
     },
@@ -564,6 +576,9 @@
     },
     "Late surrender" : {},
     "Learn" : {},
+    "Learn it step by step" : {
+      "comment" : "Onboarding title: how training works"
+    },
     "Learning path not available" : {},
     "lesson.hi-lo-values.balance.text1" : {
       "extractionState" : "manual",
@@ -2782,6 +2797,9 @@
     "Neutral" : {
       "comment" : "Card group: cards that do not change the count"
     },
+    "Next" : {
+      "comment" : "Onboarding: shows the next screen"
+    },
     "Next card" : {
       "comment" : "Deck countdown: flips the next card"
     },
@@ -2878,6 +2896,9 @@
     "Play again" : {
       "comment" : "Replays a lesson animation"
     },
+    "Play every hand right" : {
+      "comment" : "Onboarding title: basic strategy"
+    },
     "Practice" : {},
     "Practice %@" : {
       "comment" : "Exam result: starts a practice session, e.g. 'Practice Strategy flashcards'"
@@ -2959,8 +2980,15 @@
       "comment" : "Session summary title"
     },
     "Settings" : {},
+    "Short lessons, drills that adjust to your pace and an exam at the end of each chapter. For learning only: no real money." : {
+      "comment" : "Onboarding text: how training works"
+    },
+    "Show introduction" : {},
     "Shuffle" : {
       "comment" : "Running count drill: the shoe is shuffled"
+    },
+    "Skip" : {
+      "comment" : "Onboarding: closes the introduction"
     },
     "Soft %lld" : {
       "comment" : "A soft hand total, e.g. 'Soft 17'"
@@ -3057,6 +3085,9 @@
     "The right play is %@" : {
       "comment" : "Feedback panel title, e.g. 'The right play is Double'"
     },
+    "Then count the cards" : {
+      "comment" : "Onboarding title: card counting"
+    },
     "This exam cannot run with your table rules or counting system. Check them in Settings." : {
       "comment" : "Exam screen when the drill cannot be built"
     },
@@ -3107,6 +3138,9 @@
     "What's the running count?" : {
       "comment" : "Count check sheet title"
     },
+    "Where do you start?" : {
+      "comment" : "Onboarding title: the level question"
+    },
     "Which card was hidden?" : {
       "comment" : "Deck countdown: question about the card that was never shown"
     },
@@ -3115,6 +3149,9 @@
     },
     "Win %@" : {
       "comment" : "Rules quiz answer: the player wins, e.g. 'Win 15'"
+    },
+    "With the Hi-Lo system you keep a running count of the cards you have seen, so you know when the deck turns in your favor." : {
+      "comment" : "Onboarding text: card counting"
     },
     "Wrong" : {
       "comment" : "VoiceOver value of the tapped choice when it was wrong"

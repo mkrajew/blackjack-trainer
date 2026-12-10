@@ -1,3 +1,4 @@
+import DesignSystem
 import SwiftUI
 import TrainingKit
 
@@ -13,7 +14,8 @@ enum AppTab: String {
 /// The tab bar. Each tab owns its own `NavigationStack`; settings open from a gear button in every tab.
 ///
 /// Continue sits in the tab view's bottom accessory. Lessons, practice sessions and exams started from Continue or
-/// the Learn map open here as full-screen covers.
+/// the Learn map open here as full-screen covers. On first launch, and when Settings asks for it again, the
+/// introduction takes the tab bar's place; its level question ends in one of those covers.
 struct RootView: View {
     @SceneStorage("selectedTab") private var selectedTab: AppTab = .learn
     @Environment(AppSettings.self) private var settings
@@ -21,6 +23,23 @@ struct RootView: View {
     @State private var destination: LearnDestination?
 
     var body: some View {
+        Group {
+            if settings.hasSeenOnboarding {
+                tabs
+            } else {
+                OnboardingView(onFinish: finishOnboarding)
+            }
+        }
+        .fullScreenCover(item: $destination) { destination in
+            switch destination {
+            case .lesson(let lesson): LessonView(lesson: lesson)
+            case .practice(let setup): DrillSessionView(setup: setup)
+            case .exam(let chapter): ExamSessionView(chapter: chapter)
+            }
+        }
+    }
+
+    private var tabs: some View {
         TabView(selection: $selectedTab) {
             Tab("Learn", systemImage: "graduationcap", value: .learn) {
                 LearnView(open: { destination = $0 })
@@ -45,17 +64,26 @@ struct RootView: View {
                 onPractice: { selectedTab = .practice }
             )
         }
-        .fullScreenCover(item: $destination) { destination in
-            switch destination {
-            case .lesson(let lesson): LessonView(lesson: lesson)
-            case .practice(let setup): DrillSessionView(setup: setup)
-            case .exam(let chapter): ExamSessionView(chapter: chapter)
-            }
+    }
+
+    private func finishOnboarding(_ level: OnboardingLevel?) {
+        selectedTab = .learn
+        withAnimation(Motion.standard) {
+            settings.hasSeenOnboarding = true
         }
+        destination = level?.destination
     }
 }
 
 #Preview {
     RootView()
         .previewEnvironment()
+}
+
+#Preview("First launch") {
+    let settings = AppSettings.preview
+    settings.hasSeenOnboarding = false
+    return RootView()
+        .environment(settings)
+        .environment(TrainingStore.preview())
 }

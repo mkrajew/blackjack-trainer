@@ -2,7 +2,8 @@ import BlackjackCore
 import Foundation
 import Observation
 
-/// The user's settings: table rules, counting system and haptics, kept in `UserDefaults`.
+/// The user's settings: table rules, counting system and haptics, kept in `UserDefaults`, along with whether the
+/// introduction has been shown.
 ///
 /// The app creates one at its root and puts it in the environment, so the Settings screen and, later, every drill
 /// read the same rules. Results and progress are not settings; they go to SwiftData with TrainingKit.
@@ -16,6 +17,7 @@ final class AppSettings {
         static let countingSystemID = "settings.countingSystemID"
         static let hapticsEnabled = "settings.hapticsEnabled"
         static let unlocksAllChapters = "settings.unlocksAllChapters"
+        static let hasSeenOnboarding = "settings.hasSeenOnboarding"
     }
 
     /// The table rules; `RuleSet.standard` (D9) until changed.
@@ -39,6 +41,12 @@ final class AppSettings {
         didSet { defaults.set(unlocksAllChapters, forKey: Key.unlocksAllChapters) }
     }
 
+    /// Whether the user finished or skipped the introduction; `false` shows it. It is not training data, so
+    /// "Reset progress" keeps it.
+    var hasSeenOnboarding: Bool {
+        didSet { defaults.set(hasSeenOnboarding, forKey: Key.hasSeenOnboarding) }
+    }
+
     @ObservationIgnored private let defaults: UserDefaults
 
     init(defaults: UserDefaults = .standard) {
@@ -47,6 +55,7 @@ final class AppSettings {
         countingSystemID = defaults.string(forKey: Key.countingSystemID) ?? Self.defaultCountingSystemID
         hapticsEnabled = defaults.object(forKey: Key.hapticsEnabled) as? Bool ?? true
         unlocksAllChapters = defaults.bool(forKey: Key.unlocksAllChapters)
+        hasSeenOnboarding = defaults.bool(forKey: Key.hasSeenOnboarding)
     }
 
     /// Saved rules, or `nil` if there are none or they no longer decode (decoding validates them).
@@ -62,11 +71,13 @@ final class AppSettings {
 }
 
 extension AppSettings {
-    /// Fresh default settings for previews, kept apart from the app's own.
+    /// Fresh default settings for previews, kept apart from the app's own, with the introduction already seen.
     static var preview: AppSettings {
         let suite = "preview.settings"
         let defaults = UserDefaults(suiteName: suite) ?? .standard
         defaults.removePersistentDomain(forName: suite)
-        return AppSettings(defaults: defaults)
+        let settings = AppSettings(defaults: defaults)
+        settings.hasSeenOnboarding = true
+        return settings
     }
 }
