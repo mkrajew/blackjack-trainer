@@ -34,6 +34,9 @@ jobs:
       - name: Check formatting
         run: swift format lint --strict --recursive BlackjackKit App
 
+      - name: Check color assets against DESIGN.md
+        run: python3 scripts/design-colors.py --check
+
   ios-build:
     name: iOS build
     # Image with the Xcode version the team uses (see DEVELOPER_DIR).
