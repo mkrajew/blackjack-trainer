@@ -3,8 +3,8 @@ import DesignSystem
 import OSLog
 import SwiftUI
 
-/// Settings sheet: game rules, counting system and haptics, resetting progress, then the design system gallery and
-/// the version.
+/// Settings sheet: game rules, counting system and haptics, resetting progress, then the design system gallery, the
+/// introduction and the version.
 struct SettingsView: View {
     @Environment(AppSettings.self) private var settings
     @Environment(TrainingStore.self) private var training
@@ -62,6 +62,11 @@ struct SettingsView: View {
                     .foregroundStyle(Palette.textSecondary)
                 }
                 Section("About") {
+                    Button("Show introduction") {
+                        // The introduction takes the tab bar's place, so this sheet closes first.
+                        dismiss()
+                        settings.hasSeenOnboarding = false
+                    }
                     LabeledContent("Version", value: Bundle.main.appVersion)
                 }
             }
