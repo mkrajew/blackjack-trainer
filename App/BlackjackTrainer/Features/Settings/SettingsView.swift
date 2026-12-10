@@ -1,3 +1,4 @@
+import DesignSystem
 import SwiftUI
 
 /// Settings sheet: game rules, counting system, penetration, haptics. Placeholder until Stage 4.
@@ -13,6 +14,13 @@ struct SettingsView: View {
                         systemImage: "slider.horizontal.3"
                     )
                     .foregroundStyle(.secondary)
+                }
+                Section("Developer") {
+                    NavigationLink {
+                        DesignSystemGallery()
+                    } label: {
+                        Label("Design system", systemImage: "swatchpalette")
+                    }
                 }
                 Section("About") {
                     LabeledContent("Version", value: Bundle.main.appVersion)

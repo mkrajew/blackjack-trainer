@@ -83,6 +83,12 @@ Turns the domain into learning.
 
 Colors (light/dark), typography helpers over Dynamic Type text styles, spacing, `PlayingCardView` (drawn in SwiftUI, scalable, animatable), the drill board background, answer pad, numeric keypad, progress ring, haptic helpers. Includes a component gallery screen with previews. Tokens and component specs: [DESIGN.md](DESIGN.md) (direction chosen in D15).
 
+- `Foundations/`: `Palette` (generated with the color assets by `scripts/design-colors.py` from DESIGN.md), `Spacing`, `Radius`, `HitTarget`, text roles and numerals, `.signedCount`, `Motion` with Reduce Motion variants, `HapticEvent` and `.haptic(_:trigger:)`. Haptics read the `hapticsEnabled` environment value, which the app sets from Settings.
+- `Components/`: `PlayingCardView`, board (`BoardBackground`, `BoardTopBar`, `AnswerTimerBar`, `correctFlash`), `AnswerPad`, `CountKeypad`, `ProgressRing`, button styles (`.primary`, `.secondary`, `.textLink`, `GlassIconButton`), toast, `ActionTag`.
+- `Gallery/`: `DesignSystemGallery`, opened from Settings → Design system. A developer screen, so its own text is not localized.
+- No dependency on `BlackjackCore` (D17): components take plain values (`PlayingCardView.Rank`, `AnswerPad.Answer`), and the app maps engine types to them.
+- Component strings are in the target's own `Localizable.xcstrings`, looked up with `bundle: #bundle`; screen strings stay in the app's catalog.
+
 ## BlackjackTrainer (app)
 
 - Feature folders: `Home`, `Lesson`, `Drills/…`, `Exam`, `Practice`, `Stats`, `Library`, `Settings`, `Onboarding`, `Voice` (placeholder).

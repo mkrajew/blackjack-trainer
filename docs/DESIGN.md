@@ -21,7 +21,9 @@ Principles:
 
 ## Color
 
-Each token is a color asset in `DesignSystem` with an Any and a Dark appearance. Names are semantic: use `textSecondary`, not "gray".
+Each token is a color asset in `DesignSystem` with an Any and a Dark appearance. Names are semantic: use `textSecondary`, not "gray". In code they are `Palette.textSecondary` and so on.
+
+The tables below are the source of truth: `python3 scripts/design-colors.py` writes the color assets, `Palette.swift` and the app's `AccentColor` (`accent`) from them, and CI fails if the assets drift from this file or if a ratio in the Contrast table is wrong. Change a color here, then run the script.
 
 ### App surfaces and text
 
@@ -191,7 +193,7 @@ All radii are continuous (`RoundedRectangle(cornerRadius:style: .continuous)`).
 Drawn in SwiftUI (`PlayingCardView`), not images, so it scales and animates.
 
 - **Aspect** 1 : 1.4. **Sizes:** dealer 88 pt wide, player 100 pt, running count drill 156 pt, review strip 44 pt.
-- **Face:** `cardFace` fill, `cardEdge` 0.5 pt outline, shadow black 20 % / radius 7 / y 2.
+- **Face:** `cardFace` fill, `cardEdge` 0.5 pt outline, shadow black 20 % / blur 7 (SwiftUI radius 3.5) / y 2.
   - Top-left: rank in SF Pro Rounded heavy at 0.36 × width, suit symbol at 0.2 × width under it; inset 0.09 × width from the left, 0.08 × width from the top.
   - Bottom-right: one large suit symbol at 0.42 × width, inset 0.1 × width.
   - No mirrored index at the bottom, no pip layout, no court card art.
@@ -322,9 +324,10 @@ Springs everywhere except the timer, which is linear because it shows time.
 | Correct frame flash | 0.7 s ease-out, opacity only |
 | Toast | down from above, `.spring(duration: 0.45, bounce: 0.25)`, stays 1.8 s |
 | Answer timer | `.linear` over the answer time |
+| Card turned over (hole card reveal) | turns edge-on with `.easeIn(duration: 0.15)`, switches sides, lands with `.spring(duration: 0.3, bounce: 0.15)` |
 | Screen changes | system push, sheet and full-screen cover transitions |
 
-**Reduce Motion** (`accessibilityReduceMotion`): no movement or rotation. Cards, the feedback panel and toasts cross-fade in place (`.easeInOut(duration: 0.25)`), and the hand deals without the stagger. The timer bar and the correct frame flash stay, since they carry information and do not move. Drill pace is not changed.
+**Reduce Motion** (`accessibilityReduceMotion`): no movement or rotation. Cards, the feedback panel and toasts cross-fade in place (`.easeInOut(duration: 0.25)`), a card turning over cross-fades between its sides, and the hand deals without the stagger. The timer bar and the correct frame flash stay, since they carry information and do not move. Drill pace is not changed.
 
 ## Accessibility
 
