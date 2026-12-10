@@ -1,0 +1,9 @@
+{
+  "id": "fixture-unbalanced",
+  "name": "Test fixture: unbalanced count",
+  "reference": { "source": "Test fixture only, not a published system and never shipped" },
+  "balanced": false,
+  "usesTrueCount": false,
+  "initialRunningCount": { "perDeck": -4, "constant": 4 },
+  "tags": { "2": 1, "3": 1, "4": 1, "5": 1, "6": 1, "7": 1, "8": 0, "9": 0, "T": -1, "J": -1, "Q": -1, "K": -1, "A": -1 }
+}

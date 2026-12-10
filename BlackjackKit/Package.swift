@@ -17,7 +17,8 @@ let package = Package(
         .library(name: "TrainingKit", targets: ["TrainingKit"]),
     ],
     targets: [
-        .target(name: "BlackjackCore", swiftSettings: swiftSettings),
+        // Counting systems, strategy charts and deviations as JSON, loaded through Bundle.module.
+        .target(name: "BlackjackCore", resources: [.copy("Resources")], swiftSettings: swiftSettings),
         .target(name: "TrainingKit", dependencies: ["BlackjackCore"], swiftSettings: swiftSettings),
         .testTarget(
             name: "BlackjackCoreTests",

@@ -57,19 +57,8 @@ Pure game domain, deterministic.
 - `Shoe` — number of decks, shuffle, penetration / cut card, discard count. Takes an injectable **seeded random number generator** so tests and replays are reproducible. A CSM mode for the lesson demo.
 - `Hand` — total, soft/hard, pair, blackjack, busted, split/double state.
 - `RuleSet` — decks, dealer hits/stands soft 17, double after split, double restrictions, surrender, blackjack payout, max splits, resplit aces.
-- `CountingSystem` — loaded from JSON. Shape (draft):
-  ```swift
-  protocol CountingSystem {
-      var id: String { get }
-      var name: String { get }
-      var isBalanced: Bool { get }                 // KO is unbalanced
-      func tag(for rank: Rank) -> Double           // Double: Wong Halves uses ±0.5
-      func initialRunningCount(decks: Int) -> Double // non-zero for unbalanced systems
-      var usesTrueCount: Bool { get }
-      var sideCounts: [SideCount] { get }          // e.g. aces for Hi-Opt II
-  }
-  ```
-  `Counter` tracks running count; `TrueCount` converts using decks remaining and a single rounding convention matching the index reference (D10 in DECISIONS.md).
+- `CountingSystem` — a struct loaded from a JSON file in `Resources/CountingSystems`; adding a file adds a system. A file holds `id`, `name`, `reference` (source, URL, date checked), `balanced`, `usesTrueCount`, `tags` per rank code (numbers, so ±0.5 systems fit), optional `initialRunningCount` (`perDeck × decks + constant`, for unbalanced systems such as KO) and optional `sideCounts` (e.g. aces for Hi-Opt II). The loader rejects a file with a missing tag or a wrong `balanced` flag.
+  `Counter` tracks the running count and side counts; `TrueCount` estimates decks remaining in half-deck steps and floors running count ÷ decks remaining, the convention of the index reference (D10, D16).
 - `StrategyChart` — per `RuleSet`, from JSON. Cells use compound actions (e.g. `Dh` = double if allowed, else hit; `Ds` = double else stand; `Rh` = surrender else hit; `P`/`Ph` split, split if DAS else hit).
 - `StrategyAdvisor` — resolves the action for a concrete situation (hand, dealer up card, what is allowed right now), plus `Deviation` lookup by counting system and true count.
 - `Round` / `Dealer` — plays a full round (dealing, player actions, dealer play, settlement) for the table mode and simulations.
