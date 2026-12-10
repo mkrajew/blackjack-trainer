@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 2 references</title>
+<meta name="claude:search" content="Decision brief for a blackjack training app: which published references to use for the basic strategy chart and the Hi-Lo Illustrious 18 and Fab 4 indices, and how to round the true count. Shows the strategy chart in muted action colours, a table comparing two index sets from Blackjack Attack, and a number line contrasting floor and truncation. Written for a two-person student team; the decisions are recorded as D16.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a decision brief for two teammates, calm and exact
+   IDEA the app's own "Instrument" look: monochrome sheet, one cobalt accent, the strategy chart tints
+   PICTURE a decision board up top, then a number line of floor vs truncation and the chart itself
+   COLOUR white / near-black ink, cobalt #1645E0 for the recommendation, chart tints from DESIGN.md
+   TYPE system SF Pro with Inter fallback, tabular numerals for indices
+   LAYOUT title and ask across the top, three decision rows beneath; sections stack in one 1040px column */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#000);--surface:light-dark(#f3f3f5,#141416);--fill:light-dark(#e7e7eb,#242427);--sep:light-dark(#e2e2e6,#29292d);
+--ink:light-dark(#0a0a0b,#f4f4f6);--ink2:light-dark(#595960,#a3a3aa);--accent:light-dark(#1645e0,#7592ff);--accentSoft:light-dark(#e8edff,#141c3a);
+--ok:light-dark(#0f7a52,#34c38a);--warn:light-dark(#995700,#ffb54a);--warnSoft:light-dark(#fbefdc,#33240c);
+--h:light-dark(#f2e2c2,#3d3220);--hT:light-dark(#5a3d00,#f0d9a8);--s:light-dark(#dbe4f2,#22304a);--sT:light-dark(#1d3557,#c9d8f2);
+--d:light-dark(#d6eadb,#21382a);--dT:light-dark(#1d4a2a,#c2e3cb);--p:light-dark(#e5ddf2,#322a48);--pT:light-dark(#3d2a66,#ddd0f5);
+--r:light-dark(#e6e3de,#33312d);--rT:light-dark(#3f3b35,#ddd8cf)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,16px)}
+header{padding:clamp(28px,5vw,56px) 0 8px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:800;text-wrap:balance}
+.ask{font-size:18px;max-width:62ch;margin:0;color:var(--ink)}
+.ask b{color:var(--accent)}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+section{padding:36px 0;border-top:1px solid var(--sep)}
+p{margin:0 0 12px;max-width:70ch}
+.muted{color:var(--ink2)}
+.small{font-size:14px}
+a{color:var(--accent)}
+.board{display:grid;gap:10px;margin:26px 0 30px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,.9fr);gap:16px;align-items:start;background:var(--surface);border-radius:16px;padding:16px 18px}
+.row .k{font-weight:600;color:var(--ink2);font-size:15px;padding-top:4px}
+.pick{font-size:20px;font-weight:700;line-height:1.25;color:var(--accent)}
+.pick small{display:block;font-size:14px;font-weight:500;color:var(--ink);margin-top:4px;line-height:1.4}
+.alt{font-size:14px;color:var(--ink2);line-height:1.45}
+.chip{display:inline-block;font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px;margin-top:8px;white-space:nowrap}
+.chip.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.chip.q{background:var(--warnSoft);color:var(--warn)}
+@media(max-width:720px){.row{grid-template-columns:minmax(0,1fr);gap:6px}.row .k{padding:0}}
+.nl{background:var(--surface);border-radius:16px;padding:18px 18px 14px;margin:18px 0}
+.axis,.band2{position:relative;height:44px;margin-left:96px}
+.band2{display:flex;border-radius:8px;overflow:hidden;margin-bottom:8px}
+.seg{display:flex;align-items:center;justify-content:center;font-weight:700;font-variant-numeric:tabular-nums;border-right:2px solid var(--surface);font-size:15px}
+.seg:last-child{border-right:0}
+.lab{position:absolute;left:-96px;width:88px;top:0;height:44px;display:flex;align-items:center;font-size:14px;font-weight:600}
+.f .seg{background:var(--accentSoft);color:var(--accent)}
+.t .seg{background:var(--fill);color:var(--ink)}
+.t .seg.wide{background:color-mix(in srgb,var(--warn) 22%,var(--fill))}
+.axis{height:46px}
+.tick{position:absolute;top:0;transform:translateX(-50%);font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tick.m{top:22px;color:var(--ink);font-weight:700}
+.mark{position:absolute;top:-104px;height:104px;width:2px;background:var(--ink);transform:translateX(-1px)}
+.nlnote{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px;margin-top:14px;font-size:15px}
+.nlnote div{background:var(--bg);border-radius:12px;padding:10px 12px}
+@media(max-width:520px){.axis,.band2{margin-left:0}.nl .lab{position:static;width:auto;height:auto;margin:10px 0 4px}.band2{height:auto;flex-wrap:wrap;margin-bottom:2px}.band2 .lab{flex:0 0 100%}.seg{height:44px}.mark{top:-125px;height:125px}}
+ul.ev{padding-left:20px;margin:6px 0 0;max-width:72ch}
+ul.ev li{margin-bottom:8px}
+.pg{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.idx th,.idx td{padding:7px 10px;border-bottom:1px solid var(--sep);text-align:left;font-size:15px}
+.idx th{font-size:13px;color:var(--ink2);font-weight:600}
+.idx td.n{text-align:right;white-space:nowrap;font-weight:600}
+.idx tr.diff td.n.b{background:var(--accentSoft);color:var(--accent)}
+.idx tr.grp td{font-weight:700;font-size:14px;background:var(--surface);color:var(--ink2)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;margin:6px 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;align-items:start}
+.chart{border-collapse:separate;border-spacing:2px;font-size:13px;font-weight:600}
+.chart th{font-size:12px;color:var(--ink2);font-weight:600;padding:2px 0;text-align:center}
+.chart th.rh{text-align:right;padding-right:6px;white-space:nowrap;color:var(--ink)}
+.chart td{text-align:center;border-radius:4px;height:24px;min-width:24px;padding:0 2px}
+.chart caption{text-align:left;font-weight:700;font-size:15px;padding:0 0 6px}
+.H{background:var(--h);color:var(--hT)}.S{background:var(--s);color:var(--sT)}.D{background:var(--d);color:var(--dT)}.P{background:var(--p);color:var(--pT)}.R{background:var(--r);color:var(--rT)}
+.chart td.ph{outline:2px dashed var(--ink2);outline-offset:-3px}
+.sw{width:18px;height:18px;border-radius:4px;display:inline-grid;place-items:center;font-size:11px;font-weight:700}
+ol.plan{padding-left:22px;margin:8px 0 0}
+ol.plan li{margin-bottom:10px}
+ol.plan code,p code,li code{font-size:14px;background:var(--surface);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+footer{padding:28px 0 48px;border-top:1px solid var(--sep);font-size:14px;color:var(--ink2)}
+footer a{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>References for the strategy chart and indices</h1>
+<p class="ask">Decided before Stage 2 (10 December 2026, D16): where the strategy chart and the Hi-Lo indices are transcribed from, and how the true count is rounded. <b>Wizard of Odds, Blackjack Attack Table 5.1, and floor.</b> The floor convention is stated in the book itself.</p>
+<div class="board">
+<div class="row"><div class="k">Strategy chart</div>
+<div class="pick">Wizard of Odds, 4–8 decks, S17<small>Michael Shackleford; strategy calculator set to DAS and late surrender (page updated 18 Nov 2026)</small><span class="chip ok">decided</span></div>
+<div class="alt">Not chosen: Blackjack Apprenticeship (main chart is H17 and deliberately simplified; deviations are members only), Wong, Professional Blackjack (a book we do not have).</div></div>
+<div class="row"><div class="k">I18 + Fab 4 indices</div>
+<div class="pick">Blackjack Attack, Table 5.1<small>Schlesinger's classic list: the same numbers as Wizard of Odds and bj21, so what users see everywhere else (D9)</small><span class="chip ok">decided</span></div>
+<div class="alt">Not chosen for now: Table 10.1 of the same book, simulation indices for exactly 6 decks S17. It differs by 1 in 8 of 22 entries.</div></div>
+<div class="row"><div class="k">True count rounding</div>
+<div class="pick">Floor (down, toward −∞)<small>TC = n means n ≤ exact TC &lt; n+1; an index applies only once it is fully reached</small><span class="chip ok">stated in the book</span></div>
+<div class="alt">Schlesinger calls it "truncate" but defines it as floor (pp. 92 and 171–172). True truncation toward zero would change decisions at indices 0 and −1.</div></div>
+</div>
+</header>
+
+<section id="tc">
+<h2>Floor and truncation differ only below zero</h2>
+<p>D10 requires the convention to match the index reference. For positive counts both give the same result. For negative counts truncation merges everything between −1 and +1 into one "0", so indices at 0 and −1 would switch on too early.</p>
+<div class="nl" aria-label="Exact true count from −2 to +2 with the floor and truncation intervals">
+<div class="band2 f"><div class="lab">floor</div><div class="seg" style="flex:1">−2</div><div class="seg" style="flex:1">−1</div><div class="seg" style="flex:1">0</div><div class="seg" style="flex:1">+1</div></div>
+<div class="band2 t"><div class="lab">truncation</div><div class="seg" style="flex:1">−1</div><div class="seg wide" style="flex:2">0</div><div class="seg" style="flex:1">+1</div></div>
+<div class="axis" id="axis"><div class="mark" style="left:41.75%"></div><span class="tick m" style="left:41.75%">TC −0.33</span></div>
+<div class="nlnote">
+<div><b>Example:</b> running count −1, 3 decks left, exact TC = −0.33.</div>
+<div><b>Floor → −1.</b> 16 vs 10 (index 0): hit. 12 vs 4 (index 0): hit.</div>
+<div><b>Truncation → 0.</b> 16 vs 10: stand. 12 vs 4: stand.</div>
+</div>
+</div>
+<p><b>What the book says</b> (Blackjack Attack, 1st edition, 1997):</p>
+<ul class="ev">
+<li><span class="pg">p. 92</span>: Schlesinger on true count methods. Wong uses the "at" approach: TC = 2 means the interval from 2 (inclusive) to 3, each value being the lower bound of its interval. The same holds below zero, which is floor.</li>
+<li><span class="pg">pp. 171–172</span>: Schlesinger writes that he and Wong "truncate" and defines it right away: TC +3 means at least exactly +3 and not yet +4. A departure is made only once the index is fully reached: with an exact 2.8 and an index of +3 for 12 vs 3, still hit.</li>
+<li><span class="pg">p. 89</span>: in Gwynn's appendix, insurance for 6 decks has an index of 3.0 on the unrounded TC, which matches the rule "TC ≥ 3".</li>
+<li><span class="pg">p. 173</span>: the book's simulations estimated decks remaining to a quarter deck. We keep half-deck steps (D10); Wizard of Odds also simulated with remaining decks rounded to the nearest half deck.</li>
+</ul>
+<p class="muted small">D16: TC = floor(running count ÷ decks remaining, estimated in half-deck steps). For an integer index, floor(TC) ≥ index is the same as exact TC ≥ index, so floor applies the index to the exact true count.</p>
+</section>
+
+<section id="indices">
+<h2>Two index lists in the same book differ in 8 places</h2>
+<p>Table 5.1 (p. 70) is the "Illustrious 18" and "Fab 4": Schlesinger's ranking, with the index numbers taken from Table A4 of Wong's Professional Blackjack. Wizard of Odds reprints the same numbers, with the author's permission, from the 2004 edition (p. 62), so the list did not change between editions. Table 10.1 (p. 195) holds indices computed by simulation (UBE) separately for the 6-, 2- and 1-deck games. The 6-deck S17 column is shown below.</p>
+<p>We use 5.1: it matches what users read everywhere else (the reason behind D9), and the book itself notes (p. 172) that being off by one in an index costs very little. Indices are data (JSON), so 10.1 can be added later as a second file without code changes.</p>
+<div class="scroll">
+<table class="idx">
+<thead><tr><th>#</th><th>Hand vs dealer</th><th>At or above the index</th><th style="text-align:right">5.1 (used)</th><th style="text-align:right">10.1 (6D S17)</th></tr></thead>
+<tbody id="idx"></tbody>
+</table>
+</div>
+<p class="muted small" style="margin-top:10px">Below the index, play basic strategy. Rows 14–18 (negative and zero indices): basic strategy stands, and you hit only below the index. Surrender takes priority over stand/hit (e.g. 15 vs 10), and the Fab 4 apply only with late surrender (bj21).</p>
+</section>
+
+<section id="chart">
+<h2>Strategy chart: 6 decks, S17, DAS, late surrender</h2>
+<p>From the Wizard of Odds calculator (4 or more decks, dealer stands on soft 17, DAS, surrender, peek). It agrees with his 4–8 deck chart image and with his text version. Tests are written from the text version, independently of the chart file, so a transcription slip shows up in the tests.</p>
+<div class="legend" id="legend"></div>
+<div class="charts" id="charts"></div>
+<p class="muted small" style="margin-top:12px">Cells with a dashed outline are Ph (split if DAS is allowed, otherwise hit) in Wizard's general chart; under our rules (DAS) they are a plain split. Compound actions: Dh = double, or hit if doubling is not allowed; Ds = double, otherwise stand; Rh = surrender, otherwise hit.</p>
+</section>
+
+<section id="plan">
+<h2>Stage 2 is six tasks: one task, one branch, one PR</h2>
+<p>Each task is a GitHub issue (milestone "Stage 2 — BlackjackCore", label <code>area: core</code>) with a goal, scope and acceptance criteria. Each gets its own branch and PR; CI must be green before merge.</p>
+<ol class="plan">
+<li><b>Cards and shoe</b> (#14): cards, a shoe with a seeded RNG, penetration, CSM mode. <code>stage2/cards-shoe</code></li>
+<li><b>Hand and rule set</b> (#15): hand totals, soft/hard, pairs, blackjack; table rules from D9. <code>stage2/hand-rules</code></li>
+<li><b>Counting</b> (#16): counting systems from JSON, Hi-Lo, running and true count (floor, half-deck steps). <code>stage2/counting</code></li>
+<li><b>Dealer play and round settlement</b> (#17): a full round from the deal to the payout. <code>stage2/round</code></li>
+<li><b>Strategy chart and advisor</b> (#18): the Wizard of Odds chart as JSON, compound actions, a test for every cell. <code>stage2/strategy-chart</code></li>
+<li><b>Deviations</b> (#19): I18 + Fab 4 as JSON, advice that depends on the true count. <code>stage2/deviations</code></li>
+</ol>
+<p class="muted small">Tasks 1 and 2 depend on nothing; 3 and 4 need cards and hands; 5 and 6 use the references above.</p>
+</section>
+
+<section id="pdf">
+<h2>The book stays local</h2>
+<p>Local copies of reference books go in <code>references/</code> at the project root. The folder is in <code>.gitignore</code>, so a copyrighted book never reaches the public repo. Only numbers and page references go into the repo, never quoted text.</p>
+</section>
+</div>
+<footer><div class="wrap">
+Sources: Don Schlesinger, <i>Blackjack Attack: Playing the Pros' Way</i>, 1st ed. (RGE Publishing, 1997), Tables 5.1 and 10.1, pp. 70, 89, 92, 171–173, 195 ·
+<a href="https://wizardofodds.com/games/blackjack/strategy/4-decks/">Wizard of Odds: 4-8 deck strategy</a> ·
+<a href="https://wizardofodds.com/games/blackjack/strategy/calculator/">strategy calculator</a> ·
+<a href="https://wizardofodds.com/games/blackjack/card-counting/high-low/">Wizard of Odds: Hi-Lo, I18 and Fab 4</a> ·
+<a href="https://bj21.com/articles/blackjack/blackjack-deviations-chart-and-index-plays">bj21: deviations chart</a> ·
+<a href="https://www.qfit.com/how-to-count-cards.htm">qfit: rounding</a>. Checked 10 December 2026.
+</div></footer>
+<script>
+{
+const rows=[
+["Insurance","take insurance",3,3],["16 vs 10","stand",0,0],["15 vs 10","stand",4,4],["10,10 vs 5","split",5,5],["10,10 vs 6","split",4,5],["10 vs 10","double",4,4],["12 vs 3","stand",2,2],["12 vs 2","stand",3,4],["11 vs A","double",1,1],["9 vs 2","double",1,1],["10 vs A","double",4,4],["9 vs 7","double",3,4],["16 vs 9","stand",5,5],["13 vs 2","stand",-1,0],["12 vs 4","stand",0,0],["12 vs 5","stand",-2,-1],["12 vs 6","stand",-1,-1],["13 vs 3","stand",-2,-2],
+null,["14 vs 10","surrender",3,4],["15 vs 10","surrender",0,0],["15 vs 9","surrender",2,3],["15 vs A","surrender",1,2]];
+const f=n=>n>0?"+"+n:n<0?"−"+(-n):"0";
+let i=0;
+document.getElementById("idx").innerHTML=rows.map(r=>{
+if(!r)return '<tr class="grp"><td colspan="5">Fab 4 (late surrender)</td></tr>';
+i++;const d=r[2]!==r[3];
+return `<tr class="${d?"diff":""}"><td>${i>18?"F"+(i-18):i}</td><td>${r[0]}</td><td>${r[1]}</td><td class="n">${f(r[2])}</td><td class="n${d?" b":""}">${f(r[3])}</td></tr>`}).join("");
+const up=["2","3","4","5","6","7","8","9","10","A"];
+const x=(s,n)=>Array(n).fill(s);
+const hard=[["5–8",x("H",10)],["9",["H","Dh","Dh","Dh","Dh",...x("H",5)]],["10",[...x("Dh",8),"H","H"]],["11",[...x("Dh",9),"H"]],["12",["H","H","S","S","S",...x("H",5)]],["13",[...x("S",5),...x("H",5)]],["14",[...x("S",5),...x("H",5)]],["15",[...x("S",5),"H","H","H","Rh","H"]],["16",[...x("S",5),"H","H","Rh","Rh","Rh"]],["17+",x("S",10)]];
+const soft=[["A,2",["H","H","H","Dh","Dh",...x("H",5)]],["A,3",["H","H","H","Dh","Dh",...x("H",5)]],["A,4",["H","H","Dh","Dh","Dh",...x("H",5)]],["A,5",["H","H","Dh","Dh","Dh",...x("H",5)]],["A,6",["H",...x("Dh",4),...x("H",5)]],["A,7",["S",...x("Ds",4),"S","S","H","H","H"]],["A,8+",x("S",10)]];
+const pairs=[["2,2",[...x("P",6),...x("H",4)]],["3,3",[...x("P",6),...x("H",4)]],["4,4",["H","H","H","P","P",...x("H",5)]],["5,5",[...x("Dh",8),"H","H"]],["6,6",[...x("P",5),...x("H",5)]],["7,7",[...x("P",6),...x("H",4)]],["8,8",x("P",10)],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["T,T",x("S",10)],["A,A",x("P",10)]];
+const ph=new Set(["2,2|0","2,2|1","3,3|0","3,3|1","4,4|3","4,4|4","6,6|0"]);
+const cls=c=>c[0]==="D"?"D":c[0];
+const table=(title,data)=>`<div class="scroll"><table class="chart"><caption>${title}</caption><thead><tr><th></th>${up.map(u=>`<th>${u}</th>`).join("")}</tr></thead><tbody>${data.map(([h,cells])=>`<tr><th class="rh" scope="row">${h}</th>${cells.map((c,j)=>`<td class="${cls(c)}${ph.has(h+"|"+j)?" ph":""}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+document.getElementById("charts").innerHTML=table("Hard",hard)+table("Soft",soft)+table("Pairs",pairs);
+document.getElementById("legend").innerHTML=[["H","H","Hit"],["S","S","Stand"],["D","Dh","Double"],["P","P","Split"],["R","Rh","Surrender"]].map(([c,l,t])=>`<span><i class="sw ${c}">${l}</i>${t}</span>`).join("");
+const ax=document.getElementById("axis");
+ax.insertAdjacentHTML("beforeend",[-2,-1,0,1,2].map((v,k)=>`<span class="tick" style="left:${k*25}%">${f(v)}</span>`).join(""));
+}
+</script>
+</body>
+</html>

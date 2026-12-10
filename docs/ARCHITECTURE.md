@@ -42,6 +42,8 @@ BlackjackKit/              Swift package, Foundation only
     BlackjackCoreTests/    + test vectors (JSON)
     TrainingKitTests/
 docs/
+  artifacts/               HTML pages made during the project (mockups, decision pages); see its README
+references/                local copies of reference books, git-ignored (never commit them: the repo is public)
 .github/                   CI workflows, issue and PR templates
 ```
 
