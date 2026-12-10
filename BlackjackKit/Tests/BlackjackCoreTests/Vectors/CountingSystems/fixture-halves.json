@@ -1,0 +1,9 @@
+{
+  "id": "fixture-halves",
+  "name": "Test fixture: half-point tags with an ace side count",
+  "reference": { "source": "Test fixture only, not a published system and never shipped" },
+  "balanced": true,
+  "usesTrueCount": true,
+  "sideCounts": [{ "id": "aces", "ranks": ["A"] }],
+  "tags": { "2": 0.5, "3": 1, "4": 1, "5": 1.5, "6": 1, "7": 0.5, "8": 0, "9": -0.5, "T": -1, "J": -1, "Q": -1, "K": -1, "A": -1 }
+}

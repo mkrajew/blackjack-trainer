@@ -1,0 +1,40 @@
+{
+  "description": "Hi-Lo running counts and true counts. True count = floor(running count / decks remaining), decks remaining estimated to the nearest half deck (D10, D16).",
+  "runningCount": [
+    { "note": "Wizard of Odds High-Low page, step 2 example", "cards": ["3", "5", "K", "7", "Q", "A", "8", "5", "4", "2"], "runningCount": 2 },
+    { "cards": ["2", "3", "4", "5", "6"], "runningCount": 5 },
+    { "cards": ["7", "8", "9"], "runningCount": 0 },
+    { "cards": ["T", "J", "Q", "K", "A"], "runningCount": -5 },
+    { "cards": ["A", "2", "T", "6", "9", "K", "K"], "runningCount": -2 }
+  ],
+  "decksRemaining": [
+    { "cardsRemaining": 312, "decks": 6.0 },
+    { "cardsRemaining": 300, "decks": 6.0 },
+    { "cardsRemaining": 286, "decks": 5.5 },
+    { "cardsRemaining": 234, "decks": 4.5 },
+    { "cardsRemaining": 182, "decks": 3.5 },
+    { "cardsRemaining": 104, "decks": 2.0 },
+    { "cardsRemaining": 91, "decks": 2.0 },
+    { "cardsRemaining": 90, "decks": 1.5 },
+    { "cardsRemaining": 78, "decks": 1.5 },
+    { "cardsRemaining": 13, "decks": 0.5 },
+    { "cardsRemaining": 5, "decks": 0.5 },
+    { "cardsRemaining": 0, "decks": 0.5 }
+  ],
+  "trueCount": [
+    { "note": "Wizard of Odds example, 7 / 3.5", "runningCount": 7, "cardsRemaining": 182, "trueCount": 2 },
+    { "runningCount": 4, "cardsRemaining": 78, "trueCount": 2, "exact": 2.6667 },
+    { "runningCount": 6, "cardsRemaining": 52, "trueCount": 6 },
+    { "runningCount": 0, "cardsRemaining": 260, "trueCount": 0 },
+    { "runningCount": 3, "cardsRemaining": 156, "trueCount": 1 },
+    { "runningCount": 2, "cardsRemaining": 156, "trueCount": 0 },
+    { "note": "floor; truncation would give 0", "runningCount": -1, "cardsRemaining": 156, "trueCount": -1 },
+    { "note": "floor; truncation would give 0", "runningCount": -1, "cardsRemaining": 104, "trueCount": -1 },
+    { "runningCount": -2, "cardsRemaining": 104, "trueCount": -1 },
+    { "runningCount": -3, "cardsRemaining": 156, "trueCount": -1 },
+    { "note": "floor; truncation would give -1", "runningCount": -5, "cardsRemaining": 156, "trueCount": -2 },
+    { "note": "floor; truncation would give -3", "runningCount": -7, "cardsRemaining": 104, "trueCount": -4 },
+    { "runningCount": -6, "cardsRemaining": 78, "trueCount": -4 },
+    { "runningCount": 3, "cardsRemaining": 10, "trueCount": 6 }
+  ]
+}
