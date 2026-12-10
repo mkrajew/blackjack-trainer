@@ -81,6 +81,71 @@
       ]
     },
     {
+      "id": "your-moves",
+      "chapter": "basic-strategy",
+      "title": "lesson.your-moves.title",
+      "cards": [
+        {
+          "id": "hit",
+          "title": "lesson.your-moves.hit.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.your-moves.hit.text1"},
+            {"type": "image", "image": "cards", "cards": ["Th", "2c"], "total": true, "caption": "lesson.your-moves.hit.caption1"},
+            {"type": "image", "image": "cards", "cards": ["Th", "2c", "7d"], "total": true, "caption": "lesson.your-moves.hit.caption2"},
+            {"type": "text", "text": "lesson.your-moves.hit.text2"}
+          ]
+        },
+        {
+          "id": "double",
+          "title": "lesson.your-moves.double.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.your-moves.double.text1"},
+            {"type": "image", "image": "cards", "cards": ["6h", "5c"], "total": true, "caption": "lesson.your-moves.double.caption1"},
+            {"type": "image", "image": "cards", "cards": ["6h", "5c", "Kd"], "total": true, "caption": "lesson.your-moves.double.caption2"},
+            {"type": "question", "prompt": "lesson.your-moves.double.question", "options": ["lesson.your-moves.double.option1", "lesson.your-moves.double.option2", "lesson.your-moves.double.option3"], "answer": 2, "explanation": "lesson.your-moves.double.explanation"}
+          ]
+        },
+        {
+          "id": "split",
+          "title": "lesson.your-moves.split.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.your-moves.split.text1"},
+            {"type": "image", "image": "cards", "cards": ["8h", "8c"], "total": true, "caption": "lesson.your-moves.split.caption1"},
+            {"type": "text", "text": "lesson.your-moves.split.text2"},
+            {"type": "image", "image": "cards", "cards": ["8h", "3d"], "total": true, "caption": "lesson.your-moves.split.caption2"},
+            {"type": "image", "image": "cards", "cards": ["8c", "Th"], "total": true, "caption": "lesson.your-moves.split.caption3"},
+            {"type": "text", "text": "lesson.your-moves.split.text3"}
+          ]
+        },
+        {
+          "id": "double-after-split",
+          "title": "lesson.your-moves.double-after-split.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.your-moves.double-after-split.text1"},
+            {"type": "image", "image": "cards", "cards": ["8h", "3d"], "total": true, "caption": "lesson.your-moves.double-after-split.caption1"},
+            {"type": "text", "text": "lesson.your-moves.double-after-split.text2"},
+            {"type": "question", "prompt": "lesson.your-moves.double-after-split.question", "options": ["lesson.your-moves.double-after-split.option1", "lesson.your-moves.double-after-split.option2", "lesson.your-moves.double-after-split.option3"], "answer": 1, "explanation": "lesson.your-moves.double-after-split.explanation"}
+          ]
+        },
+        {
+          "id": "surrender",
+          "title": "lesson.your-moves.surrender.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.your-moves.surrender.text1"},
+            {"type": "image", "image": "cards", "cards": ["Th", "6c"], "total": true, "caption": "lesson.your-moves.surrender.caption1"},
+            {"type": "text", "text": "lesson.your-moves.surrender.text2"}
+          ]
+        },
+        {
+          "id": "summary",
+          "title": "lesson.your-moves.summary.title",
+          "blocks": [
+            {"type": "summary", "points": ["lesson.your-moves.summary.point1", "lesson.your-moves.summary.point2", "lesson.your-moves.summary.point3", "lesson.your-moves.summary.point4", "lesson.your-moves.summary.point5"]}
+          ]
+        }
+      ]
+    },
+    {
       "id": "strategy-chart",
       "chapter": "basic-strategy",
       "title": "lesson.strategy-chart.title",

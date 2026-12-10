@@ -12,9 +12,11 @@ struct LessonTests {
         library = try LessonLibrary.builtIn()
     }
 
-    @Test("Chapters 1 and 2 have two lessons each")
+    @Test("Chapter 1 has three lessons, chapter 2 two")
     func builtIn() throws {
-        #expect(library.lessons(inChapter: "basic-strategy").map(\.id) == ["rules-of-the-game", "strategy-chart"])
+        #expect(
+            library.lessons(inChapter: "basic-strategy").map(\.id)
+                == ["rules-of-the-game", "your-moves", "strategy-chart"])
         #expect(library.lessons(inChapter: "running-count").map(\.id) == ["hi-lo-values", "running-count"])
         let curriculum = try Curriculum.builtIn()
         for lesson in library.lessons {
@@ -126,6 +128,25 @@ struct LessonTests {
     func softAndHardClaims() {
         #expect(hand("Ad 6s").isSoft && hand("Ad 6s").total == 17)
         #expect(!hand("Ad 6s Th").isSoft && hand("Ad 6s Th").total == 17)
+    }
+
+    @Test("The moves lesson's examples are what the engine says")
+    func moveClaims() {
+        #expect(hand("Th 2c").total == 12)
+        #expect(hand("Th 2c 7d").total == 19)
+        #expect(hand("6h 5c").total == 11)
+        #expect(hand("8h 8c").isPair && hand("8h 8c").total == 16)
+        #expect(hand("8h 3d").total == 11)
+        #expect(!RuleSet.standard.hitSplitAces)
+        var doubled = hand("6h 5c")
+        doubled.double(with: Card(.two, .diamonds))
+        #expect(
+            Round.settlement(of: doubled, bet: 10, against: hand("Th 9c"), blackjackPayout: .threeToTwo).net == -20)
+        var surrendered = hand("Th 6c")
+        surrendered.surrender()
+        #expect(
+            Round.settlement(of: surrendered, bet: 10, against: hand("Th 9c"), blackjackPayout: .threeToTwo).net
+                == -5)
     }
 
     @Test("The counts in the Hi-Lo lessons are what the engine says")

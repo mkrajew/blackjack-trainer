@@ -2019,6 +2019,457 @@
         }
       }
     },
+    "lesson.your-moves.double-after-split.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your first hand is 11, a great hand to double."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double-after-split.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 on the doubled hand's first bet, 10 more to double it, and 10 on the other hand: 30."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double-after-split.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "20"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double-after-split.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double-after-split.option3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "40"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double-after-split.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You bet 10, split, and double one of the two hands. How much do you have on the table?"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double-after-split.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A hand made by splitting is a normal hand. At most tables you can double it too."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double-after-split.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This makes splitting small pairs worth more. Some tables forbid it, and then a few of those pairs are better just hit. The chart marks them **Ph**."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double-after-split.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Double after a split"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You bet 10 and have 11. You double: 10 more goes on the table."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double.caption2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You get one card. Win now and you win 20 instead of 10."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doubling puts 20 on the hand, so you can win 20 or lose 20."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "15"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double.option3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "20"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You bet 10, double, and lose. How much do you lose?"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Double** means you add a second bet, as big as your first. In return you get exactly one more card, and that hand is finished."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.double.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Double"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.hit.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have 12 and hit."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.hit.caption2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A 7 arrives: now you have 19."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.hit.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Hit** means you take one more card. You can hit again and again, until you stop or go over 21."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.hit.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Stand** means you take no more cards. With 19, that is what you do."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.hit.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hit and stand"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.split.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pair of eights: one poor hand of 16."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.split.caption2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First hand."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.split.caption3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Second hand."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.split.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When your two cards are a pair, you can **split** them into two hands. You add a second bet for the new hand."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.split.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each eight now starts its own hand and gets a second card. You play the two hands one after the other."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.split.text3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Split aces are the exception: each gets only one more card."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.split.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Split"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.summary.point1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hit: take a card. Stand: take no more."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.summary.point2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Double: double your bet, take exactly one card."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.summary.point3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Split: turn a pair into two hands, each with its own bet."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.summary.point4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After a split you can usually double either hand."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.summary.point5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surrender: give up your first two cards, get half your bet back."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.summary.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheat sheet"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.surrender.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You bet 10 on this 16. Surrender and you get 5 back."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.surrender.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Surrender** means you give up before taking any card. You get half your bet back and lose the other half."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.surrender.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can only do it as your very first move, and not every table allows it."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.surrender.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surrender"
+          }
+        }
+      }
+    },
+    "lesson.your-moves.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your moves"
+          }
+        }
+      }
+    },
     "Lessons and charts" : {},
     "Lessons you have seen, interactive strategy charts and a glossary will appear here." : {},
     "Level" : {

@@ -127,6 +127,11 @@ extension Lesson {
         .previewEnvironment()
 }
 
+#Preview("Your moves") {
+    LessonView(lesson: .preview("your-moves"))
+        .previewEnvironment()
+}
+
 #Preview("Strategy chart") {
     LessonView(lesson: .preview("strategy-chart"))
         .previewEnvironment()
