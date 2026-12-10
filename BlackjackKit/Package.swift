@@ -29,7 +29,13 @@ let package = Package(
             ],
             swiftSettings: swiftSettings
         ),
-        .target(name: "TrainingKit", dependencies: ["BlackjackCore"], swiftSettings: swiftSettings),
+        // Chapters as JSON, copied the same way as BlackjackCore's folders.
+        .target(
+            name: "TrainingKit",
+            dependencies: ["BlackjackCore"],
+            resources: [.copy("Resources/Chapters")],
+            swiftSettings: swiftSettings
+        ),
         .testTarget(
             name: "BlackjackCoreTests",
             dependencies: ["BlackjackCore"],
