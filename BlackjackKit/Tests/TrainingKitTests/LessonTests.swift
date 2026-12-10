@@ -122,6 +122,12 @@ struct LessonTests {
         #expect(runningCount("4s Qh 6d 2c 8s") == 2)
     }
 
+    @Test("The soft and hard examples are what the engine says")
+    func softAndHardClaims() {
+        #expect(hand("Ad 6s").isSoft && hand("Ad 6s").total == 17)
+        #expect(!hand("Ad 6s Th").isSoft && hand("Ad 6s Th").total == 17)
+    }
+
     @Test("The counts in the Hi-Lo lessons are what the engine says")
     func countClaims() {
         for card in cards("2s 4h 6d") { #expect(CountingSystem.hiLo.tag(for: card.rank) == 1) }

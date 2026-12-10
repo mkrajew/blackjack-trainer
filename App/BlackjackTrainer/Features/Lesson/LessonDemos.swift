@@ -6,7 +6,9 @@ import SwiftUI
 struct HandValueDemo: View {
     /// Enough to bust almost any hand, and what fits across the table.
     private static let maxCards = 7
-    private static let ranks: [Rank] = [.ace, .two, .three, .four, .five, .six, .seven, .eight, .nine, .ten]
+    private static let ranks: [Rank] = [
+        .ace, .two, .three, .four, .five, .six, .seven, .eight, .nine, .ten, .jack, .queen, .king,
+    ]
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var hand = Hand()

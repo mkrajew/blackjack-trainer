@@ -426,7 +426,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**Hit**: take another card.\n**Stand**: keep your hand."
+            "value" : "**Hit**: take another card."
           }
         }
       }
@@ -437,7 +437,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**Double**: double your bet and take exactly one more card."
+            "value" : "**Stand**: keep your hand."
           }
         }
       }
@@ -448,12 +448,23 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**Split**: turn a pair into two hands, each with its own bet."
+            "value" : "**Double**: double your bet and take exactly one more card."
           }
         }
       }
     },
     "lesson.rules-of-the-game.choices.text4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Split**: turn a pair into two hands, each with its own bet."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.choices.text5" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -492,7 +503,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "When the dealer shows an ace or a ten-value card, they first check the hidden card for blackjack."
+            "value" : "If the dealer's face-up card is an ace or worth 10, the dealer peeks at the hidden card before you play. If the two make a blackjack, the round ends at once and you lose your bet, unless you have a blackjack too."
           }
         }
       }
@@ -607,6 +618,72 @@
         }
       }
     },
+    "lesson.rules-of-the-game.soft.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ace and 6: the ace counts 11, so this is soft 17."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.soft.caption2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A 10 arrives. Counting the ace as 11 would make 27, so it counts 1: now a hard 17."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.soft.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A hand is **soft** when it holds an ace that counts as 11."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.soft.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One more card cannot bust a soft hand. If 11 would take you over 21, the ace simply counts 1 instead."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.soft.text3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A **hard** hand has no ace, or its ace can only count 1. Here the next card can bust you."
+          }
+        }
+      }
+    },
+    "lesson.rules-of-the-game.soft.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soft and hard hands"
+          }
+        }
+      }
+    },
     "lesson.rules-of-the-game.summary.point1" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -712,7 +789,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A hand with an ace counted as 11 is **soft**: one more card cannot bust it. Any other hand is **hard**."
+            "value" : "Try it: add cards and watch the total."
           }
         }
       }
