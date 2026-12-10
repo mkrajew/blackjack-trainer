@@ -46,6 +46,9 @@ jobs:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Full history, so a pull request can be compared with its base branch.
+          fetch-depth: 0
 
       - name: Xcode version
         run: xcodebuild -version
@@ -79,9 +82,26 @@ jobs:
             codesign --force --sign - --timestamp=none "$item"
           done
 
+      # Booting a simulator takes about five minutes on a fresh runner, so a pull request runs the app tests only when it
+      # changes something they cover: the app, the project, TrainingKit (its values are what the app stores) or CI.
+      # Pushes to main and manual runs always run them.
+      - name: Decide whether to run the app tests
+        id: changes
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only "origin/${{ github.base_ref }}...HEAD" \
+            | grep -qE '^(App/|project\.yml|Config/|BlackjackKit/Sources/TrainingKit/|\.github/workflows/)'; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No changes to App/, project.yml, Config/, TrainingKit or CI: app tests skipped."
+          fi
+
       # The app's own unit tests (BlackjackKit's run in the Linux job). A plain iPhone simulator, booted first: other
       # models (such as a two-screen device) and lazy booting made the step wait minutes for simulator services.
       - name: Run the app tests
+        if: steps.changes.outputs.run == 'true'
         run: |
           set -o pipefail
           DEVICE=$(xcrun simctl list devices available --json | python3 -c '
