@@ -102,3 +102,12 @@ Values for TrainingKit that the docs did not fix. Levels are numbered from 1 (P1
 - E8. Exams can be retried any number of times, with no waiting.
 
 **Why:** the values follow the docs' principles (short windows so the level reacts within a session, a high bar to go up and a softer one to go down, mastery that needs a streak rather than a single right answer) and keep every threshold in one place, so tuning after testing with real users changes data, not code. The chapter 2 exam hides a card because a full deck of a balanced system always ends at 0, so the final count alone is easy to guess.
+
+## D19 — What is stored where
+- **SwiftData** keeps the training record: every finished session with its answers as rows (`StoredSession`, `StoredAnswer`), exam results (`StoredExam`), and one `StoredProgress` row with TrainingKit's `LearnerProgress` (mastery, highest levels, passed exams) and each drill's adaptive state as JSON.
+- **`UserDefaults`** keeps the settings (`AppSettings`): rules, counting system, haptics.
+- The schema is versioned (`TrainingSchemaV1`, `TrainingMigrationPlan`) from the first release; a model change adds a version and a migration stage, never edits a shipped one.
+- "Reset progress" in Settings deletes the training record and keeps the settings.
+
+**Why:** answers are what statistics, the streak and "needs review" query by drill and date, so they are rows. The learner's state is TrainingKit's own Codable values, always read and written whole; one JSON row keeps it exactly as TrainingKit defines it (no second model of mastery boxes to keep in step) and avoids SwiftData's weak spots with nested Codable types. If Stats needs to query mastery per situation, it can be split into rows in a later schema version. Settings are a handful of values read at launch; `UserDefaults` is the native place for them, and they survive a progress reset.
+

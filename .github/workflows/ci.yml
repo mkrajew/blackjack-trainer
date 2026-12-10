@@ -59,7 +59,7 @@ jobs:
       - name: Build for the iOS Simulator
         run: |
           set -o pipefail
-          xcodebuild build \
+          xcodebuild build-for-testing \
             -project BlackjackTrainer.xcodeproj \
             -scheme BlackjackTrainer \
             -configuration Debug \
@@ -78,3 +78,27 @@ jobs:
             echo "Signing $item"
             codesign --force --sign - --timestamp=none "$item"
           done
+
+      # The app's own unit tests (BlackjackKit's run in the Linux job). A plain iPhone simulator, booted first: other
+      # models (such as a two-screen device) and lazy booting made the step wait minutes for simulator services.
+      - name: Run the app tests
+        run: |
+          set -o pipefail
+          DEVICE=$(xcrun simctl list devices available --json | python3 -c '
+          import json, re, sys
+          devices = json.load(sys.stdin)["devices"]
+          phones = [d for runtime, entries in sorted(devices.items(), reverse=True) if "iOS" in runtime
+                    for d in entries if d["name"].startswith("iPhone")]
+          plain = [d for d in phones if re.fullmatch(r"iPhone \d+( Pro)?", d["name"])]
+          device = (plain or phones)[0]
+          print(device["udid"])
+          print("Simulator:", device["name"], file=sys.stderr)')
+          xcrun simctl bootstatus "$DEVICE" -b
+          xcodebuild test-without-building \
+            -project BlackjackTrainer.xcodeproj \
+            -scheme BlackjackTrainer \
+            -destination "id=$DEVICE" \
+            -derivedDataPath build/DerivedData \
+            -only-testing:BlackjackTrainerTests \
+            -enableCodeCoverage NO \
+            | xcbeautify --renderer github-actions

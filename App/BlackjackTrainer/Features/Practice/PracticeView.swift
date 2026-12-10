@@ -17,5 +17,5 @@ struct PracticeView: View {
 
 #Preview {
     PracticeView()
-        .environment(AppSettings.preview)
+        .previewEnvironment()
 }

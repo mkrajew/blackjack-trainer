@@ -32,5 +32,5 @@ extension View {
             .navigationTitle(Text(verbatim: "Preview"))
             .settingsToolbarButton()
     }
-    .environment(AppSettings.preview)
+    .previewEnvironment()
 }
