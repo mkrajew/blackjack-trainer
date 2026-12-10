@@ -7,7 +7,8 @@ import Foundation
 /// when the user flips the next card), after a shuffle notice and after the feedback for an answer it calls
 /// ``advance()``. Answers go to ``submit(_:)``; when the presenter's timer runs out it submits `nil`. The session
 /// measures every answer with its injected clock, so an answer that arrives after the limit counts as wrong even if
-/// the timer was late (D18 A3). After each answer the adaptive controller may change the drill's level.
+/// the timer was late (D18 A3). ``pause()`` stops that clock until ``resume()``. After each answer the adaptive
+/// controller may change the drill's level.
 ///
 /// Calls that do not fit the current step (a second answer, an `advance()` while a question waits) are ignored
 /// and return `false`, so a timer firing just as the user answers is harmless.
@@ -47,6 +48,9 @@ public actor TrainingSession<D: Drill> {
     private var runStart: Duration?
     private var pausedInRun = Duration.zero
     private var pauseStart: Duration?
+    /// Time spent paused through ``pause()``, left out of every answer time.
+    private var pausedTotal = Duration.zero
+    private var pausedAt: Duration?
 
     /// - Parameters:
     ///   - adaptive: Moves the level after each answer; its level replaces the drill's. Its levels must be the
@@ -87,6 +91,7 @@ public actor TrainingSession<D: Drill> {
     /// Moves on after shown cards, a shuffle notice or an answer's feedback.
     @discardableResult
     public func advance() -> Bool {
+        guard !isPaused else { return false }
         switch phase {
         case .showing, .answered:
             emitNextStep()
@@ -96,11 +101,38 @@ public actor TrainingSession<D: Drill> {
         }
     }
 
+    /// Whether the session is paused; answers and moving on are ignored until ``resume()``.
+    public var isPaused: Bool { pausedAt != nil }
+
+    /// Stops the clock: time until ``resume()`` does not count towards any answer time. Returns `false` if the
+    /// session is already paused or finished.
+    @discardableResult
+    public func pause() -> Bool {
+        if case .finished = phase { return false }
+        guard pausedAt == nil else { return false }
+        pausedAt = clock.elapsed()
+        return true
+    }
+
+    /// Starts the clock again after ``pause()``.
+    @discardableResult
+    public func resume() -> Bool {
+        guard let pausedAt else { return false }
+        pausedTotal += clock.elapsed() - pausedAt
+        self.pausedAt = nil
+        return true
+    }
+
+    /// The clock's time without the pauses: what answer times are measured in.
+    private func activeElapsed() -> Duration {
+        clock.elapsed() - pausedTotal
+    }
+
     /// Answers the waiting question; `nil` when its time ran out without an answer.
     @discardableResult
     public func submit(_ answer: D.Answer?) -> Bool {
-        guard case .asking(let prompt, let askedAt) = phase else { return false }
-        let now = clock.elapsed()
+        guard !isPaused, case .asking(let prompt, let askedAt) = phase else { return false }
+        let now = activeElapsed()
         let responseTime: Duration
         if prompt.timeLimit?.start == .firstCard {
             responseTime = now - (runStart ?? askedAt) - pausedInRun
@@ -149,7 +181,7 @@ public actor TrainingSession<D: Drill> {
     }
 
     private func emitNextStep() {
-        let now = clock.elapsed()
+        let now = activeElapsed()
         if let pauseStart {
             pausedInRun += now - pauseStart
             self.pauseStart = nil

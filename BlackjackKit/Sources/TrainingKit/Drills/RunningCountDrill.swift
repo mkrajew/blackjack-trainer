@@ -32,6 +32,12 @@ public struct RunningCountDrill: Drill {
         public var tag: Double
         /// The running count after this card.
         public var runningCount: Double
+
+        public init(card: Card, tag: Double, runningCount: Double) {
+            self.card = card
+            self.tag = tag
+            self.runningCount = runningCount
+        }
     }
 
     public struct Feedback: Hashable, Sendable {
