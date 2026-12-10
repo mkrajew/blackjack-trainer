@@ -141,7 +141,7 @@ extension CountingSystem {
     public static func builtIn(id: String) throws -> CountingSystem {
         guard
             let url = ResourceBundle.bundle.url(
-                forResource: id, withExtension: "json", subdirectory: "Resources/\(folder)")
+                forResource: id, withExtension: "json", subdirectory: folder)
         else {
             throw LoadError.notFound(id)
         }

@@ -17,8 +17,18 @@ let package = Package(
         .library(name: "TrainingKit", targets: ["TrainingKit"]),
     ],
     targets: [
-        // Counting systems, strategy charts and deviations as JSON, loaded through Bundle.module.
-        .target(name: "BlackjackCore", resources: [.copy("Resources")], swiftSettings: swiftSettings),
+        // Counting systems, strategy charts and deviations as JSON, loaded through Bundle.module. Each folder is copied
+        // to the top of the resource bundle on its own: a top-level folder named "Resources" makes an iOS bundle fail
+        // code signing ("bundle format unrecognized"). Add a line here for a new folder.
+        .target(
+            name: "BlackjackCore",
+            resources: [
+                .copy("Resources/CountingSystems"),
+                .copy("Resources/Deviations"),
+                .copy("Resources/Strategy"),
+            ],
+            swiftSettings: swiftSettings
+        ),
         .target(name: "TrainingKit", dependencies: ["BlackjackCore"], swiftSettings: swiftSettings),
         .testTarget(
             name: "BlackjackCoreTests",
