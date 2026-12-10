@@ -19,7 +19,7 @@ struct HandValueDemo: View {
         VStack(spacing: Spacing.s) {
             LessonTable {
                 cards
-                    .frame(height: LessonPlayingCard.smallWidth * 1.4)
+                    .frame(height: LessonCardWidth.small * 1.4)
                 if hand.cards.isEmpty {
                     Text("Tap a card to add it")
                         .textRole(.rowTitle)
@@ -32,11 +32,11 @@ struct HandValueDemo: View {
                     Button {
                         add(rank)
                     } label: {
-                        Text(verbatim: rank == .ten ? "10" : rank.code)
+                        Text(verbatim: rank.symbol)
                     }
                     .buttonStyle(.secondary)
                     .disabled(isFull)
-                    .accessibilityLabel(Text("Add \(rank == .ten ? "10" : rank.code)"))
+                    .accessibilityLabel(Text("Add \(rank.symbol)"))
                 }
             }
             .dynamicTypeSize(...DynamicTypeSize.accessibility1)
@@ -52,7 +52,7 @@ struct HandValueDemo: View {
     private var cards: some View {
         HStack(spacing: hand.cards.count > 4 ? -Spacing.l : Spacing.xs) {
             ForEach(Array(hand.cards.enumerated()), id: \.offset) { _, card in
-                LessonPlayingCard(card: card, width: LessonPlayingCard.smallWidth)
+                PlayingCardView(card, width: LessonCardWidth.small)
                     .transition(.deal(reduceMotion: reduceMotion))
             }
         }
@@ -116,17 +116,17 @@ struct RunningCountDemo: View {
             ForEach(max(0, seen - Self.stripLength)..<max(seen, Self.stripLength), id: \.self) { position in
                 VStack(spacing: Spacing.xxs) {
                     if position < seen {
-                        LessonPlayingCard(card: deck[position], width: LessonPlayingCard.smallWidth)
+                        PlayingCardView(deck[position], width: LessonCardWidth.small)
                         Text(tag(at: position), format: .signedCount)
                             .textRole(.rowTitle)
                             .monospacedDigit()
                     } else {
                         // An empty place keeps the strip's size before five cards are out.
                         RoundedRectangle(
-                            cornerRadius: Radius.card(width: LessonPlayingCard.smallWidth), style: .continuous
+                            cornerRadius: Radius.card(width: LessonCardWidth.small), style: .continuous
                         )
                         .strokeBorder(Palette.onBoardSecondary, style: StrokeStyle(lineWidth: 1, dash: [4]))
-                        .frame(width: LessonPlayingCard.smallWidth, height: LessonPlayingCard.smallWidth * 1.4)
+                        .frame(width: LessonCardWidth.small, height: LessonCardWidth.small * 1.4)
                         .accessibilityHidden(true)
                         Text(verbatim: " ")
                             .textRole(.rowTitle)

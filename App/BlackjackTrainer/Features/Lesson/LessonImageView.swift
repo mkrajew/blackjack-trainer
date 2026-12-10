@@ -17,13 +17,9 @@ struct LessonImageView: View {
                 }
             }
         case .strategyChart(let rows):
-            StrategyExcerpt(rows: rows)
+            LessonChart.excerpt(rows)
         case .chartLegend:
-            VStack(alignment: .leading, spacing: Spacing.xs) {
-                ForEach(ActionTag.Action.allCases, id: \.self) { action in
-                    ActionTag.legend(action)
-                }
-            }
+            StrategyChartLegend(LessonChart.actions)
         case .countValues:
             CountValuesTable(system: .hiLo)
         }
@@ -46,33 +42,11 @@ struct LessonTable<Content: View>: View {
     }
 }
 
-/// An engine card drawn by DesignSystem, which does not know the engine's types (D17).
-struct LessonPlayingCard: View {
-    static let width: CGFloat = 64
+/// The card sizes of lessons.
+enum LessonCardWidth {
+    static let regular: CGFloat = 64
     /// For rows of more than four cards.
-    static let smallWidth: CGFloat = 50
-
-    let card: Card
-    var isFaceUp = true
-    var width = Self.width
-
-    var body: some View {
-        PlayingCardView(rank, of: suit, isFaceUp: isFaceUp, width: width)
-    }
-
-    private var rank: PlayingCardView.Rank {
-        // Both enums number the ranks from two (2) to ace (14).
-        PlayingCardView.Rank(rawValue: card.rank.rawValue)!
-    }
-
-    private var suit: PlayingCardView.Suit {
-        switch card.suit {
-        case .clubs: .clubs
-        case .diamonds: .diamonds
-        case .hearts: .hearts
-        case .spades: .spades
-        }
-    }
+    static let small: CGFloat = 50
 }
 
 struct LessonCardRow: View {
@@ -81,10 +55,7 @@ struct LessonCardRow: View {
     var body: some View {
         HStack(spacing: Spacing.xs) {
             ForEach(Array(cards.enumerated()), id: \.offset) { _, card in
-                LessonPlayingCard(
-                    card: card,
-                    width: cards.count > 4 ? LessonPlayingCard.smallWidth : LessonPlayingCard.width
-                )
+                PlayingCardView(card, width: cards.count > 4 ? LessonCardWidth.small : LessonCardWidth.regular)
             }
         }
     }
@@ -103,86 +74,32 @@ struct HandTotalText: View {
     private var text: Text {
         if hand.isBlackjack { return Text("Blackjack") }
         if hand.isBusted { return Text("Bust: \(hand.total)") }
-        return hand.isSoft ? Text("Soft \(hand.total)") : Text("Hard \(hand.total)")
+        return Text(hand.totalTitle)
     }
 }
 
-/// A few rows of the basic strategy chart of the standard table.
-private struct StrategyExcerpt: View {
-    let rows: [StrategyChart.Row]
-
+/// The basic strategy chart of the standard table, read for lessons.
+private enum LessonChart {
     /// The chart ships with the package and is checked by its tests.
-    private static let chart = try! StrategyChart.builtIn(for: .standard)
+    static let chart = try! StrategyChart.builtIn(for: .standard)
 
-    var body: some View {
-        Grid(horizontalSpacing: 2, verticalSpacing: 2) {
-            GridRow {
-                Text("You")
-                    .gridColumnAlignment(.leading)
-                ForEach(StrategyChart.dealerColumns, id: \.self) { dealer in
-                    Text(verbatim: label(for: dealer))
-                }
+    static func excerpt(_ rows: [StrategyChart.Row]) -> StrategyChartFragmentView {
+        let columns = StrategyChart.dealerColumns
+        return StrategyChartFragmentView(
+            columns: columns.map { StrategyChartFragmentView.Column(title: $0.symbol, spokenTitle: $0.spokenName) },
+            rows: rows.map { row in
+                StrategyChartFragmentView.Row(
+                    title: row.header,
+                    spokenTitle: row.title,
+                    cells: columns.map { chart.code(row, dealer: $0).tag }
+                )
             }
-            .foregroundStyle(Palette.textSecondary)
-            .accessibilityHidden(true)
-            ForEach(rows, id: \.self) { row in
-                GridRow {
-                    name(of: row)
-                        .fixedSize()
-                        .padding(.trailing, Spacing.xxs)
-                        .accessibilityHidden(true)
-                    ForEach(StrategyChart.dealerColumns, id: \.self) { dealer in
-                        cell(row, dealer)
-                    }
-                }
-            }
-        }
-        .chartCellFont()
+        )
     }
 
-    private func cell(_ row: StrategyChart.Row, _ dealer: Rank) -> some View {
-        let action = tag(for: Self.chart.code(row, dealer: dealer))
-        return Text(verbatim: action.letter)
-            .foregroundStyle(colors(of: action).text)
-            .frame(maxWidth: .infinity, minHeight: 28)
-            .background(colors(of: action).fill, in: .rect(cornerRadius: Radius.xs, style: .continuous))
-            .accessibilityLabel(
-                Text("\(name(of: row)) against \(label(for: dealer)): \(action.meaning)"))
-    }
-
-    private func name(of row: StrategyChart.Row) -> Text {
-        switch row {
-        case .hard(let total): Text("Hard \(total)")
-        case .soft(let total): Text("Soft \(total)")
-        case .pair(let rank): Text(verbatim: "\(label(for: rank)),\(label(for: rank))")
-        }
-    }
-
-    private func label(for rank: Rank) -> String {
-        rank == .ten ? "10" : rank.code
-    }
-
-    /// The standard table allows doubling after a split and surrender, so "split if DAS" is a split and every
-    /// surrender code is a surrender.
-    private func tag(for code: StrategyChart.Code) -> ActionTag.Action {
-        switch code {
-        case .hit: .hit
-        case .stand: .stand
-        case .doubleOrHit: .double
-        case .doubleOrStand: .doubleElseStand
-        case .split, .splitIfDAS: .split
-        case .surrenderOrHit, .surrenderOrStand, .surrenderOrSplit: .surrender
-        }
-    }
-
-    private func colors(of action: ActionTag.Action) -> (fill: Color, text: Color) {
-        switch action {
-        case .hit: (Palette.hit, Palette.onHit)
-        case .stand: (Palette.stand, Palette.onStand)
-        case .double, .doubleElseStand: (Palette.double, Palette.onDouble)
-        case .split: (Palette.split, Palette.onSplit)
-        case .surrender: (Palette.surrender, Palette.onSurrender)
-        }
+    /// The letters this chart uses, for the legend.
+    static var actions: [ActionTag.Action] {
+        excerpt(StrategyChart.allRows).actions
     }
 }
 
@@ -201,7 +118,7 @@ private struct CountValuesTable: View {
         VStack(spacing: Spacing.xs) {
             ForEach(groups, id: \.value) { group in
                 HStack {
-                    Text(verbatim: group.ranks.map { $0 == .ten ? "10" : $0.code }.joined(separator: "  "))
+                    Text(verbatim: group.ranks.map(\.symbol).joined(separator: "  "))
                         .textRole(.rowTitle)
                     Spacer()
                     Text(group.value, format: .signedCount)

@@ -57,7 +57,7 @@ struct LessonAnimationView: View {
     private func hand(positions: [Int], faceDown: Int?) -> some View {
         HStack(spacing: Spacing.xs) {
             ForEach(positions.filter { $0 < animation.cards.count }, id: \.self) { position in
-                slot(position, isFaceUp: position != faceDown, width: LessonPlayingCard.width)
+                slot(position, isFaceUp: position != faceDown, width: LessonCardWidth.regular)
             }
         }
     }
@@ -69,7 +69,7 @@ struct LessonAnimationView: View {
             HStack(spacing: Spacing.xs) {
                 ForEach(animation.cards.indices, id: \.self) { position in
                     VStack(spacing: Spacing.xxs) {
-                        slot(position, isFaceUp: true, width: LessonPlayingCard.smallWidth)
+                        slot(position, isFaceUp: true, width: LessonCardWidth.small)
                         Text(Int(CountingSystem.hiLo.tag(for: animation.cards[position].rank)), format: .signedCount)
                             .textRole(.rowTitle)
                             .monospacedDigit()
@@ -88,7 +88,7 @@ struct LessonAnimationView: View {
     private func slot(_ position: Int, isFaceUp: Bool, width: CGFloat) -> some View {
         ZStack {
             if position < shown {
-                LessonPlayingCard(card: animation.cards[position], isFaceUp: isFaceUp, width: width)
+                PlayingCardView(animation.cards[position], isFaceUp: isFaceUp, width: width)
                     .transition(.deal(reduceMotion: reduceMotion))
             }
         }

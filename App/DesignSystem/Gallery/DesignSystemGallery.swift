@@ -21,6 +21,7 @@ public struct DesignSystemGallery: View {
                 row("Playing cards", systemImage: "suit.spade") { CardsPage() }
                 row("Flashcard board", systemImage: "square.grid.3x3") { FlashcardBoardPage() }
                 row("Count check", systemImage: "number") { CountCheckPage() }
+                row("Chart fragment", systemImage: "tablecells") { ChartFragmentPage() }
                 row("Controls", systemImage: "switch.2") { ControlsPage() }
                 row("Haptics", systemImage: "iphone.radiowaves.left.and.right") { HapticsPage() }
             } header: {

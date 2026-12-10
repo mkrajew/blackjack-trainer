@@ -443,6 +443,41 @@ private struct CountCheckSheet: View {
     }
 }
 
+// MARK: - Chart fragment
+
+/// The strategy chart fragment of the feedback panel, with its legend and every action tint.
+struct ChartFragmentPage: View {
+    @State private var column = 1
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Spacing.xl) {
+                VStack(alignment: .leading, spacing: Spacing.m) {
+                    StrategyChartFragmentView(
+                        columns: Self.columns, rows: StrategyChartFragmentView.sample.rows, highlightedRow: 1,
+                        highlightedColumn: column)
+                    StrategyChartLegend(StrategyChartFragmentView.sample.actions)
+                    Stepper(value: $column, in: 0...9) {
+                        Text(verbatim: "Dealer card: \(Self.columns[column].title)")
+                    }
+                }
+                .gallerySection("Soft 16 to 18, 6 decks, S17")
+
+                StrategyChartLegend(ActionTag.Action.allCases)
+                    .gallerySection("Every chart letter")
+            }
+            .padding(Spacing.m)
+        }
+        .background(Palette.background)
+        .navigationTitle(Text(verbatim: "Chart fragment"))
+        .galleryTextSizeMenu()
+    }
+
+    private static let columns = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "A"].map {
+        StrategyChartFragmentView.Column(title: $0, spokenTitle: $0)
+    }
+}
+
 // MARK: - Controls
 
 /// Buttons, the progress ring, action tags and the toast.
@@ -561,6 +596,10 @@ struct ControlsPage: View {
 
 #Preview("Count check") {
     NavigationStack { CountCheckPage() }
+}
+
+#Preview("Chart fragment") {
+    NavigationStack { ChartFragmentPage() }
 }
 
 #Preview("Controls") {

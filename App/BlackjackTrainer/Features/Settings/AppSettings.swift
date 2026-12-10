@@ -15,6 +15,7 @@ final class AppSettings {
         static let rules = "settings.rules"
         static let countingSystemID = "settings.countingSystemID"
         static let hapticsEnabled = "settings.hapticsEnabled"
+        static let unlocksAllChapters = "settings.unlocksAllChapters"
     }
 
     /// The table rules; `RuleSet.standard` (D9) until changed.
@@ -32,6 +33,12 @@ final class AppSettings {
         didSet { defaults.set(hapticsEnabled, forKey: Key.hapticsEnabled) }
     }
 
+    /// Developer setting: Practice offers the drills of every available chapter, passed or not, so they can be
+    /// tried before the exams exist. Changes nothing in the training record.
+    var unlocksAllChapters: Bool {
+        didSet { defaults.set(unlocksAllChapters, forKey: Key.unlocksAllChapters) }
+    }
+
     @ObservationIgnored private let defaults: UserDefaults
 
     init(defaults: UserDefaults = .standard) {
@@ -39,6 +46,7 @@ final class AppSettings {
         rules = Self.savedRules(in: defaults) ?? .standard
         countingSystemID = defaults.string(forKey: Key.countingSystemID) ?? Self.defaultCountingSystemID
         hapticsEnabled = defaults.object(forKey: Key.hapticsEnabled) as? Bool ?? true
+        unlocksAllChapters = defaults.bool(forKey: Key.unlocksAllChapters)
     }
 
     /// Saved rules, or `nil` if there are none or they no longer decode (decoding validates them).

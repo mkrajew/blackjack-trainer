@@ -46,12 +46,20 @@ struct SettingsView: View {
                     Text("Deletes every session, answer, exam result and level. Your settings stay.")
                         .foregroundStyle(Palette.textSecondary)
                 }
-                Section("Developer") {
+                Section {
+                    Toggle("Unlock every chapter in Practice", isOn: $settings.unlocksAllChapters)
                     NavigationLink {
                         DesignSystemGallery()
                     } label: {
                         Label("Design system", systemImage: "swatchpalette")
                     }
+                } header: {
+                    Text("Developer")
+                } footer: {
+                    Text(
+                        "Unlocking chapters lets you try their drills before passing the exams. Your progress stays as it is."
+                    )
+                    .foregroundStyle(Palette.textSecondary)
                 }
                 Section("About") {
                     LabeledContent("Version", value: Bundle.main.appVersion)
