@@ -24,6 +24,7 @@ Read before working on a feature:
 - Builds: the user in Xcode; the teammate through Codemagic and TestFlight; CI with XcodeGen + `xcodebuild`. xtool is not used for now (D14).
 - Personal signing (team ID, bundle ID suffix) lives in the uncommitted `Config/Local.xcconfig`; never commit a team ID or signing files.
 - One task = one branch = one PR into `main`. CI must be green. Never commit secrets (API keys, `.env`); the repo is public.
+- Fewer, larger PRs at the same quality: 2–4 issues per stage, one per coherent feature that can be reviewed in one sitting. Bundle small related changes into the PR they belong to; no stacked PRs. Tests, test vectors, green CI and acceptance criteria as always.
 
 ## Product rules
 

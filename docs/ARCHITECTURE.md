@@ -73,10 +73,10 @@ Pure game domain, deterministic.
 
 Turns the domain into learning.
 
-- **`Drill`** protocol: produces questions, evaluates answers, exposes current difficulty parameters. Implementations: rules quiz, strategy flashcards, Hi-Lo values, running count (single / groups / deck countdown / table), true count, betting, deviations, table session.
-- **`TrainingSession`** — runs a drill and emits **events** as an `AsyncStream` (`showCards`, `askQuestion`, `answerEvaluated`, `difficultyChanged`, `finished`). The visual UI and, later, the voice bridge both consume the same events — that is what makes the voice mode a new presentation, not new logic.
-- **`AdaptiveController`** — reads a window of recent results and moves difficulty parameters up or down. Thresholds in one config struct.
-- **Mastery & spaced repetition** — per-situation mastery for strategy (≈340 situations), Leitner-style scheduling of missed items.
+- **`Drill`** protocol: produces steps (show cards, a shuffle notice, ask a question with an optional time limit), evaluates answers and is told the final verdict; difficulty is a level on the drill's ladder. Questions, answers and feedback are structured values; the app turns them into text through the String Catalog. Implementations: rules quiz, strategy flashcards, Hi-Lo values, running count (single / groups / deck countdown / table), true count, betting, deviations, table session.
+- **`TrainingSession`** (actor) — runs a drill and emits **events** as an `AsyncStream` (`showCards`, `shuffled`, `askQuestion`, `answerEvaluated`, `difficultyChanged`, `finished`). The presenter drives the pace (`start`, `advance`, `submit`, `end`); the session measures answer times with an injected `TrainingClock`, so a late answer counts as wrong. The visual UI and, later, the voice bridge both consume the same events — that is what makes the voice mode a new presentation, not new logic.
+- **`AdaptiveController`** — reads a window of recent results and moves the level up or down. Thresholds in one `AdaptiveConfig` per drill (D18); its state is Codable so the level carries over between sessions.
+- **Mastery & spaced repetition** — `StrategySituation` lists the 330 two-card decisions, derived from the strategy chart; `MasteryBook` keeps a Leitner box per item; `ReviewScheduler` picks the next item (missed items back after a few questions, then due items, new items, the rest) with a seeded generator.
 - **Chapters, milestones, exams** — chapter definitions (which drills, milestone criteria, exam conditions) as data.
 - **Results** — plain value types that the app persists; TrainingKit itself does not depend on SwiftData.
 

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan Stage 3</title>
+<meta name="claude:search" content="Plan etapu TrainingKit w aplikacji do nauki blackjacka: trzy zadania i PR-y po kolei, oraz lista wartości strojenia do decyzji zespołu: adaptacja trudności, opanowanie i powtórki Leitnera, drabinki poziomów ćwiczeń, długość sesji, kamienie milowe i egzaminy rozdziałów. Monochromatyczna strona z jednym kobaltowym akcentem i ponumerowanymi punktami decyzji.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a decision brief for two teammates, calm and exact, Polish
+   IDEA the app's own "Instrument" look: monochrome sheet, one cobalt accent, numbered decisions to answer by number
+   PICTURE the build plan: three PRs in order, then level ladders as stepped bars
+   COLOUR white / near-black ink, cobalt #1645E0 for every recommendation
+   TYPE system SF Pro with Inter fallback, tabular numerals for all values
+   LAYOUT title and ask, the wave plan, then decision groups A–E in one 1040px column, issue bodies at the end */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#000);--surface:light-dark(#f3f3f5,#141416);--fill:light-dark(#e7e7eb,#242427);--sep:light-dark(#e2e2e6,#29292d);
+--ink:light-dark(#0a0a0b,#f4f4f6);--ink2:light-dark(#595960,#a3a3aa);--accent:light-dark(#1645e0,#7592ff);--accentSoft:light-dark(#e8edff,#141c3a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,16px)}
+header{padding:clamp(28px,5vw,56px) 0 8px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:800;text-wrap:balance}
+.ask{font-size:18px;max-width:64ch;margin:0 0 8px}
+.ask b{color:var(--accent)}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+h3{font-size:17px;margin:22px 0 8px}
+section{padding:34px 0;border-top:1px solid var(--sep)}
+p{margin:0 0 12px;max-width:70ch}
+.muted{color:var(--ink2)}
+.small{font-size:14px}
+a{color:var(--accent)}
+code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--fill);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+.toc a{flex:none;text-decoration:none;font-size:14px;font-weight:600;background:var(--surface);color:var(--ink);border-radius:99px;padding:6px 12px}
+.waves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 8px}
+.wave h4{margin:0 0 8px;font-size:14px;color:var(--ink2);font-weight:600}
+.iss{background:var(--surface);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.iss b{display:block;font-size:15px;line-height:1.3}
+.iss .br{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink2);display:block;margin-top:4px}
+.iss .dep{font-size:13px;color:var(--accent);font-weight:600;display:block;margin-top:2px}
+.tag{display:inline-block;min-width:26px;text-align:center;font-size:13px;font-weight:800;background:var(--accent);color:var(--bg);border-radius:7px;padding:1px 6px;margin-right:6px}
+@media(max-width:720px){.waves{grid-template-columns:minmax(0,1fr)}}
+.d{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1.05fr);gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--sep)}
+.d:last-child{border-bottom:0}
+.d .n{font-weight:800;font-size:15px;color:var(--ink2);font-variant-numeric:tabular-nums;padding-top:2px}
+.d .q{font-weight:600}
+.d .q small{display:block;font-weight:400;color:var(--ink2);font-size:14px;margin-top:3px;line-height:1.45}
+.d .r{color:var(--accent);font-weight:700;line-height:1.35}
+.d .r small{display:block;color:var(--ink);font-weight:400;font-size:14px;margin-top:4px;line-height:1.45}
+@media(max-width:720px){.d{grid-template-columns:40px minmax(0,1fr)}.d .r{grid-column:2}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.t th,.t td{padding:7px 10px;border-bottom:1px solid var(--sep);text-align:left;font-size:15px;vertical-align:top}
+.t th{font-size:13px;color:var(--ink2);font-weight:600}
+.t td.v{white-space:nowrap;font-weight:600}
+.ladder{display:grid;gap:4px;margin:8px 0 4px}
+.step{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center}
+.step .l{font-size:13px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums}
+.bar{background:var(--accentSoft);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:14px;font-variant-numeric:tabular-nums;line-height:1.35}
+.bar b{color:var(--accent)}
+details{background:var(--surface);border-radius:14px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+details pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;margin:10px 0 0;overflow-x:auto}
+.note{background:var(--accentSoft);border-radius:14px;padding:14px 16px;margin:14px 0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink2)}.stack td:empty{display:none}}
+footer{padding:28px 0 48px;color:var(--ink2);font-size:14px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Stage 3: trzy PR-y i 24 punkty do zatwierdzenia</h1>
+<p class="ask">Zatwierdzone przez zespół 10 grudnia 2026 bez zmian. Wartości są zapisane jako <b>D18</b> w DECISIONS.md, a zadania to issues <b>#34</b>, <b>#35</b> i <b>#36</b>. Rekomendacje są na niebiesko.</p>
+<p class="muted small">Dokumentacja ustala tylko część liczb (okno ~20 odpowiedzi, progi ~90 % i ~70 %, przykładowe egzaminy). Resztę proponuję tutaj, zanim trafi do kodu. Po decyzji wartości zapiszę jako D18 w DECISIONS.md, a kopię tej strony w <code>docs/artifacts</code>.</p>
+<nav class="toc">
+<a href="#plan">Plan</a><a href="#a">A. Adaptacja</a><a href="#b">B. Opanowanie</a><a href="#c">C. Poziomy</a><a href="#d">D. Sesje</a><a href="#e">E. Rozdziały</a><a href="#issues">Treść issues</a>
+</nav>
+</header>
+
+<section id="plan">
+<h2>Plan: trzy PR-y, jeden po drugim</h2>
+<p>Jeden PR na spójną funkcję, każdy do przejrzenia za jednym posiedzeniem. PR-y się nie piętrzą: kolejny otwieram dopiero po merge'u poprzedniego, a w międzyczasie przygotowuję go lokalnie, żeby nie tracić czasu.</p>
+<div class="waves">
+<div class="wave"><h4>Najpierw</h4>
+<div class="iss"><span class="tag">#34</span><b>Silnik treningu: ćwiczenia, sesje, adaptacja trudności, opanowanie</b><span class="br">stage3/engine</span><span class="dep">bez zależności · + D18 i kopia tej strony</span></div>
+</div>
+<div class="wave"><h4>Po merge'u 1</h4>
+<div class="iss"><span class="tag">#35</span><b>Ćwiczenia rozdziałów 1 i 2</b><span class="br">stage3/drills</span><span class="dep">quiz zasad, fiszki strategii, wartości Hi-Lo, running count, deck countdown</span></div>
+</div>
+<div class="wave"><h4>Po merge'u 2</h4>
+<div class="iss"><span class="tag">#36</span><b>Rozdziały, kamienie milowe i egzaminy jako dane</b><span class="br">stage3/chapters</span><span class="dep">postęp, odblokowanie, test-out, needs review</span></div>
+</div>
+</div>
+<div class="note small">
+<b>Jak to działa technicznie (do wiadomości, nie do decyzji).</b> <code>TrainingSession</code> to actor z <code>events: AsyncStream</code>. Tempo kart wyznacza warstwa prezentacji: dostaje <code>showCards</code> z tempem, pokazuje karty i woła <code>advance()</code>. Tryb głosowy zrobi to samo bez czekania. Czas odpowiedzi mierzy sesja przez wstrzykiwany zegar, więc testy są deterministyczne. Karty, liczenie i poprawne odpowiedzi pochodzą zawsze z BlackjackCore (D4). TrainingKit nie zawiera tekstów: pytania i feedback to dane strukturalne, a aplikacja tłumaczy je przez String Catalog.
+</div>
+</section>
+
+<section id="a">
+<h2>A. Adaptacja trudności</h2>
+<p class="muted">Jeden kontroler dla wszystkich ćwiczeń, progi w jednej strukturze konfiguracji. Drobne ćwiczenia (running count, countdown) dają mało odpowiedzi na sesję, więc dostają mniejsze okno.</p>
+<div class="d"><div class="n">A1</div><div class="q">Okno i progi dla każdego ćwiczenia</div>
+<div class="r">Tabela poniżej<small>Wartości z LEARNING.md (20 odpowiedzi, 90 %, 70 %) dla ćwiczeń z wieloma pytaniami; mniejsze okna tam, gdzie odpowiedzi jest mało.</small></div></div>
+<div class="scroll"><table class="t stack">
+<thead><tr><th>Ćwiczenie</th><th>Okno</th><th>Poziom w górę</th><th>Poziom w dół</th></tr></thead>
+<tbody>
+<tr><td>Fiszki strategii, wartości Hi-Lo, quiz zasad</td><td class="v">20 odpowiedzi</td><td class="v">≥ 18 z 20 (90 %)</td><td>&lt; 70 %, gdy jest już ≥ 10 odpowiedzi</td></tr>
+<tr><td>Running count</td><td class="v">10 sprawdzeń</td><td class="v">≥ 9 z 10</td><td>&lt; 70 %, gdy jest już ≥ 5 sprawdzeń</td></tr>
+<tr><td>Deck countdown</td><td class="v">3 talie</td><td class="v">3 z 3 udane</td><td>≤ 1 z 3 udana</td></tr>
+</tbody></table></div>
+<div class="d"><div class="n">A2</div><div class="q">Co po zmianie poziomu?<small>Bez czyszczenia stare błędy z łatwiejszego poziomu od razu cofałyby awans.</small></div>
+<div class="r">Okno zaczyna się od nowa<small>Na nowym poziomie liczą się tylko odpowiedzi z tego poziomu. W dół szybciej niż w górę: obniżamy już przy połowie okna, podnosimy dopiero przy pełnym.</small></div></div>
+<div class="d"><div class="n">A3</div><div class="q">Odpowiedź po czasie</div>
+<div class="r">Liczy się jako błąd<small>Także odpowiedź, która przyszła po limicie. Bez limitu czasu (quiz zasad, wynik running count) nie ma tego przypadku.</small></div></div>
+<div class="d"><div class="n">A4</div><div class="q">Czy poziom i okno przechodzą między sesjami?</div>
+<div class="r">Tak, oba<small>Continue wznawia „dokładnie tam, gdzie użytkownik skończył” (LEARNING.md). Stan kontrolera to prosta wartość Codable, którą aplikacja zapisze w SwiftData w Stage 4.</small></div></div>
+</section>
+
+<section id="b">
+<h2>B. Opanowanie i powtórki (Leitner)</h2>
+<p class="muted">Dotyczy fiszek strategii (330 sytuacji: twarde 5–19, miękkie 13–20, pary × karta krupiera 2–A) i wartości Hi-Lo (13 rang). Ten sam mechanizm, klucz to identyfikator sytuacji.</p>
+<div class="d"><div class="n">B1</div><div class="q">Co znaczy pudełko?</div>
+<div class="r">Liczba dobrych odpowiedzi z rzędu, 0–5<small>Dobra odpowiedź: +1 (maks. 5). Błąd: z powrotem 0. Łatwe do wyjaśnienia na ekranie statystyk.</small></div></div>
+<div class="d"><div class="n">B2</div><div class="q">Kiedy sytuacja jest opanowana?</div>
+<div class="r">Pudełko ≥ 3<small>Trzy dobre odpowiedzi z rzędu od ostatniego błędu. Na tym opierają się kamienie milowe rozdziału 1.</small></div></div>
+<div class="d"><div class="n">B3</div><div class="q">Czy awans tylko, gdy sytuacja była „do powtórki”?<small>Klasyczny Leitner awansuje tylko przy powtórce w terminie.</small></div>
+<div class="r">Nie, każda dobra odpowiedź awansuje<small>Inaczej kamień „Hard hands” trwałby kilka dni, a miękkie ręce dołączają dopiero po nim. Alternatywa: awans tylko w terminie, czyli prawdziwe odstępy, ale wolniejszy postęp.</small></div></div>
+<div class="d"><div class="n">B4</div><div class="q">Kiedy błędna sytuacja wraca w tej samej sesji?</div>
+<div class="r">Po 3–5 innych pytaniach<small>Losowo w tym zakresie. Ta sama sytuacja nigdy dwa razy z rzędu.</small></div></div>
+<div class="d"><div class="n">B5</div><div class="q">Odstępy między sesjami</div>
+<div class="r">Pudełko 1 → 1 dzień, 2 → 2, 3 → 4, 4 → 8, 5 → 16 dni<small>Kolejność losowania: błędne, które już mogą wrócić → zaległe wg daty (najniższe pudełko najpierw) → nowe → reszta (niższe pudełka częściej).</small></div></div>
+</section>
+
+<section id="c">
+<h2>C. Poziomy trudności ćwiczeń</h2>
+<p class="muted">Każde ćwiczenie ma drabinkę poziomów. Kontroler z części A przesuwa po niej użytkownika. Nowy użytkownik zaczyna od poziomu 1.</p>
+
+<div class="d"><div class="n">C1</div><div class="q">Fiszki strategii: jakie ręce?<small>LEARNING.md: najpierw twarde, potem miękkie, potem pary, „w miarę jak rośnie opanowanie”.</small></div>
+<div class="r">Kategorie dołączają po opanowaniu, nie po poziomie<small>Twarde (146 sytuacji, bez 4 z surrenderem) → + miękkie (80) → + pary (100) → + surrender (4: 15 vs T, 16 vs 9, T, A). Następna kategoria dołącza, gdy poprzednia osiągnie kamień milowy z E1. Tempo (czas, pokazywanie sumy) zmienia osobno kontroler.</small></div></div>
+<div class="d"><div class="n">C2</div><div class="q">Fiszki strategii: tempo</div><div class="r">5 poziomów<div class="ladder">
+<div class="step"><span class="l">P1</span><div class="bar">suma widoczna, <b>10 s</b> na decyzję</div></div>
+<div class="step"><span class="l">P2</span><div class="bar">suma widoczna, <b>7 s</b></div></div>
+<div class="step"><span class="l">P3</span><div class="bar">suma ukryta, <b>7 s</b></div></div>
+<div class="step"><span class="l">P4</span><div class="bar">suma ukryta, <b>5 s</b></div></div>
+<div class="step"><span class="l">P5</span><div class="bar">suma ukryta, <b>3 s</b> (jak na egzaminie)</div></div>
+</div></div></div>
+<div class="d"><div class="n">C3</div><div class="q">Wartości Hi-Lo<small>Jedna karta, trzy odpowiedzi: +1, 0, −1 (dla innych systemów: ich wartości).</small></div><div class="r">Limit czasu 5 → 3 → 2 → 1,5 → 1 s<small>Pięć poziomów. Błędne rangi wracają szybciej (B4).</small></div></div>
+<div class="d"><div class="n">C4</div><div class="q">Quiz zasad: jakie pytania?<small>Odpowiedzi liczy silnik, bez ręcznie pisanych pytań. Wielokrotny wybór, 4 opcje, bez limitu czasu.</small></div><div class="r">4 poziomy<div class="ladder">
+<div class="step"><span class="l">P1</span><div class="bar">suma twardej ręki</div></div>
+<div class="step"><span class="l">P2</span><div class="bar">+ suma miękkiej ręki, blackjack, bust</div></div>
+<div class="step"><span class="l">P3</span><div class="bar">+ kto wygrywa i ile wypłata (zakład 10)</div></div>
+<div class="step"><span class="l">P4</span><div class="bar">+ czy krupier dobiera, co wolno teraz zrobić (double, split, surrender)</div></div>
+</div></div></div>
+<div class="d"><div class="n">C5</div><div class="q">Running count<small>Karty z buta 6 talii, cut card na 75 %. Nowy but: licznik od zera i komunikat. Wynik bez limitu czasu.</small></div><div class="r">8 poziomów<div class="ladder">
+<div class="step"><span class="l">P1</span><div class="bar">po 1 karcie, <b>2,0 s</b>, pytanie co 5–10 kart</div></div>
+<div class="step"><span class="l">P2</span><div class="bar">po 1, <b>1,5 s</b>, co 8–15 kart</div></div>
+<div class="step"><span class="l">P3</span><div class="bar">po 1, <b>1,0 s</b>, co 10–20 kart</div></div>
+<div class="step"><span class="l">P4</span><div class="bar">po 1, <b>0,75 s</b>, co 10–20</div></div>
+<div class="step"><span class="l">P5</span><div class="bar">po 1, <b>0,5 s</b>, co 10–20</div></div>
+<div class="step"><span class="l">P6</span><div class="bar">grupy 2–3 karty, <b>1,5 s</b> na grupę, co 10–20 kart</div></div>
+<div class="step"><span class="l">P7</span><div class="bar">grupy 2–4, <b>1,2 s</b> na grupę</div></div>
+<div class="step"><span class="l">P8</span><div class="bar">grupy 2–4, <b>0,8 s</b> na grupę</div></div>
+</div></div></div>
+<div class="d"><div class="n">C6</div><div class="q">Deck countdown<small>Użytkownik sam odkrywa karty jednej talii; czas od pierwszej karty do odpowiedzi. Udana = dobra odpowiedź i zmieszczony czas.</small></div><div class="r">6 poziomów<div class="ladder">
+<div class="step"><span class="l">P1</span><div class="bar">cała talia w <b>60 s</b>, podaj wynik</div></div>
+<div class="step"><span class="l">P2</span><div class="bar"><b>45 s</b></div></div>
+<div class="step"><span class="l">P3</span><div class="bar"><b>35 s</b></div></div>
+<div class="step"><span class="l">P4</span><div class="bar"><b>30 s</b></div></div>
+<div class="step"><span class="l">P5</span><div class="bar"><b>30 s</b>, jedna karta ukryta: podaj jej grupę (niska, neutralna, wysoka)</div></div>
+<div class="step"><span class="l">P6</span><div class="bar"><b>25 s</b>, jedna karta ukryta</div></div>
+</div></div></div>
+</section>
+
+<section id="d">
+<h2>D. Długość sesji</h2>
+<div class="d"><div class="n">D1</div><div class="q">Ile pytań w sesji, zanim pokaże się podsumowanie?<small>Użytkownik może zakończyć wcześniej; podsumowanie liczy to, na co odpowiedział.</small></div>
+<div class="r">Fiszki 20 rąk · Hi-Lo 20 kart · quiz 10 pytań · running count 10 sprawdzeń · countdown 1 talia<small>Około 2–4 minut na sesję. Podsumowanie w DESIGN.md pokazuje „18 of 20 hands”.</small></div></div>
+</section>
+
+<section id="e">
+<h2>E. Rozdziały, kamienie milowe, egzaminy</h2>
+<p class="muted">Definicje w JSON w TrainingKit. Teksty to klucze String Catalog, nie zdania.</p>
+<div class="d"><div class="n">E1</div><div class="q">Rozdział 1: kamienie milowe (5 segmentów paska)</div>
+<div class="r">Rules · Hard hands · Soft hands · Pairs · Surrender<small>Rules: osiągnięty najwyższy poziom quizu (P4). Pozostałe: ≥ 90 % sytuacji kategorii opanowanych (B2); dla surrendera to 4 z 4.</small></div></div>
+<div class="d"><div class="n">E2</div><div class="q">Rozdział 1: egzamin<small>Przykład z LEARNING.md: 50 rąk, 95 %, max 3 s.</small></div>
+<div class="r">50 rąk ze wszystkich 330 sytuacji, suma ukryta, 3 s na decyzję, zdany przy ≥ 48 z 50<small>Bez podpowiedzi i bez feedbacku do końca. Przekroczony czas to błąd.</small></div></div>
+<div class="d"><div class="n">E3</div><div class="q">Rozdział 2: kamienie milowe</div>
+<div class="r">Hi-Lo values · Single cards · Faster pace · Groups · Deck countdown<small>Osiągnięte poziomy: Hi-Lo P5 (1 s) · running count P3 (1 s/karta) · P5 (0,5 s) · P8 (grupy 2–4) · countdown P4 (talia w 30 s).</small></div></div>
+<div class="d"><div class="n">E4</div><div class="q">Rozdział 2: egzamin<small>Przykład z LEARNING.md: „talia poniżej 30 s z dobrym wynikiem”. Ale pełna talia w Hi-Lo zawsze kończy się na 0, więc odpowiedź łatwo zgadnąć.</small></div>
+<div class="r">Talia z jedną ukrytą kartą w ≤ 30 s, plus 2 pytania o running count w losowych momentach; wszystkie 3 odpowiedzi dobre<small>Zegar stoi, gdy użytkownik odpowiada na pytanie w trakcie. Grupę ukrytej karty da się wyliczyć tylko z prawdziwego liczenia.</small></div></div>
+<div class="d"><div class="n">E5</div><div class="q">Rozdziały 3–5 w tym etapie?<small>Ich ćwiczenia powstaną w Stage 7.</small></div>
+<div class="r">Tylko tytuły i kolejność, oznaczone „wkrótce”<small>Mapa pokaże wszystkie pięć; kamienie i egzaminy 3–5 dopiszemy w Stage 7.</small></div></div>
+<div class="d"><div class="n">E6</div><div class="q">Odblokowanie i test-out<small>LEARNING.md: zablokowany rozdział ma „Take the test to skip”.</small></div>
+<div class="r">Zdany egzamin rozdziału N otwiera N+1<small>Rozdział 1 otwarty od startu. Test-out to ten sam egzamin, dostępny w otwartym rozdziale bez żadnych ćwiczeń. „Take the test to skip” na następnym zablokowanym rozdziale uruchamia egzamin bieżącego.</small></div></div>
+<div class="d"><div class="n">E7</div><div class="q">Kiedy „Needs review”?</div>
+<div class="r">Rozdział zdany i: 14 dni bez ćwiczeń z niego albo &lt; 80 % w ostatnich 50 odpowiedziach<small>Liczone z zapisanych wyników, bez zmiany stanu „zdany”.</small></div></div>
+<div class="d"><div class="n">E8</div><div class="q">Ponowne podejście do egzaminu</div>
+<div class="r">Bez limitu i bez czekania<small>Aplikacja edukacyjna; wynik „Not yet” pokazuje, co poprawić, i wraca do ćwiczeń.</small></div></div>
+</section>
+
+<section id="issues">
+<h2>Treść issues (po angielsku, tak jak trafią na GitHub)</h2>
+<p class="muted">Milestone „Stage 3 — TrainingKit”, label <code>area: training</code>, struktura z <code>task.yml</code>. Wartości strojenia w issues odsyłają do D18, żeby nie powtarzać liczb w dwóch miejscach.</p>
+<div id="bodies"></div>
+</section>
+<footer>Strona przygotowana z Claude dla zespołu Blackjack Trainer, 10 grudnia 2026. DECISIONS.md i DESIGN.md mają pierwszeństwo, jeśli coś się różni.</footer>
+</div>
+<script>
+{
+const common = "- [ ] Foundation only, Swift 6 strict concurrency, no warnings\n- [ ] Full test coverage of the new code (Swift Testing); `swift test` and `swift format lint --strict` pass";
+const issues = [
+["1","Training engine: drills, sessions, adaptive difficulty and mastery",
+`### Goal
+
+One engine loop for every drill, and the memory of what the user knows: a drill produces questions and evaluates answers, a session runs it and reports what happens as an event stream that the visual UI (and later the voice bridge) consumes, an adaptive controller moves the difficulty from recent answers, and per-situation mastery with Leitner scheduling decides what comes back.
+
+### Scope
+
+- \`Drill\` protocol: produces steps (show cards, ask a question), evaluates an answer with its feedback, exposes its ladder of difficulty levels and the current level, and names the item each question trains. Correct answers come from BlackjackCore (D4).
+- \`DrillKind\` for the Stage 3 drills: rules quiz, strategy flashcards, Hi-Lo values, running count, deck countdown.
+- \`TrainingSession\` (actor): start, advance, submit or time out, end; \`events: AsyncStream\` with \`showCards\`, \`askQuestion\`, \`answerEvaluated\`, \`difficultyChanged\`, \`finished\`. The presenter drives the pace by calling \`advance()\`; answer times come from an injected clock.
+- \`AnswerRecord\` (plain value the app persists) and \`SessionSummary\` (accuracy, average time, level change, mistakes).
+- \`AdaptiveController\` with every threshold in one \`AdaptiveConfig\`; its state is Codable, so level and window carry over between sessions.
+- Mastery: \`StrategySituation\` (the 330 two-card situations in the categories hard, soft, pairs and surrender, derived from the shipped chart), \`MasteryRecord\` / \`MasteryBook\` keyed by item id, \`ReviewScheduler\` that picks the next item with a seeded generator, mastered share per category.
+- D18 in DECISIONS.md with the Stage 3 tuning values; copy of the decision page in \`docs/artifacts\`.
+
+Out of scope: concrete drills, chapters, persistence (Stage 4), timers and animation (presenter).
+
+### Acceptance criteria
+
+- [ ] A test drill runs through a whole session; event order and summary are checked
+- [ ] Time-outs and answers after the time limit count as wrong
+- [ ] The controller raises and lowers exactly at the D18 thresholds, waits for the minimum answers, restarts its window after a change and stays within the ladder
+- [ ] Exactly 330 situations, each in the right category, derived from the chart so they cannot drift from it
+- [ ] Box changes, mastered threshold and scheduler order follow D18 (fixed seeds and dates); a missed item comes back within the configured gap
+- [ ] Records and controller state round-trip through JSON
+${common}
+
+### Notes
+
+Branch \`stage3/engine\`. No dependencies.`],
+["2","Drills for chapters 1 and 2",
+`### Goal
+
+Every drill of chapters 1 and 2 on top of the engine: rules quiz, strategy flashcards, Hi-Lo values, running count (single cards and groups) and deck countdown, with every card, count and correct answer from BlackjackCore.
+
+### Scope
+
+- Rules quiz: multiple choice questions generated from the engine (hand totals, soft or hard, blackjack, bust, who wins and the payout, what the dealer must do, which actions are allowed now). Question types grow with the level.
+- Strategy flashcards: concrete two-card hands for a situation (e.g. T-6 or 9-7 for hard 16) against a dealer up card; evaluation and feedback (right action, chart row and cell) from \`StrategyAdvisor\`. Hand categories join by mastery; time limit and showing the total follow the adaptive level.
+- Hi-Lo values: one card at a time from a shuffled shoe; the answer is its tag; any \`CountingSystem\` works (choices are its distinct tags); missed ranks come back sooner.
+- Running count: cards from a \`Shoe\` with the rules' decks and penetration, in groups and at a pace from the level, a check after a random number of cards, a new shoe after the cut card. Feedback carries the review strip (each card, its tag, the running count after it).
+- Deck countdown: one deck flipped by the user, time from the first card to the answer (paused during checks); higher levels hide one card and ask its group; optional random checks for the exam.
+- Ladders and session lengths from D18. Questions and feedback are structured data; the app turns them into text through the String Catalog.
+
+Out of scope: UI, deviations, true count, table view (Stage 7).
+
+### Acceptance criteria
+
+- [ ] Every answer comes from BlackjackCore, never hard-coded; multiple choice questions have exactly one correct option and no duplicates
+- [ ] Flashcards: every generated hand belongs to its situation, and the expected play equals \`StrategyAdvisor\` for all 330 situations
+- [ ] Counting drills match \`Counter\` for seeded shoes, including after a reshuffle; checks and group sizes stay within the level's ranges; review strip counts are right
+- [ ] Countdown time limit uses the injected clock; the hidden card's group is right
+- [ ] Hi-Lo values and running count also work with a test system that has ±0.5 tags
+- [ ] Same seed gives the same drill
+${common}
+
+### Notes
+
+Branch \`stage3/drills\`, opened after #34 is merged.`],
+["3","Chapters, milestones and exams as data",
+`### Goal
+
+Describe the five chapters as data (their drills, the milestones on the progress bar, the exam that unlocks the next chapter) and compute progress, unlocking, test-out and "needs review" from the user's results.
+
+### Scope
+
+- JSON in \`TrainingKit/Resources/Chapters\`, validated on load (unknown drill, unknown milestone kind, impossible exam conditions).
+- Chapters 1–2 in full; chapters 3–5 with title and order only, marked as coming later (D18).
+- Milestone criteria: share of a category mastered, level reached in a drill.
+- Exams: drill, fixed level and parameters, number of questions, minimum accuracy, time limits, no feedback; an \`ExamResult\` of passed or not yet, with what to improve.
+- Unlocking, test-out and "needs review" computed from plain value types the app stores.
+- Text in the JSON is String Catalog keys, not sentences.
+
+Out of scope: UI, persistence.
+
+### Acceptance criteria
+
+- [ ] The chapters file decodes; invalid fixtures are rejected
+- [ ] Every milestone and exam of chapters 1–2 points to a real drill and level
+- [ ] Exams pass or fail exactly at the D18 thresholds, with time limits and without feedback
+- [ ] Unlocking, test-out and needs review are tested
+- [ ] TrainingKit has full test coverage
+${common}
+
+### Notes
+
+Branch \`stage3/chapters\`, opened after #35 is merged.`]];
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+document.getElementById("bodies").innerHTML = issues.map(([n,t,b]) => `<details><summary><span class="tag">${n}</span>${esc(t)}</summary><pre>${esc(b)}</pre></details>`).join("");
+}
+</script>
+</body>
+</html>

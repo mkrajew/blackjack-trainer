@@ -64,3 +64,41 @@ Closes the open point in D10.
 **Why:** `BlackjackCore` is a static SwiftPM product; linked into both the `DesignSystem` framework and the app, its code and resources would be duplicated. It also keeps components purely presentational: the engine decides what is right (D4), the components only show it.
 Colors are reached through the `Palette` namespace (`Palette.background`), not `ShapeStyle` members, because SwiftUI already has `.background`, `.fill` and `.separator` styles; generated asset symbols are off for the target for the same reason.
 
+## D18 — Training tuning: adaptive difficulty, mastery, levels, sessions, chapters
+Values for TrainingKit that the docs did not fix. Levels are numbered from 1 (P1). Discussion and alternatives: [artifacts/stage3-training-plan.html](artifacts/stage3-training-plan.html).
+
+**A. Adaptive difficulty** (`AdaptiveConfig.standard(for:)`)
+- A1. Rules quiz, strategy flashcards, Hi-Lo values: window of 20 answers, up at ≥ 18 of 20, down below 70 % once the window holds ≥ 10. Running count: window of 10 checks, up at ≥ 9 of 10, down below 70 % after ≥ 5. Deck countdown: window of 3 decks, up at 3 of 3, down at ≤ 1 of 3.
+- A2. The window starts empty after every level change.
+- A3. No answer within the time limit, or a right answer after it, counts as wrong.
+- A4. Level and window are stored and carry over between sessions.
+
+**B. Mastery and spaced repetition** (`MasteryConfig.standard`, `ReviewScheduler`)
+- B1. Leitner boxes 0–5: the box is the number of right answers in a row; a miss puts the item back in box 0.
+- B2. An item is mastered from box 3.
+- B3. Every right answer moves the item up a box, due or not.
+- B4. A missed item comes back after 3–5 other questions; the same item is never asked twice in a row.
+- B5. Box 1 is due after 1 day, 2 after 2, 3 after 4, 4 after 8, 5 after 16. Order: missed items whose gap is over, then due items (lowest box first, then earliest due), then new items, then the rest at random with lower boxes more likely.
+
+**C. Levels per drill**
+- C1. Strategy flashcards cover the 330 two-card situations in four categories that join one after another: hard (146), soft (80), pairs (100), surrender (the 4 surrender cells, kept out of hard). The next category joins when 90 % of the previous one is mastered.
+- C2. Flashcards: P1 total shown, 10 s; P2 total shown, 7 s; P3 total hidden, 7 s; P4 hidden, 5 s; P5 hidden, 3 s.
+- C3. Hi-Lo values: one card, answer +1, 0 or −1; time limit 5, 3, 2, 1.5, 1 s (P1–P5).
+- C4. Rules quiz: multiple choice with 4 options, no time limit. P1 hard totals; P2 adds soft totals, blackjack and bust; P3 adds who wins and the payout (bet 10); P4 adds what the dealer must do and which actions are allowed.
+- C5. Running count: a 6-deck shoe cut at 75 %; a new shoe resets the count with a notice; no time limit on the answer. P1 one card every 2.0 s, a check every 5–10 cards; P2 1.5 s, every 8–15 cards; P3 1.0 s, every 10–20 cards; P4 0.75 s; P5 0.5 s; P6 groups of 2–3 cards, 1.5 s per group; P7 groups of 2–4, 1.2 s; P8 groups of 2–4, 0.8 s. P4–P8 check every 10–20 cards.
+- C6. Deck countdown: one deck in 60, 45, 35, 30 s (P1–P4); P5 30 s with one card hidden, the answer is its group (low, neutral, high); P6 25 s with one card hidden. A run counts only with the right answer within the time.
+
+**D. Sessions**
+- D1. Questions per session: flashcards 20, Hi-Lo values 20, rules quiz 10, running count 10 checks, deck countdown 1 deck.
+
+**E. Chapters**
+- E1. Chapter 1 milestones: Rules (rules quiz P4 reached), Hard, Soft, Pairs (each ≥ 90 % mastered), Surrender (4 of 4).
+- E2. Chapter 1 exam: 50 hands from all 330 situations, total hidden, 3 s per decision, pass at ≥ 48 of 50, no feedback.
+- E3. Chapter 2 milestones: Hi-Lo values P5, running count P3, P5 and P8, deck countdown P4.
+- E4. Chapter 2 exam: one deck with a hidden card in ≤ 30 s, with 2 running count checks at random points (the clock pauses for them); all 3 answers right.
+- E5. Chapters 3–5: title and order only, shown as coming later.
+- E6. Chapter 1 is open from the start; passing exam N opens chapter N + 1. Test-out is the same exam, available in an open chapter without practice; "Take the test to skip" on the next locked chapter starts the current chapter's exam.
+- E7. A passed chapter needs review after 14 days without practice, or below 80 % in its last 50 answers.
+- E8. Exams can be retried any number of times, with no waiting.
+
+**Why:** the values follow the docs' principles (short windows so the level reacts within a session, a high bar to go up and a softer one to go down, mastery that needs a streak rather than a single right answer) and keep every threshold in one place, so tuning after testing with real users changes data, not code. The chapter 2 exam hides a card because a full deck of a balanced system always ends at 0, so the final count alone is easy to guess.
