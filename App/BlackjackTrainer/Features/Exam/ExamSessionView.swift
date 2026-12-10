@@ -1,0 +1,205 @@
+import BlackjackCore
+import DesignSystem
+import OSLog
+import SwiftUI
+import TrainingKit
+
+/// A chapter exam (or its test-out) from the start screen to the result, shown as a full-screen cover.
+///
+/// The start screen states the conditions; the drill runs on its usual board at the exam's fixed level with no
+/// feedback; the finished session is graded with `Exam.grade` and recorded with
+/// ``TrainingStore/record(_:exam:finishedAt:)``, so a pass unlocks the next chapter. An exam closed before its
+/// end is not graded or recorded. From "Not yet" the user can practise what to improve or try again (D18 E8).
+struct ExamSessionView: View {
+    let chapter: Chapter
+
+    @Environment(AppSettings.self) private var settings
+    @Environment(TrainingStore.self) private var training
+    @Environment(\.dismiss) private var dismiss
+    @State private var drill: LiveDrill?
+    @State private var attempt = 0
+    @State private var report: ExamReport?
+    @State private var practice: PracticeSetup?
+    @State private var unavailable = false
+
+    var body: some View {
+        Group {
+            if let practice {
+                DrillSessionView(setup: practice)
+            } else if let report {
+                NavigationStack {
+                    ExamResultView(
+                        report: report,
+                        onDone: { dismiss() },
+                        onTryAgain: showStart,
+                        onPractice: { setup in withAnimation(Motion.standard) { practice = setup } }
+                    )
+                }
+            } else if let drill {
+                board(drill)
+                    .id(attempt)
+            } else if let exam = chapter.exam, !unavailable {
+                NavigationStack {
+                    ExamStartView(chapter: chapter, exam: exam, onStart: start)
+                        .toolbar {
+                            ToolbarItem(placement: .topBarTrailing) {
+                                Button(role: .close) { dismiss() }
+                            }
+                        }
+                }
+            } else {
+                NavigationStack {
+                    ContentUnavailableView(
+                        "Exam not available",
+                        systemImage: "exclamationmark.triangle",
+                        description: Text(
+                            "This exam cannot run with your table rules or counting system. Check them in Settings.",
+                            comment: "Exam screen when the drill cannot be built")
+                    )
+                    .toolbar {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            Button(role: .close) { dismiss() }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func board(_ drill: LiveDrill) -> some View {
+        switch drill {
+        case .strategyFlashcards(let runner, let chart):
+            StrategyFlashcardsDrillView(
+                runner: runner, chart: chart, subtitle: progressLine(runner.questionCount, runner.questionLimit),
+                onFinish: finish)
+        case .deckCountdown(let runner, let system):
+            DeckCountdownDrillView(
+                runner: runner, system: system,
+                subtitle: String(localized: "Chapter exam", comment: "Exam board subtitle"),
+                onFinish: finish)
+        case .rulesQuiz(let runner):
+            RulesQuizDrillView(runner: runner, onFinish: finish)
+        case .hiLoValues(let runner, let system):
+            CardValuesDrillView(runner: runner, system: system, onFinish: finish)
+        case .runningCount(let runner, let system, let decks):
+            RunningCountDrillView(runner: runner, system: system, decks: decks, onFinish: finish)
+        }
+    }
+
+    private func progressLine(_ count: Int, _ limit: Int?) -> String {
+        guard let limit else { return String(localized: "Chapter exam", comment: "Exam board subtitle") }
+        let number = min(max(count, 1), limit)
+        return String(
+            localized: "Exam · \(number) of \(limit)",
+            comment: "Exam board subtitle: the question number, e.g. 'Exam · 3 of 50'")
+    }
+
+    private func showStart() {
+        withAnimation(Motion.standard) {
+            drill = nil
+            report = nil
+        }
+    }
+
+    private func start() {
+        guard let exam = chapter.exam,
+            let drill = try? LiveDrill.exam(exam, rules: settings.rules, countingSystemID: settings.countingSystemID)
+        else {
+            unavailable = true
+            return
+        }
+        attempt += 1
+        report = nil
+        self.drill = drill
+    }
+
+    private func finish(_ outcome: DrillOutcome) {
+        guard let exam = chapter.exam, !outcome.summary.endedEarly else {
+            dismiss()
+            return
+        }
+        let wasPassed = training.progress.passedExams[chapter.id] != nil
+        let result = exam.grade(outcome.summary, chapter: chapter.id, date: .now)
+        var saved = true
+        do {
+            try training.record(outcome.summary, exam: result)
+        } catch {
+            Logger.persistence.error("A finished exam could not be saved: \(error)")
+            saved = false
+        }
+        let situations = (try? StrategyChart.builtIn(for: settings.rules)).map(StrategySituation.all(in:)) ?? []
+        let curriculum = try? Curriculum.builtIn()
+        let next = curriculum?.chapters.first { $0.number == chapter.number + 1 && $0.isAvailable }
+        withAnimation(Motion.standard) {
+            report = ExamReport(
+                chapter: chapter,
+                result: result,
+                review: ExamReview(result: result, situations: situations),
+                saved: saved,
+                unlocked: result.passed && !wasPassed ? next : nil
+            )
+        }
+    }
+}
+
+extension LiveDrill {
+    /// The exam's session: its drill at the fixed level, no adaptation and no feedback (D18 E2, E4). Other drills
+    /// run at the exam's level too, should a chapter ever use them.
+    static func exam(
+        _ exam: Exam,
+        rules: RuleSet,
+        countingSystemID: String,
+        now: Date = .now
+    ) throws -> LiveDrill {
+        let seed = UInt64.random(in: .min ... .max)
+
+        func runner<D: Drill>(_ drill: D, pace: DrillRunner<D>.Pace = .init(), runTimeLimit: Duration? = nil)
+            -> DrillRunner<D>
+        {
+            DrillRunner(
+                session: exam.session(drill),
+                level: exam.level,
+                questionLimit: exam.questions,
+                pace: pace,
+                runTimeLimit: runTimeLimit
+            )
+        }
+
+        switch exam.drill {
+        case .strategyFlashcards:
+            let advisor = try StrategyAdvisor(rules: rules, countingSystem: nil)
+            return .strategyFlashcards(
+                runner(exam.strategyFlashcards(advisor: advisor, date: now, seed: seed)), chart: advisor.chart)
+        case .deckCountdown:
+            let system = try CountingSystem.builtIn(id: countingSystemID)
+            let timeLimit = DeckCountdownDrill.ladder[exam.level - 1].timeLimit
+            return .deckCountdown(
+                runner(
+                    exam.deckCountdown(system: system, seed: seed), pace: .init(afterCorrect: nil),
+                    runTimeLimit: timeLimit),
+                system: system)
+        case .rulesQuiz:
+            let advisor = try StrategyAdvisor(rules: rules, countingSystem: nil)
+            return .rulesQuiz(runner(RulesQuizDrill(advisor: advisor, seed: seed)))
+        case .hiLoValues:
+            let system = try CountingSystem.builtIn(id: countingSystemID)
+            return .hiLoValues(runner(CardValuesDrill(system: system, seed: seed)), system: system)
+        case .runningCount:
+            let system = try CountingSystem.builtIn(id: countingSystemID)
+            return .runningCount(
+                runner(RunningCountDrill(rules: rules, system: system, seed: seed)), system: system, decks: rules.decks)
+        }
+    }
+}
+
+#Preview("Chapter 1 exam") {
+    ExamSessionView(chapter: try! Curriculum.builtIn().chapters[0])
+        .previewEnvironment()
+}
+
+#Preview("Chapter 2 exam, dark") {
+    ExamSessionView(chapter: try! Curriculum.builtIn().chapters[1])
+        .previewEnvironment()
+        .preferredColorScheme(.dark)
+}

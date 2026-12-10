@@ -45,14 +45,20 @@
         }
       }
     },
+    "%@ of milestones" : {
+      "comment" : "Learn map: milestone progress of the open chapter, e.g. '40 % of milestones'"
+    },
     "%@ of the way" : {
-      "comment" : "Session summary: progress towards a milestone, e.g. '60 % of the way'"
+      "comment" : "Session summary: progress towards a milestone, e.g. '60 % of the way'\nVoiceOver value of a milestone, e.g. '60 % of the way'"
     },
     "%@ s" : {
       "comment" : "A time in seconds, e.g. '2.4 s'"
     },
     "%@ s per card" : {
       "comment" : "Card values level, e.g. '2 s per card'"
+    },
+    "%@ s per decision" : {
+      "comment" : "Exam condition, e.g. '3 s per decision'"
     },
     "%@ s per deck" : {
       "comment" : "Deck countdown level, e.g. '45 s per deck'"
@@ -78,7 +84,7 @@
       }
     },
     "%@ · %@" : {
-      "comment" : "Session summary: the drill and its settings, e.g. 'Running count · A card every 1 s'",
+      "comment" : "Continue: the drill and the milestone it works towards, e.g. 'Strategy flashcards · Hard hands'\nSession summary: the drill and its settings, e.g. 'Running count · A card every 1 s'",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -99,6 +105,12 @@
         }
       }
     },
+    "%@, no practice" : {
+      "comment" : "Week strip cell for VoiceOver, e.g. 'Monday, no practice'"
+    },
+    "%@, practiced" : {
+      "comment" : "Week strip cell for VoiceOver, e.g. 'Monday, practiced'"
+    },
     "%@: %@." : {
       "comment" : "A strategy rule for a chart row, e.g. 'Soft 17: double against 3–6 and hit against 2 and 7–A.'",
       "localizations" : {
@@ -106,6 +118,17 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@: %2$@."
+          }
+        }
+      }
+    },
+    "%@: %lld missed" : {
+      "comment" : "Exam result: mistakes in one flashcard category, e.g. 'Soft hands: 2 missed'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$lld missed"
           }
         }
       }
@@ -121,8 +144,11 @@
         }
       }
     },
+    "%lld hands from the whole chart" : {
+      "comment" : "Exam condition, e.g. '50 hands from the whole chart'"
+    },
     "%lld of %lld cards" : {
-      "comment" : "Running count demo: cards turned so far, of the whole deck",
+      "comment" : "Session summary under the accuracy",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -165,8 +191,39 @@
         }
       }
     },
+    "%lld of %lld right, %lld needed to pass" : {
+      "comment" : "VoiceOver label of the exam score",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld right, %3$lld needed to pass"
+          }
+        }
+      }
+    },
+    "%lld questions · %@" : {
+      "comment" : "Exam condition of another drill, e.g. '20 questions · 2 s per card'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld questions · %2$@"
+          }
+        }
+      }
+    },
+    "%lld running count checks along the way; the clock stops for them" : {
+      "comment" : "Exam condition, e.g. '2 running count checks along the way; …'"
+    },
+    "%lld-day streak" : {
+      "comment" : "Learn map: days in a row with practice, e.g. '12-day streak'"
+    },
     "A card every %@ s" : {
       "comment" : "Running count level, e.g. 'A card every 1.5 s'"
+    },
+    "A full deck counts to 0: the final count tells you the hidden card's group." : {
+      "comment" : "Exam result: advice on the hidden card (balanced system)"
     },
     "A full deck counts to zero, so your count tells you." : {
       "comment" : "Deck countdown: hint for the hidden card question"
@@ -208,7 +265,7 @@
       "comment" : "A hand over 21, with its total"
     },
     "Card %lld of %lld" : {
-      "comment" : "VoiceOver label of the lesson's page dots",
+      "comment" : "Deck countdown: how far through the deck, e.g. 'Card 12 of 52'",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -227,8 +284,33 @@
     "Cards seen" : {
       "comment" : "Session summary stat: cards seen"
     },
+    "Chapter %lld exam" : {
+      "comment" : "Continue: the next step is the chapter exam, e.g. 'Chapter 1 exam'\nExam start screen title, e.g. 'Chapter 1 exam'"
+    },
+    "Chapter %lld exam · %@" : {
+      "comment" : "Exam result subtitle, e.g. 'Chapter 1 exam · Basic strategy'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Chapter %1$lld exam · %2$@"
+          }
+        }
+      }
+    },
+    "Chapter %lld is open: %@" : {
+      "comment" : "Exam result after a pass, e.g. 'Chapter 2 is open: Running count'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Chapter %1$lld is open: %2$@"
+          }
+        }
+      }
+    },
     "Chapter %lld: %@" : {
-      "comment" : "Practice tab section, e.g. 'Chapter 1: Basic strategy'",
+      "comment" : "Practice tab section, e.g. 'Chapter 1: Basic strategy'\nVoiceOver label of a chapter row",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -237,6 +319,9 @@
           }
         }
       }
+    },
+    "Chapter exam" : {
+      "comment" : "Exam board subtitle"
     },
     "chapter.basic-strategy.title" : {
       "comment" : "Title from TrainingKit's chapters.json",
@@ -298,7 +383,6 @@
         }
       }
     },
-    "Chapters, lessons and exams will appear here." : {},
     "Check %lld, after %lld cards" : {
       "comment" : "A running count mistake in the summary, e.g. 'Check 3, after 12 cards'",
       "localizations" : {
@@ -318,8 +402,14 @@
     },
     "Clear" : {},
     "Close" : {},
+    "Collapsed" : {
+      "comment" : "VoiceOver value of a collapsed chapter"
+    },
+    "Coming later" : {
+      "comment" : "Learn map: a chapter not in this version yet"
+    },
     "Continue" : {
-      "comment" : "Button that moves on after the feedback"
+      "comment" : "Button that moves on after the feedback\nContinue accessory title"
     },
     "Correct" : {
       "comment" : "VoiceOver value of the tapped choice when it was right"
@@ -354,7 +444,10 @@
       "comment" : "Rules quiz question about the dealer"
     },
     "Done" : {
-      "comment" : "Closes the session summary\nDeck countdown: after the last card, goes to the question"
+      "comment" : "Closes the exam result\nCloses the session summary\nDeck countdown: after the last card, goes to the question"
+    },
+    "Done for today" : {
+      "comment" : "Learn map, next to the streak: the user practised today"
     },
     "Double" : {
       "comment" : "A blackjack play: double the bet, take one card"
@@ -363,11 +456,32 @@
       "comment" : "A blackjack play inside a sentence, e.g. 'double against 3–6'"
     },
     "Double after split" : {},
+    "Every chapter passed. Pick a drill in Practice." : {
+      "comment" : "Continue accessory when every chapter is passed"
+    },
     "Every milestone of this drill is done." : {
       "comment" : "Session summary"
     },
+    "Every milestone reached. Pass the exam to unlock the next chapter." : {
+      "comment" : "Learn map, under the exam button"
+    },
     "Every rules topic" : {
       "comment" : "Rules quiz level"
+    },
+    "Exam not available" : {},
+    "Exam · %lld of %lld" : {
+      "comment" : "Exam board subtitle: the question number, e.g. 'Exam · 3 of 50'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Exam · %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Expanded" : {
+      "comment" : "VoiceOver value of an expanded chapter"
     },
     "Fixed" : {
       "comment" : "Practice setting: the user picks the level"
@@ -401,13 +515,16 @@
         }
       }
     },
+    "Hand totals hidden" : {
+      "comment" : "Exam condition"
+    },
     "Hands" : {
       "comment" : "Practice settings section: which flashcard hands to ask\nSession summary stat: hands seen"
     },
     "Hands-free training" : {},
     "Haptics" : {},
     "Hard %lld" : {
-      "comment" : "A hard hand total"
+      "comment" : "A hard hand total, e.g. 'Hard 16'"
     },
     "Hard hands" : {
       "comment" : "Flashcard category"
@@ -433,8 +550,21 @@
     "In %@ s" : {
       "comment" : "Deck countdown: how long the user took, e.g. 'In 28.4 s'"
     },
+    "Keep counting to the very last card." : {
+      "comment" : "Exam result: advice on the final count"
+    },
+    "Keep practicing" : {
+      "comment" : "Continue accessory when every chapter is passed"
+    },
+    "Keep the count steady while the cards go by." : {
+      "comment" : "Exam result: advice on count checks"
+    },
+    "Know this already? Pass the exam to skip ahead." : {
+      "comment" : "Learn map, under the exam button: test-out"
+    },
     "Late surrender" : {},
     "Learn" : {},
+    "Learning path not available" : {},
     "lesson.hi-lo-values.balance.text1" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2470,6 +2600,12 @@
         }
       }
     },
+    "Lesson: %@" : {
+      "comment" : "Continue: the next step is a lesson, e.g. 'Lesson: Your moves'"
+    },
+    "Lessons" : {
+      "comment" : "Learn map: heading above a chapter's lessons"
+    },
     "Lessons and charts" : {},
     "Lessons you have seen, interactive strategy charts and a glossary will appear here." : {},
     "Level" : {
@@ -2640,6 +2776,9 @@
       "comment" : "Session summary section title"
     },
     "More counting systems will come in a later version." : {},
+    "Needs review" : {
+      "comment" : "Learn map badge on a passed chapter"
+    },
     "Neutral" : {
       "comment" : "Card group: cards that do not change the count"
     },
@@ -2656,12 +2795,41 @@
       "comment" : "Session summary: a count that timed out"
     },
     "No basic strategy chart covers these rules yet, so strategy drills cannot use them." : {},
+    "No hints or feedback until the end" : {
+      "comment" : "Exam condition"
+    },
     "No statistics yet" : {},
     "No strategy chart for these rules" : {},
+    "No streak yet" : {
+      "comment" : "Learn map: no practice yesterday or today"
+    },
+    "Not read yet" : {
+      "comment" : "VoiceOver value of an unread lesson"
+    },
+    "Not yet" : {
+      "comment" : "Exam result title when the exam was not passed"
+    },
     "Nothing was deleted. Try again later." : {},
+    "of %lld right · %lld needed to pass" : {
+      "comment" : "Exam result under the score, e.g. 'of 50 right · 48 needed to pass'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "of %1$lld right · %2$lld needed to pass"
+          }
+        }
+      }
+    },
     "OK" : {},
     "One card at a time: give its count value." : {
       "comment" : "Drill description"
+    },
+    "One card stays hidden: name its group at the end" : {
+      "comment" : "Exam condition of the deck countdown"
+    },
+    "One deck in %@ s" : {
+      "comment" : "Exam condition, e.g. 'One deck in 30 s'"
     },
     "Pair of %@s" : {
       "comment" : "A pair of number cards, e.g. 'Pair of 8s'"
@@ -2674,6 +2842,29 @@
     },
     "Pairs" : {
       "comment" : "Flashcard category"
+    },
+    "Pass the chapter %lld exam to unlock" : {
+      "comment" : "Learn map: a locked chapter, e.g. 'Pass the chapter 1 exam to unlock'"
+    },
+    "Pass with %lld of %lld right" : {
+      "comment" : "Exam condition, e.g. 'Pass with 48 of 50 right'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Pass with %1$lld of %2$lld right"
+          }
+        }
+      }
+    },
+    "Pass with all %lld answers right" : {
+      "comment" : "Exam condition, e.g. 'Pass with all 3 answers right'"
+    },
+    "Passed" : {
+      "comment" : "Exam result title\nLearn map: the chapter's exam is passed"
+    },
+    "Passing unlocks the next chapter. You can retake the exam as often as you like." : {
+      "comment" : "Exam start screen footnote"
     },
     "Paused" : {
       "comment" : "Drill board while paused"
@@ -2688,6 +2879,9 @@
       "comment" : "Replays a lesson animation"
     },
     "Practice" : {},
+    "Practice %@" : {
+      "comment" : "Exam result: starts a practice session, e.g. 'Practice Strategy flashcards'"
+    },
     "Practice again" : {
       "comment" : "Starts another session of the same drill"
     },
@@ -2697,6 +2891,12 @@
     "Practice these mistakes" : {
       "comment" : "Starts another session; missed hands come back first"
     },
+    "Practice today to keep it" : {
+      "comment" : "Learn map, next to the streak"
+    },
+    "Practice today to start one" : {
+      "comment" : "Learn map, next to 'No streak yet'"
+    },
     "Progress could not be reset" : {},
     "Push: nothing won or lost" : {
       "comment" : "Rules quiz answer: a tie"
@@ -2704,14 +2904,34 @@
     "Questions" : {
       "comment" : "Session summary stat: questions answered"
     },
+    "Reached" : {
+      "comment" : "VoiceOver value of a reached milestone"
+    },
+    "Read" : {
+      "comment" : "VoiceOver value of a lesson read to the end"
+    },
     "Reset progress" : {},
     "Reset progress?" : {},
     "Restore defaults" : {},
     "Resume" : {
       "comment" : "Button that continues a paused drill"
     },
+    "Retake the exam" : {
+      "comment" : "Learn map: starts the exam of a passed chapter again"
+    },
     "Review" : {
       "comment" : "Button that shows every card since the last count check"
+    },
+    "Review %@ · %@" : {
+      "comment" : "Continue: review a passed chapter, e.g. 'Review Basic strategy · Strategy flashcards'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Review %1$@ · %2$@"
+          }
+        }
+      }
     },
     "Right" : {
       "comment" : "Session summary: label before the right play"
@@ -2725,6 +2945,9 @@
     },
     "Running count" : {
       "comment" : "Drill name"
+    },
+    "Running count checks: %lld off" : {
+      "comment" : "Exam result: wrong count checks during the deck, e.g. 'Running count checks: 1 off'"
     },
     "Running count: %@" : {
       "comment" : "The running count, signed, e.g. +2"
@@ -2740,7 +2963,7 @@
       "comment" : "Running count drill: the shoe is shuffled"
     },
     "Soft %lld" : {
-      "comment" : "A soft hand total"
+      "comment" : "A soft hand total, e.g. 'Soft 17'"
     },
     "Soft hands" : {
       "comment" : "Flashcard category"
@@ -2764,6 +2987,9 @@
       "comment" : "Starts a practice session"
     },
     "Start over" : {},
+    "Start the exam" : {
+      "comment" : "Exam start screen button"
+    },
     "Started at %@" : {
       "comment" : "Review strip: the count before its first card"
     },
@@ -2771,6 +2997,9 @@
       "comment" : "Practice settings: explains the adaptive level"
     },
     "Stats" : {},
+    "Still worth a look" : {
+      "comment" : "Exam result section title after a pass with mistakes"
+    },
     "Strategy drills need a basic strategy chart for your table rules. Change the rules in Settings." : {},
     "Strategy flashcards" : {
       "comment" : "Drill name"
@@ -2781,10 +3010,22 @@
     "Surrender" : {
       "comment" : "A blackjack play: give up half the bet\nFlashcard category"
     },
+    "Take the chapter %lld exam" : {
+      "comment" : "Learn map: starts the chapter exam"
+    },
+    "Take the test to skip" : {
+      "comment" : "Learn map: starts the exam that unlocks this chapter"
+    },
     "Tap a card to add it" : {},
     "Taps you feel for right and wrong answers, count checks and keypad keys." : {},
+    "The chapters could not be loaded." : {
+      "comment" : "Learn tab error"
+    },
     "The clock runs from the first card to your answer." : {
       "comment" : "Hint at the bottom of the deck countdown"
+    },
+    "The count after the deck" : {
+      "comment" : "Exam result: the final count was wrong"
     },
     "The count is never shown. A check comes at a random moment." : {
       "comment" : "Hint at the bottom of the running count drill until the first check"
@@ -2802,7 +3043,7 @@
       "comment" : "Rules quiz answer"
     },
     "The hidden card" : {
-      "comment" : "The deck countdown's hidden card question"
+      "comment" : "Exam result: the hidden card's group was wrong\nThe deck countdown's hidden card question"
     },
     "The hidden card was a high card" : {
       "comment" : "Deck countdown: the hidden card's group"
@@ -2816,6 +3057,12 @@
     "The right play is %@" : {
       "comment" : "Feedback panel title, e.g. 'The right play is Double'"
     },
+    "This exam cannot run with your table rules or counting system. Check them in Settings." : {
+      "comment" : "Exam screen when the drill cannot be built"
+    },
+    "This exam could not be saved." : {
+      "comment" : "Exam result when saving failed"
+    },
     "This hand comes from a split." : {
       "comment" : "Rules quiz: the hand was split from a pair"
     },
@@ -2824,6 +3071,12 @@
     },
     "Time's up" : {
       "comment" : "Feedback when no answer came in time"
+    },
+    "Today, not practiced yet" : {
+      "comment" : "Week strip cell for VoiceOver"
+    },
+    "Today, practiced" : {
+      "comment" : "Week strip cell for VoiceOver"
     },
     "Totals and who wins" : {
       "comment" : "Rules quiz level"
@@ -2835,6 +3088,9 @@
       "comment" : "Drill description"
     },
     "Train with the screen locked: cards read aloud, count checks and strategy questions. Coming in a later version." : {},
+    "Try again" : {
+      "comment" : "Exam result: back to the exam start screen"
+    },
     "Unlock every chapter in Practice" : {},
     "Unlocking chapters lets you try their drills before passing the exams. Your progress stays as it is." : {},
     "Version" : {},
@@ -2844,6 +3100,9 @@
     },
     "What is this hand?" : {
       "comment" : "Rules quiz question about a hand's value"
+    },
+    "What to improve" : {
+      "comment" : "Exam result section title"
     },
     "What's the running count?" : {
       "comment" : "Count check sheet title"
@@ -2861,7 +3120,7 @@
       "comment" : "VoiceOver value of the tapped choice when it was wrong"
     },
     "You" : {
-      "comment" : "The player's side of the table; also the column of the player's hands in a chart"
+      "comment" : "Board zone label under the player's cards\nSession summary: label before the user's play"
     },
     "You bet %@. What do you win or lose?" : {
       "comment" : "Rules quiz question about a finished round, e.g. 'You bet 10. What do you win or lose?'"
@@ -2904,8 +3163,7 @@
     "Your answer, not right" : {},
     "Your answers still count for mastery, but your level does not change." : {
       "comment" : "Practice settings: explains a fixed level"
-    },
-    "Your learning path" : {}
+    }
   },
   "version" : "1.0"
 }
