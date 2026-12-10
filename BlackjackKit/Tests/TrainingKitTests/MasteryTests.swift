@@ -43,26 +43,8 @@ struct StrategySituationTests {
 
     @Test("Surrender cells in soft and pair rows go to surrender too")
     func surrenderInOtherRows() throws {
-        func row(_ code: String) -> [String] { Array(repeating: code, count: 10) }
-        var soft18 = row("S")
-        soft18[8] = "Rs"
-        var pair8 = row("P")
-        pair8[9] = "Rp"
-        let chart: [String: Any] = [
-            "id": "test",
-            "name": "Test chart",
-            "rules": ["test"],
-            "reference": ["source": "Test"],
-            "dealer": ["2", "3", "4", "5", "6", "7", "8", "9", "T", "A"],
-            "hard": Dictionary(uniqueKeysWithValues: (4...21).map { ("\($0)", row("H")) }),
-            "soft": Dictionary(uniqueKeysWithValues: (12...21).map { ("\($0)", $0 == 18 ? soft18 : row("S")) }),
-            "pairs": Dictionary(
-                uniqueKeysWithValues: ["2", "3", "4", "5", "6", "7", "8", "9", "T", "A"].map {
-                    ($0, $0 == "8" ? pair8 : row("P"))
-                }),
-        ]
-        let situations = StrategySituation.all(
-            in: try StrategyChart(jsonData: JSONSerialization.data(withJSONObject: chart)))
+        let chart = try testChart(["soft 18 vs T": "Rs", "pair 8 vs A": "Rp"])
+        let situations = StrategySituation.all(in: chart)
         #expect(situations.count == 330)
         #expect(situations.filter { $0.category == .surrender }.map(\.id) == ["soft-18-vs-T", "pair-8-vs-A"])
     }

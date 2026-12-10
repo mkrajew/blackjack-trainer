@@ -196,4 +196,39 @@ struct RoundTests {
             rounds += 1
         }
     }
+
+    @Test("Settling one hand: doubled, surrendered, blackjack at 3:2 and 6:5, push, loss")
+    func settlementOfOneHand() {
+        func hand(_ codes: [String]) -> Hand { Hand(cards(codes)) }
+        let dealer18 = hand(["T", "8"])
+        var doubled = hand(["6", "5"])
+        doubled.double(with: cards(["9"])[0])
+        #expect(Round.settlement(of: doubled, bet: 10, against: dealer18, blackjackPayout: .threeToTwo) == (.win, 20))
+        var surrendered = hand(["T", "6"])
+        surrendered.surrender()
+        #expect(
+            Round.settlement(of: surrendered, bet: 10, against: dealer18, blackjackPayout: .threeToTwo)
+                == (.surrender, -5)
+        )
+        let blackjack = hand(["A", "K"])
+        #expect(
+            Round.settlement(of: blackjack, bet: 10, against: dealer18, blackjackPayout: .threeToTwo) == (
+                .blackjack, 15
+            ))
+        #expect(
+            Round.settlement(of: blackjack, bet: 10, against: dealer18, blackjackPayout: .sixToFive) == (.blackjack, 12)
+        )
+        #expect(
+            Round.settlement(of: blackjack, bet: 10, against: hand(["A", "Q"]), blackjackPayout: .threeToTwo) == (
+                .push, 0
+            ))
+        #expect(
+            Round.settlement(of: hand(["T", "7"]), bet: 10, against: dealer18, blackjackPayout: .threeToTwo) == (
+                .loss, -10
+            ))
+        #expect(
+            Round.settlement(of: hand(["T", "8"]), bet: 10, against: dealer18, blackjackPayout: .threeToTwo) == (
+                .push, 0
+            ))
+    }
 }
