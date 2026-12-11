@@ -45,7 +45,7 @@ struct TrueCountDemo: View {
 /// per round shows the true count before it.
 struct ShoeVersusMachineDemo: View {
     private static let rounds = 100
-    /// True counts the chart shows; a rarer count stops at the edge, so no bar leaves the chart.
+    /// How far a bar goes; a rarer count stops there, so no bar leaves the chart.
     private static let shownRange = -6...6
 
     @State private var seed = UInt64.random(in: .min ... .max)
@@ -122,7 +122,7 @@ struct ShoeVersusMachineDemo: View {
                     .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
                     .foregroundStyle(Palette.textSecondary)
             }
-            .chartYScale(domain: Self.shownRange)
+            .chartYScale(domain: -6...8)
             .chartYAxis {
                 AxisMarks(position: .trailing, values: [-5, 0, 5])
                 // 2 is where the dashed line sits: a label only, so no grid line covers it.
