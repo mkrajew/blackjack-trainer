@@ -1,3 +1,4 @@
+import BlackjackCore
 import Foundation
 
 /// The five chapters, validated on load, and what the user's results mean for them: milestones, unlocking,
@@ -40,6 +41,9 @@ public struct Curriculum: Hashable, Sendable {
     public static let reviewWindow = 50
     public static let reviewAccuracy = 0.8
 
+    /// The deviation situations of the standard table.
+    public static let standardDeviations = DeviationSituation.builtIn(rules: .standard)
+
     public let chapters: [Chapter]
 
     public init(chapters: [Chapter]) throws(ValidationError) {
@@ -72,9 +76,18 @@ public struct Curriculum: Hashable, Sendable {
 
     // MARK: - Progress
 
-    /// Whether the user has reached a milestone. `situations` are the strategy situations of the user's rules.
-    public func isReached(_ milestone: Milestone, progress: LearnerProgress, situations: [StrategySituation]) -> Bool {
+    /// Whether the user has reached a milestone. `situations` and `deviations` are the strategy and deviation
+    /// situations of the user's rules.
+    public func isReached(
+        _ milestone: Milestone,
+        progress: LearnerProgress,
+        situations: [StrategySituation],
+        deviations: [DeviationSituation] = Curriculum.standardDeviations
+    ) -> Bool {
         switch milestone.criterion {
+        case .deviationMastery(let group, let share):
+            let ids = deviations.filter { $0.group == group }.map(\.id)
+            return ids.isEmpty || progress.mastery.masteredShare(of: ids) >= share
         case .mastery(let category, let share):
             let ids = situations.filter { $0.category == category }.map(\.id)
             return progress.mastery.masteredShare(of: ids) >= share
@@ -87,10 +100,13 @@ public struct Curriculum: Hashable, Sendable {
     public func milestoneProgress(
         of chapter: Chapter,
         progress: LearnerProgress,
-        situations: [StrategySituation]
+        situations: [StrategySituation],
+        deviations: [DeviationSituation] = Curriculum.standardDeviations
     ) -> Double {
         guard !chapter.milestones.isEmpty else { return 0 }
-        let reached = chapter.milestones.count { isReached($0, progress: progress, situations: situations) }
+        let reached = chapter.milestones.count {
+            isReached($0, progress: progress, situations: situations, deviations: deviations)
+        }
         return Double(reached) / Double(chapter.milestones.count)
     }
 
@@ -149,6 +165,11 @@ public struct Curriculum: Hashable, Sendable {
                 switch milestone.criterion {
                 case .mastery(_, let share):
                     try requireDrill(.strategyFlashcards, in: chapter)
+                    guard share > 0 && share <= 1 else {
+                        throw .invalidShare(chapter: chapter.id, milestone: milestone.id)
+                    }
+                case .deviationMastery(_, let share):
+                    try requireDrill(.deviations, in: chapter)
                     guard share > 0 && share <= 1 else {
                         throw .invalidShare(chapter: chapter.id, milestone: milestone.id)
                     }

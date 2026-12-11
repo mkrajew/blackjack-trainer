@@ -16,12 +16,15 @@ enum LiveDrill {
     case trueCount(DrillRunner<TrueCountDrill>)
     case betting(DrillRunner<BettingDrill>, ramp: BetRamp)
     case countToBet(DrillRunner<CountToBetDrill>, system: CountingSystem, decks: Int)
+    case deviations(DrillRunner<DeviationsDrill>)
 
     enum BuildError: Error {
         /// No basic strategy chart covers the user's rules.
         case noChart
         /// The selected counting system is not built in.
         case noCountingSystem
+        /// No deviations cover the user's rules and counting system.
+        case noDeviations
     }
 
     /// A practice session for `setup`.
@@ -67,6 +70,16 @@ enum LiveDrill {
         }
 
         switch setup.drill {
+        case .deviations:
+            let advisor: StrategyAdvisor
+            do {
+                advisor = try StrategyAdvisor(rules: rules, countingSystem: countingSystemID)
+            } catch {
+                throw .noChart
+            }
+            guard advisor.deviations != nil else { throw .noDeviations }
+            let drill = DeviationsDrill(advisor: advisor, book: progress.mastery, date: now, seed: seed)
+            return .deviations(runner(drill))
         case .rulesQuiz:
             return .rulesQuiz(runner(RulesQuizDrill(advisor: try advisor(), seed: seed)))
         case .strategyFlashcards:

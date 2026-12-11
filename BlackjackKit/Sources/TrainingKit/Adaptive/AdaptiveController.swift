@@ -19,7 +19,7 @@ public struct AdaptiveConfig: Hashable, Sendable, Codable {
     /// The tuning of D18 A1 and D20 B.
     public static func standard(for kind: DrillKind) -> AdaptiveConfig {
         switch kind {
-        case .rulesQuiz, .strategyFlashcards, .hiLoValues:
+        case .rulesQuiz, .strategyFlashcards, .hiLoValues, .deviations:
             AdaptiveConfig(window: 20, raiseAt: 18, lowerBelow: 0.7, minAnswersToLower: 10)
         case .runningCount:
             AdaptiveConfig(window: 10, raiseAt: 9, lowerBelow: 0.7, minAnswersToLower: 5)

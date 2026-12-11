@@ -133,3 +133,16 @@ Values for chapter 3 in the style of D18. The true count always comes from `True
 - D2. Exam: 8 rounds of count to bet at P3 (32 answers), no feedback, pass at ≥ 30 of 32. Passing it opens chapter 4.
 
 **Why:** the ladder follows LEARNING.md (given numbers → reading the tray by eye → everything in one flow). Grading each step of the flow against the user's previous answers trains each skill separately and keeps the exam fair without feedback; the engine still computes every expected value. The ramp is a setting rather than data with a reference, because no single ramp is "correct".
+
+## D21 — Chapter 4 tuning: deviations
+Approved by the team before implementation (#56). Indices and right answers come only from the deviation data and `StrategyAdvisor` (D16).
+
+- **What is asked:** the 22 decisions of the set (insurance, 17 plays, 4 surrenders), each on **both sides of its index** as a separate mastery item (44), so a deviation counts as learned only once the user knows when to depart and when to stay with basic strategy. Without late surrender the surrenders drop out (36 items).
+- **Groups**, joining when 90 % of the one before is mastered, by the reference's order of value: 1. key plays (numbers 1–5, insurance included); 2. doubles and twelves (6–12); 3. the rest of the Illustrious 18 (13–18); 4. the Fab 4.
+- **Three-card hands:** with late surrender, 16 against 10 and 9 and 15 against 10 are asked with three cards, because a two-card hand would be surrendered and the stand play would never come up. Surrender is greyed out, as are the other actions three cards do not allow.
+- **Levels** (time per decision, total, how far from the index the true count may be): P1 10 s, shown, 3; P2 8 s, shown, 2; P3 7 s, hidden, 2; P4 5 s, hidden, 2; P5 4 s, hidden, 1 (only the index and one below). Half the items are at or above the index, half below.
+- **Sessions** of 20 questions, adaptive like the strategy flashcards (D18 A1).
+- **Milestones:** one per group (90 % mastered; the Fab 4 one is reached at once without surrender) and Speed (level 4 reached).
+- **Exam:** 40 different items from all groups at level 4, pass at 37 right, no feedback.
+
+**Why:** most of the value is in a handful of plays, so they come first; asking both sides stops the user from learning "high count means depart" instead of the number; the narrowest spread at the top level tests the exact border.

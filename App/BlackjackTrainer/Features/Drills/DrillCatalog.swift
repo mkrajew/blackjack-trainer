@@ -17,6 +17,7 @@ extension DrillKind {
         case .trueCount: String(localized: "True count", comment: "Drill name")
         case .betting: String(localized: "Betting", comment: "Drill name: bet from the true count")
         case .countToBet: String(localized: "Count to bet", comment: "Drill name: the chained flow from cards to bet")
+        case .deviations: String(localized: "Deviations", comment: "Drill name: plays that change with the count")
         }
     }
 
@@ -48,6 +49,9 @@ extension DrillKind {
             String(
                 localized: "A round of cards, then count, decks, true count and bet in one flow.",
                 comment: "Drill description")
+        case .deviations:
+            String(
+                localized: "A hand and a true count: stick to basic strategy or deviate.", comment: "Drill description")
         }
     }
 
@@ -62,13 +66,14 @@ extension DrillKind {
         case .trueCount: "divide"
         case .betting: "circle.circle"
         case .countToBet: "arrow.triangle.turn.up.right.diamond"
+        case .deviations: "arrow.triangle.swap"
         }
     }
 
     /// What one question is called in the summary: "18 of 20 hands".
     func answeredCount(_ correct: Int, of total: Int) -> String {
         switch self {
-        case .strategyFlashcards:
+        case .strategyFlashcards, .deviations:
             String(localized: "\(correct) of \(total) hands", comment: "Session summary under the accuracy")
         case .hiLoValues:
             String(localized: "\(correct) of \(total) cards", comment: "Session summary under the accuracy")
@@ -96,12 +101,10 @@ extension DrillKind {
             }
         case .strategyFlashcards:
             let step = StrategyFlashcardsDrill.ladder[level - 1]
-            let seconds = formattedSeconds(step.timeLimit)
-            return step.showsTotal
-                ? String(
-                    localized: "\(seconds) s per hand, total shown",
-                    comment: "Flashcards level, e.g. '7 s per hand, total shown'")
-                : String(localized: "\(seconds) s per hand", comment: "Flashcards level, e.g. '5 s per hand'")
+            return Self.handLevelDescription(step.timeLimit, showsTotal: step.showsTotal)
+        case .deviations:
+            let step = DeviationsDrill.ladder[level - 1]
+            return Self.handLevelDescription(step.timeLimit, showsTotal: step.showsTotal)
         case .hiLoValues:
             let seconds = formattedSeconds(CardValuesDrill.ladder[level - 1])
             return String(localized: "\(seconds) s per card", comment: "Card values level, e.g. '2 s per card'")
@@ -161,6 +164,17 @@ extension DrillKind {
                     "\(step.cardsPerRound.lowerBound)–\(step.cardsPerRound.upperBound) cards, one every \(formattedSeconds(step.pace)) s; \(formattedSeconds(step.stepTimeLimit)) s per step",
                 comment: "Count to bet level, e.g. '6–10 cards, one every 0.75 s; 5 s per step'")
         }
+    }
+}
+
+extension DrillKind {
+    fileprivate static func handLevelDescription(_ timeLimit: Duration, showsTotal: Bool) -> String {
+        let seconds = formattedSeconds(timeLimit)
+        return showsTotal
+            ? String(
+                localized: "\(seconds) s per hand, total shown",
+                comment: "Flashcards level, e.g. '7 s per hand, total shown'")
+            : String(localized: "\(seconds) s per hand", comment: "Flashcards level, e.g. '5 s per hand'")
     }
 }
 

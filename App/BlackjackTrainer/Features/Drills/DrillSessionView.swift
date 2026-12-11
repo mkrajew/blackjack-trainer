@@ -68,6 +68,8 @@ struct DrillSessionView: View {
             BettingDrillView(runner: runner, ramp: ramp, onFinish: finish)
         case .countToBet(let runner, let system, let decks):
             CountToBetDrillView(runner: runner, system: system, decks: decks, onFinish: finish)
+        case .deviations(let runner):
+            DeviationsDrillView(runner: runner, onFinish: finish)
         }
     }
 
@@ -109,7 +111,8 @@ struct DrillSessionView: View {
                 saved: saved,
                 progress: training.progress,
                 progressBefore: progressBefore,
-                situations: situations
+                situations: situations,
+                deviations: DeviationSituation.builtIn(rules: settings.rules, countingSystem: settings.countingSystemID)
             )
         }
     }
@@ -126,6 +129,13 @@ private struct BuildErrorView: View {
                 systemImage: "tablecells.badge.ellipsis",
                 description: Text(
                     "Strategy drills need a basic strategy chart for your table rules. Change the rules in Settings."))
+        case .noDeviations:
+            ContentUnavailableView(
+                "No deviations for these rules",
+                systemImage: "arrow.triangle.swap",
+                description: Text(
+                    "Deviations need a table with four to eight decks where the dealer stands on soft 17. Change the rules in Settings."
+                ))
         case .noCountingSystem:
             ContentUnavailableView(
                 "Counting system not available",

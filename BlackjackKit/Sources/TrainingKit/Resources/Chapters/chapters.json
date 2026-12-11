@@ -45,7 +45,21 @@
       ],
       "exam": { "drill": "countToBet", "level": 3, "questions": 32, "passAt": 30 }
     },
-    { "id": "deviations", "number": 4, "title": "chapter.deviations.title", "available": false },
+    {
+      "id": "deviations",
+      "number": 4,
+      "title": "chapter.deviations.title",
+      "available": true,
+      "drills": ["deviations"],
+      "milestones": [
+        { "id": "key-plays", "title": "milestone.deviations.key-plays", "kind": "deviationMastery", "group": "keyPlays", "share": 0.9 },
+        { "id": "doubles-and-twelves", "title": "milestone.deviations.doubles-and-twelves", "kind": "deviationMastery", "group": "doublesAndTwelves", "share": 0.9 },
+        { "id": "remaining", "title": "milestone.deviations.remaining", "kind": "deviationMastery", "group": "remaining", "share": 0.9 },
+        { "id": "surrender", "title": "milestone.deviations.surrender", "kind": "deviationMastery", "group": "surrender", "share": 0.9 },
+        { "id": "speed", "title": "milestone.deviations.speed", "kind": "level", "drill": "deviations", "level": 4 }
+      ],
+      "exam": { "drill": "deviations", "level": 4, "questions": 40, "passAt": 37 }
+    },
     { "id": "casino-table", "number": 5, "title": "chapter.casino-table.title", "available": false }
   ]
 }

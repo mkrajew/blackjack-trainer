@@ -41,8 +41,18 @@ struct CurriculumTests {
             chapters.map(\.id) == [
                 "basic-strategy", "running-count", "true-count-and-betting", "deviations", "casino-table",
             ])
-        #expect(chapters.map(\.isAvailable) == [true, true, true, false, false])
-        #expect(chapters[3...].allSatisfy { $0.drills.isEmpty && $0.milestones.isEmpty && $0.exam == nil })
+        #expect(chapters.map(\.isAvailable) == [true, true, true, true, false])
+        #expect(chapters[4].drills.isEmpty && chapters[4].milestones.isEmpty && chapters[4].exam == nil)
+
+        let deviations = chapters[3]
+        #expect(deviations.drills == [.deviations])
+        #expect(
+            deviations.milestones.map(\.criterion) == [
+                .deviationMastery(.keyPlays, share: 0.9), .deviationMastery(.doublesAndTwelves, share: 0.9),
+                .deviationMastery(.remaining, share: 0.9), .deviationMastery(.surrender, share: 0.9),
+                .level(.deviations, 4),
+            ]
+        )
         #expect(chapters.allSatisfy { $0.title == "chapter.\($0.id).title" })
 
         #expect(basicStrategy.drills == [.rulesQuiz, .strategyFlashcards])
@@ -93,6 +103,9 @@ struct CurriculumTests {
                 case .level(let drill, let level):
                     #expect(chapter.drills.contains(drill))
                     #expect((1...drill.levelCount).contains(level))
+                case .deviationMastery(let group, _):
+                    #expect(chapter.drills.contains(.deviations))
+                    #expect(Curriculum.standardDeviations.contains { $0.group == group })
                 case .mastery(let category, _):
                     #expect(chapter.drills.contains(.strategyFlashcards))
                     #expect(Self.situations.contains { $0.category == category })
@@ -107,7 +120,7 @@ struct CurriculumTests {
 
     @Test("Ladder sizes per drill")
     func levelCounts() {
-        #expect(DrillKind.allCases.map(\.levelCount) == [4, 5, 5, 8, 6, 4, 5, 3, 3])
+        #expect(DrillKind.allCases.map(\.levelCount) == [4, 5, 5, 8, 6, 4, 5, 3, 3, 5])
     }
 
     @Test("A missing file is reported")
@@ -230,16 +243,16 @@ struct CurriculumTests {
             curriculum.chapters.map { curriculum.status(of: $0, progress: progress, records: [], now: start) }
         }
         let trueCount = curriculum.chapters[2]
-        #expect(statuses() == [.open, .locked, .locked, .comingLater, .comingLater])
+        #expect(statuses() == [.open, .locked, .locked, .locked, .comingLater])
         #expect(curriculum.examToSkip(to: runningCount, progress: progress) == basicStrategy)
         #expect(curriculum.examToSkip(to: basicStrategy, progress: progress) == nil)
         #expect(curriculum.examToSkip(to: trueCount, progress: progress) == nil)
         progress.passedExams["basic-strategy"] = start
-        #expect(statuses() == [.passed, .open, .locked, .comingLater, .comingLater])
+        #expect(statuses() == [.passed, .open, .locked, .locked, .comingLater])
         #expect(curriculum.examToSkip(to: runningCount, progress: progress) == nil)
         #expect(curriculum.examToSkip(to: trueCount, progress: progress) == runningCount)
         progress.passedExams["running-count"] = start
-        #expect(statuses() == [.passed, .passed, .open, .comingLater, .comingLater])
+        #expect(statuses() == [.passed, .passed, .open, .locked, .comingLater])
         #expect(curriculum.isUnlocked(curriculum.chapters[3], progress: progress) == false)
         progress.passedExams["true-count-and-betting"] = start
         #expect(curriculum.isUnlocked(curriculum.chapters[3], progress: progress))

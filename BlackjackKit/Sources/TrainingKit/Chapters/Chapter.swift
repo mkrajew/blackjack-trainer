@@ -20,6 +20,9 @@ public struct Milestone: Hashable, Sendable, Identifiable {
     public enum Criterion: Hashable, Sendable {
         /// At least this share of the category's strategy situations mastered.
         case mastery(StrategySituation.Category, share: Double)
+        /// At least this share of a deviation group's situations mastered; reached at once if the table's rules
+        /// leave the group empty (D21).
+        case deviationMastery(DeviationSituation.Group, share: Double)
         /// The drill's adaptive level has reached this level at least once.
         case level(DrillKind, Int)
     }
@@ -63,7 +66,7 @@ extension Chapter: Decodable {
 
 extension Milestone: Decodable {
     private enum CodingKeys: String, CodingKey {
-        case id, title, kind, category, share, drill, level
+        case id, title, kind, category, group, share, drill, level
     }
 
     public init(from decoder: any Decoder) throws {
@@ -74,6 +77,11 @@ extension Milestone: Decodable {
         case "mastery":
             criterion = .mastery(
                 try container.decode(StrategySituation.Category.self, forKey: .category),
+                share: try container.decode(Double.self, forKey: .share)
+            )
+        case "deviationMastery":
+            criterion = .deviationMastery(
+                try container.decode(DeviationSituation.Group.self, forKey: .group),
                 share: try container.decode(Double.self, forKey: .share)
             )
         case "level":

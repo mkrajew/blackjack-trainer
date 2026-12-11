@@ -18,6 +18,7 @@ struct LearningPath {
     let lessons: LessonLibrary
     let progress: LearnerProgress
     let situations: [StrategySituation]
+    let deviations: [DeviationSituation]
     let statuses: [String: Curriculum.Status]
     let streak: PracticeStreak
     let next: NextStep?
@@ -39,6 +40,7 @@ struct LearningPath {
             lessons: lessons,
             progress: progress,
             situations: situations,
+            deviations: DeviationSituation.builtIn(rules: rules),
             statuses: statuses,
             streak: PracticeStreak(
                 days: (try? training.practiceDays(calendar: calendar)) ?? [], today: now, calendar: calendar)
@@ -50,6 +52,7 @@ struct LearningPath {
         lessons: LessonLibrary,
         progress: LearnerProgress,
         situations: [StrategySituation],
+        deviations: [DeviationSituation] = Curriculum.standardDeviations,
         statuses: [String: Curriculum.Status],
         streak: PracticeStreak
     ) {
@@ -57,12 +60,14 @@ struct LearningPath {
         self.lessons = lessons
         self.progress = progress
         self.situations = situations
+        self.deviations = deviations
         self.statuses = statuses
         self.streak = streak
         next = curriculum.nextStep(
             progress: progress,
             lessons: lessons,
             situations: situations,
+            deviations: deviations,
             needingReview: Set(statuses.filter { $0.value == .needsReview }.keys)
         )
     }
@@ -80,15 +85,15 @@ struct LearningPath {
     }
 
     func isReached(_ milestone: Milestone) -> Bool {
-        curriculum.isReached(milestone, progress: progress, situations: situations)
+        curriculum.isReached(milestone, progress: progress, situations: situations, deviations: deviations)
     }
 
     func share(of milestone: Milestone) -> Double {
-        curriculum.share(of: milestone, progress: progress, situations: situations)
+        curriculum.share(of: milestone, progress: progress, situations: situations, deviations: deviations)
     }
 
     func milestoneProgress(of chapter: Chapter) -> Double {
-        curriculum.milestoneProgress(of: chapter, progress: progress, situations: situations)
+        curriculum.milestoneProgress(of: chapter, progress: progress, situations: situations, deviations: deviations)
     }
 
     /// What the next step opens.

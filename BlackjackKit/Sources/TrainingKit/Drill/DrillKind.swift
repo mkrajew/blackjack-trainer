@@ -18,6 +18,8 @@ public enum DrillKind: String, CaseIterable, Codable, CodingKeyRepresentable, Ha
     case betting
     /// A round of cards, then running count, decks remaining, true count and bet.
     case countToBet
+    /// A hand, a dealer up card and a true count; the answer is the play with deviations, or insurance.
+    case deviations
 
     /// Levels in the drill's ladder.
     public var levelCount: Int {
@@ -31,6 +33,7 @@ public enum DrillKind: String, CaseIterable, Codable, CodingKeyRepresentable, Ha
         case .trueCount: TrueCountDrill.ladder.count
         case .betting: BettingDrill.ladder.count
         case .countToBet: CountToBetDrill.ladder.count
+        case .deviations: DeviationsDrill.ladder.count
         }
     }
 
@@ -38,7 +41,7 @@ public enum DrillKind: String, CaseIterable, Codable, CodingKeyRepresentable, Ha
     /// bet is 5 rounds of 4 answers.
     public var questionsPerSession: Int {
         switch self {
-        case .strategyFlashcards, .hiLoValues: 20
+        case .strategyFlashcards, .hiLoValues, .deviations: 20
         case .rulesQuiz, .runningCount: 10
         case .deckCountdown: 1
         case .decksRemaining, .trueCount, .betting: 15

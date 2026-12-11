@@ -75,6 +75,26 @@ struct ExamStartView: View {
                         systemImage: "eye.slash",
                         text: String(localized: "Hand totals hidden", comment: "Exam condition")))
             }
+        case .deviations:
+            let step = DeviationsDrill.ladder[exam.level - 1]
+            conditions.append(
+                Condition(
+                    systemImage: exam.drill.systemImage,
+                    text: String(
+                        localized: "\(exam.questions) hands with a true count",
+                        comment: "Exam condition, e.g. '40 hands with a true count'")))
+            conditions.append(
+                Condition(
+                    systemImage: "timer",
+                    text: String(
+                        localized: "\(formattedSeconds(step.timeLimit)) s per decision",
+                        comment: "Exam condition, e.g. '3 s per decision'")))
+            if !step.showsTotal {
+                conditions.append(
+                    Condition(
+                        systemImage: "eye.slash",
+                        text: String(localized: "Hand totals hidden", comment: "Exam condition")))
+            }
         case .deckCountdown:
             let step = DeckCountdownDrill.ladder[exam.level - 1]
             conditions.append(
@@ -330,6 +350,7 @@ extension ExamReview.Area {
     fileprivate var systemImage: String {
         switch self {
         case .strategy: "rectangle.on.rectangle"
+        case .deviations: "arrow.triangle.swap"
         case .countChecks: "number"
         case .finalCount: "rectangle.stack"
         case .hiddenCard: "questionmark.square.dashed"
@@ -343,6 +364,10 @@ extension ExamReview.Area {
             String(
                 localized: "\(category.title): \(missed.count) missed",
                 comment: "Exam result: mistakes in one flashcard category, e.g. 'Soft hands: 2 missed'")
+        case .deviations(let group, let missed):
+            String(
+                localized: "\(group.title): \(missed.count) missed",
+                comment: "Exam result: mistakes in one deviation group, e.g. 'Key plays: 2 missed'")
         case .countChecks(let missed):
             String(
                 localized: "Running count checks: \(missed) off",
@@ -367,6 +392,8 @@ extension ExamReview.Area {
                     comment: "A flashcard mistake in the summary, e.g. 'Soft 17 against 3'")
             }
             .formatted(.list(type: .and))
+        case .deviations(_, let missed):
+            missed.map(\.name).formatted(.list(type: .and))
         case .countChecks:
             String(
                 localized: "Keep the count steady while the cards go by.",

@@ -127,6 +127,22 @@ struct LessonTests {
         #expect(runningCount("4s Qh 6d 2c 8s") == 2)
     }
 
+    @Test("The deviations lesson's indexes are the engine's (D16)")
+    func deviationClaims() throws {
+        let advisor = try StrategyAdvisor()
+        func play(_ cards: String, _ dealer: Rank, _ trueCount: Int?) -> PlayerAction {
+            advisor.action(for: hand(cards), dealerUpCard: dealer, trueCount: trueCount)
+        }
+        #expect(play("7h 4c 5d", .ten, 0) == .stand && play("7h 4c 5d", .ten, -1) == .hit)
+        #expect(advisor.takesInsurance(trueCount: 3) && !advisor.takesInsurance(trueCount: 2))
+        #expect(play("7h 5c", .three, nil) == .hit)
+        #expect(play("7h 5c", .three, 2) == .stand && play("7h 5c", .three, 1) == .hit)
+        #expect(play("8s 5h", .two, nil) == .stand)
+        #expect(play("8s 5h", .two, -1) == .stand && play("8s 5h", .two, -2) == .hit)
+        #expect(play("8s 6h", .ten, 3) == .surrender && play("8s 6h", .ten, 2) != .surrender)
+        #expect(play("7h 4c 4d", .ten, 4) == .stand && play("7h 4c 4d", .ten, 3) == .hit)
+    }
+
     @Test("The soft and hard examples are what the engine says")
     func softAndHardClaims() {
         #expect(hand("Ad 6s").isSoft && hand("Ad 6s").total == 17)

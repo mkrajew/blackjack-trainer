@@ -81,7 +81,7 @@ struct LearningPathTests {
     @Test("Continue: with every available chapter passed, a chapter that needs review, or nothing")
     func allPassed() {
         let progress = LearnerProgress(passedExams: [
-            "basic-strategy": start, "running-count": start, "true-count-and-betting": start,
+            "basic-strategy": start, "running-count": start, "true-count-and-betting": start, "deviations": start,
         ])
         #expect(Self.curriculum.currentChapter(progress: progress) == nil)
         #expect(next(progress) == nil)
