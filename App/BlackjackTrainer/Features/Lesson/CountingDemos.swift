@@ -45,7 +45,7 @@ struct TrueCountDemo: View {
 /// per round shows the true count before it.
 struct ShoeVersusMachineDemo: View {
     private static let rounds = 100
-    /// How far a bar goes; a rarer count stops there, so no bar leaves the chart.
+    /// True counts the chart has room for; the demo shows a shoe that stays within them.
     private static let shownRange = -6...6
 
     @State private var seed = UInt64.random(in: .min ... .max)
@@ -74,14 +74,21 @@ struct ShoeVersusMachineDemo: View {
         .task(id: seed) {
             let seed = seed
             let rounds = Self.rounds
+            let range = Self.shownRange
             let result = await Task.detached(priority: .userInitiated) { () -> ([Int], [Int])? in
                 guard let advisor = try? StrategyAdvisor(rules: .standard, countingSystem: nil) else { return nil }
                 let simulation = CountingSimulation(advisor: advisor)
-                return (
-                    simulation.trueCounts(
-                        mode: .cutCard(penetration: RuleSet.standard.penetration), rounds: rounds, seed: seed),
-                    simulation.trueCounts(mode: .continuousShuffle, rounds: rounds, seed: seed)
-                )
+                // Real shoes, all of them: a shoe whose count leaves the chart is set aside for the next one, so
+                // every bar fits. Such shoes are rare, so a few tries are enough.
+                var generator = SeededGenerator(seed: seed)
+                var shoe: [Int] = []
+                for _ in 0..<50 {
+                    shoe = simulation.trueCounts(
+                        mode: .cutCard(penetration: RuleSet.standard.penetration), rounds: rounds,
+                        seed: generator.next())
+                    if shoe.allSatisfy(range.contains) { break }
+                }
+                return (shoe, simulation.trueCounts(mode: .continuousShuffle, rounds: rounds, seed: seed))
             }.value
             guard let result else { return }
             withAnimation(Motion.standard) { (shoe, machine) = result }
@@ -111,9 +118,7 @@ struct ShoeVersusMachineDemo: View {
                     ForEach(Array(counts.enumerated()), id: \.offset) { round, trueCount in
                         BarMark(
                             x: .value(String(localized: "Round", comment: "Chart axis: round number"), round + 1),
-                            y: .value(
-                                String(localized: "True count", comment: "Count to bet step"),
-                                min(max(trueCount, Self.shownRange.lowerBound), Self.shownRange.upperBound))
+                            y: .value(String(localized: "True count", comment: "Count to bet step"), trueCount)
                         )
                         .foregroundStyle(trueCount >= 2 ? Palette.accent : Palette.textTertiary)
                     }
