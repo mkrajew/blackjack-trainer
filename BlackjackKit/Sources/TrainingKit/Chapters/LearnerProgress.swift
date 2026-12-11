@@ -75,7 +75,22 @@ extension Exam {
     public func session<D: Drill>(_ drill: D, clock: TrainingClock = .live) -> TrainingSession<D> {
         var drill = drill
         drill.level = level
-        return TrainingSession(drill: drill, questionLimit: questions, revealsAnswers: false, clock: clock)
+        // The table ends after its rounds, whatever the number of answers.
+        let limit = drill.kind == .casinoTable ? nil : questions
+        return TrainingSession(drill: drill, questionLimit: limit, revealsAnswers: false, clock: clock)
+    }
+
+    /// The chapter 5 exam's drill: the exam's rounds at its level with its count checks spread over them (D22 E3).
+    public func casinoTable(
+        rules: RuleSet = .standard,
+        system: CountingSystem = .hiLo,
+        advisor: StrategyAdvisor,
+        ramp: BetRamp = .standard,
+        seed: UInt64
+    ) -> CasinoTableDrill {
+        CasinoTableDrill(
+            rules: rules, system: system, advisor: advisor, ramp: ramp, level: level, rounds: questions,
+            checks: checks, isExam: true, seed: seed)
     }
 
     /// The chapter 1 exam's drill: situations from every category at random, whatever the mastery (D18 E2).
@@ -109,13 +124,26 @@ extension Exam {
         CountToBetDrill(rules: rules, system: system, ramp: ramp, level: level, seed: seed)
     }
 
-    /// Passed with at least ``passAt`` right answers; unanswered questions count as wrong.
+    /// Passed with at least ``passAt`` right answers; unanswered questions count as wrong. At the table, passed
+    /// with at least ``passAt`` right count checks and at least ``passShare`` of the other answers right, over all
+    /// the rounds played (D22 E3).
     public func grade(_ summary: SessionSummary, chapter: String, date: Date) -> ExamResult {
-        ExamResult(
+        var passed = summary.correctCount >= passAt
+        var asked = questions
+        if let passShare {
+            let isCheck = { (record: AnswerRecord) in CasinoTableDrill.Kind(item: record.item)?.isCountCheck == true }
+            let checks = summary.records.filter(isCheck)
+            let others = summary.records.filter { !isCheck($0) }
+            // Division, not multiplication: 46 / 50 rounds to the same double as the literal 0.92.
+            let share = others.isEmpty ? 0 : Double(others.count { $0.correct }) / Double(others.count)
+            passed = !summary.endedEarly && checks.count { $0.correct } >= passAt && share >= passShare
+            asked = summary.records.count
+        }
+        return ExamResult(
             chapter: chapter,
-            passed: summary.correctCount >= passAt,
+            passed: passed,
             correct: summary.correctCount,
-            questions: questions,
+            questions: asked,
             date: date,
             mistakes: summary.mistakes.map(\.item)
         )

@@ -82,12 +82,18 @@ struct SessionSummaryView: View {
     let onDone: () -> Void
     let onPracticeAgain: () -> Void
 
+    @Environment(AppSettings.self) private var settings
+    @State private var replaying: TableReplay?
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.xl) {
                 header
                 accuracy
                 stats
+                if report.kind == .casinoTable {
+                    TableBreakdown(records: report.summary.records)
+                }
                 VStack(spacing: Spacing.m) {
                     difficultyRow
                     if let completed = report.completedMilestone {
@@ -128,6 +134,9 @@ struct SessionSummaryView: View {
             }
         }
         .summaryHaptics(levelChanged: changedLevel, milestoneCompleted: report.completedMilestone != nil)
+        .sheet(item: $replaying) { replay in
+            TableReplayView(replay: replay, ramp: settings.betRamp)
+        }
     }
 
     private var changedLevel: Bool {
@@ -203,6 +212,7 @@ struct SessionSummaryView: View {
             String(localized: "Questions", comment: "Session summary stat: questions answered")
         case .betting: String(localized: "Bets", comment: "Session summary stat: bets placed")
         case .countToBet: String(localized: "Cards seen", comment: "Session summary stat: cards seen")
+        case .casinoTable: String(localized: "Rounds", comment: "Session summary stat: rounds played at the table")
         }
     }
 
@@ -300,7 +310,7 @@ struct SessionSummaryView: View {
                     .foregroundStyle(Palette.textSecondary)
             } else {
                 ForEach(report.outcome.mistakes) { mistake in
-                    MistakeRow(mistake: mistake)
+                    MistakeRow(mistake: mistake, onReplay: { replaying = mistake.replay })
                     Divider()
                 }
             }
@@ -363,8 +373,28 @@ private struct SummaryRow: View {
 
 private struct MistakeRow: View {
     let mistake: SessionMistake
+    var onReplay: () -> Void = {}
 
     var body: some View {
+        HStack(alignment: .center, spacing: Spacing.s) {
+            details
+                .frame(maxWidth: .infinity, alignment: .leading)
+            if mistake.replay != nil {
+                Button(action: onReplay) {
+                    Label {
+                        Text("Replay", comment: "Session summary: plays a casino table mistake again")
+                    } icon: {
+                        Image(systemName: "arrow.counterclockwise")
+                    }
+                }
+                .buttonStyle(.bordered)
+                .tint(Palette.accent)
+                .frame(minHeight: HitTarget.minimum)
+            }
+        }
+    }
+
+    private var details: some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
             Text(mistake.title)
                 .textRole(.body)

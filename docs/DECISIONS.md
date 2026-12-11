@@ -146,3 +146,33 @@ Approved by the team before implementation (#56). Indices and right answers come
 - **Exam:** 40 different items from all groups at level 4, pass at 37 right, no feedback.
 
 **Why:** most of the value is in a handful of plays, so they come first; asking both sides stops the user from learning "high count means depart" instead of the number; the narrowest spread at the top level tests the exact border.
+
+## D22 — Chapter 5 tuning: casino table
+Approved by the team before implementation (#57). Cards come from a real `Shoe` and every round is a BlackjackCore `Round`; counts, true counts, right plays and bets come only from `Counter`, `TrueCount`, `StrategyAdvisor` and the bet ramp (D4, D16, D20 C1). Sessions are seeded.
+
+**A. Table and round**
+- A1. The rules' shoe (D9) cut at the rules' penetration. The user joins mid-shoe at a random point between 0 and 50 % of the cards and is told the running count (as D20 A4). After the cut card the shoe is shuffled and the count starts again, with a notice.
+- A2. Virtual players play basic strategy without deviations, one hand each, and never take insurance.
+- A3. A round: count check (some rounds) → bet with chips → deal → insurance when the dealer shows an ace → the user's plays, splits included → hole card reveal and the dealer's play → settlement. Results are shown in units per hand (e.g. "+2 units"): no money and no balance.
+- A4. Grading: the **bet** against the bet ramp at the engine's true count before the round; a **play** against `StrategyAdvisor` with the true count at the moment of the decision (every card seen so far), with deviations when the rules and system have them; **insurance** with `takesInsurance(trueCount:)`; a **count check** must equal the engine's running count or floored true count, with no time limit (D18 C5). After a wrong or missing answer the round goes on with what the user did (or the right play when no answer came).
+
+**B. Levels** (players next to the user / dealing pace per card / time per bet and decision / hints / when feedback comes / count checks)
+- P1: 1 player, 1.5 s, no limit, totals and the bet ramp shown, immediate, a running count check every 2–3 rounds.
+- P2: 2 players, 1.2 s, 10 s, totals and ramp shown, immediate, a running or true count check every 2–4 rounds.
+- P3: 3 players, 1.0 s, 7 s, no hints, after the round, every 3–5 rounds.
+- P4: 4 players, 0.8 s, 5 s, no hints, after the round, every 3–5 rounds.
+- P5: 5 players (a full table), 0.6 s, 4 s, no hints, only in the session summary (the end of the "shoe"), every 3–5 rounds.
+
+**C. Sessions**
+- C1. 15 rounds per session. Adaptive over all answers (bets, plays, insurance, count checks): window of 20, up at ≥ 18 of 20, down below 70 % once the window holds ≥ 10. A new level takes effect from the next round.
+- C2. The summary shows count accuracy, wrong plays and wrong bets. Every mistake can be replayed: the stored table state of that moment (the same cards and the same true count) is shown again and the user answers once more.
+
+**D. Chapter 2 table view**
+- D1. The running count drill gets two levels: P9 the dealer and 3 players playing rounds at 0.8 s per card, a check after 1–2 rounds; P10 0.6 s, after 1–3 rounds. No new milestone, so chapter 2's progression stays as it is.
+
+**E. Chapter**
+- E1. Passing the chapter 4 exam opens chapter 5.
+- E2. Milestones: "Running and true count at the table" (P2 reached: checks of both counts during play), "Feedback after the round" (P3), "Full table" (P5).
+- E3. Exam: 20 rounds at P4 (4 players, 5 s per bet and decision), no feedback and no hints, 5 count checks. Pass with ≥ 92 % of the bets, plays and insurance answers right (a share, because splits and insurance change how many there are; about 4 mistakes in 50, as D21's 37 of 40) **and** ≥ 4 of the 5 count checks right, so good plays cannot hide a lost count.
+
+**Why:** the ladder follows LEARNING.md (more players, casino pace, fewer hints, later feedback). Grading plays at the true count of the moment trains what a counter really does. A replay shows the stored table state instead of dealing again, so a mistake comes back in exactly the same situation. The exam checks the count separately because it is the skill the whole chapter is about.

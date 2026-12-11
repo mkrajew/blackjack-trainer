@@ -15,6 +15,8 @@ import Foundation
 public actor TrainingSession<D: Drill> {
     public enum Event: Hashable, Sendable {
         case showCards([Card], duration: Duration?)
+        /// The table changed: a card dealt, a play made, a round settled.
+        case showTable(TableSnapshot, duration: Duration?)
         /// The shoe was shuffled; the running count starts again.
         case shuffled
         case askQuestion(DrillPrompt<D.Question>)
@@ -195,6 +197,10 @@ public actor TrainingSession<D: Drill> {
             if runStart == nil { runStart = now }
             phase = .showing
             continuation.yield(.showCards(cards, duration: duration))
+        case .table(let snapshot, let duration):
+            if runStart == nil { runStart = now }
+            phase = .showing
+            continuation.yield(.showTable(snapshot, duration: duration))
         case .shuffle:
             phase = .showing
             continuation.yield(.shuffled)

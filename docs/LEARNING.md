@@ -94,6 +94,7 @@ Like chapter 1 flashcards, plus a true count badge above the cards (e.g. "TC +3"
 ### Chapter 5 — casino table
 
 Full game: betting spot with chips, the player's hand(s) including splits, the dealer, a few virtual players who play basic strategy. The user bets, plays and counts the whole time. Now and then an overlay keypad asks for the running or true count. Lower difficulty: mistakes flagged immediately with a short message; higher: after the round or the shoe. Session summary: count accuracy, wrong decisions, wrong bets — each can be replayed.
+- Levels, the exam and milestones: D22 in [DECISIONS.md](DECISIONS.md).
 
 ### Exam
 

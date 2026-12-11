@@ -17,6 +17,7 @@ enum LiveDrill {
     case betting(DrillRunner<BettingDrill>, ramp: BetRamp)
     case countToBet(DrillRunner<CountToBetDrill>, system: CountingSystem, decks: Int)
     case deviations(DrillRunner<DeviationsDrill>)
+    case casinoTable(DrillRunner<CasinoTableDrill>, ramp: BetRamp)
 
     enum BuildError: Error {
         /// No basic strategy chart covers the user's rules.
@@ -70,6 +71,17 @@ enum LiveDrill {
         }
 
         switch setup.drill {
+        case .casinoTable:
+            let advisor: StrategyAdvisor
+            do {
+                advisor = try StrategyAdvisor(rules: rules, countingSystem: countingSystemID)
+            } catch {
+                throw .noChart
+            }
+            let drill = CasinoTableDrill(
+                rules: rules, system: try system(), advisor: advisor, ramp: betRamp, seed: seed)
+            return .casinoTable(
+                runner(drill, pace: .init(afterCorrect: .milliseconds(500))), ramp: betRamp)
         case .deviations:
             let advisor: StrategyAdvisor
             do {

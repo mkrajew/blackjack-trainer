@@ -82,6 +82,7 @@ struct LearningPathTests {
     func allPassed() {
         let progress = LearnerProgress(passedExams: [
             "basic-strategy": start, "running-count": start, "true-count-and-betting": start, "deviations": start,
+            "casino-table": start,
         ])
         #expect(Self.curriculum.currentChapter(progress: progress) == nil)
         #expect(next(progress) == nil)

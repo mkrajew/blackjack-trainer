@@ -179,9 +179,23 @@ public struct Curriculum: Hashable, Sendable {
             }
             if let exam = chapter.exam {
                 try requireLevel(exam.level, of: exam.drill, in: chapter)
-                let checksFit = exam.drill == .deckCountdown ? exam.questions == exam.checks + 1 : exam.checks == 0
-                guard exam.questions >= 1, (1...exam.questions).contains(exam.passAt), checksFit
-                else { throw .impossibleExam(chapter: chapter.id) }
+                let fits: Bool
+                switch exam.drill {
+                case .casinoTable:
+                    fits =
+                        exam.questions >= 2 && (1...exam.questions - 1).contains(exam.checks)
+                        && (1...exam.checks).contains(exam.passAt)
+                        && exam.passShare.map { $0 > 0 && $0 <= 1 } == true
+                case .deckCountdown:
+                    fits =
+                        exam.questions >= 1 && (1...exam.questions).contains(exam.passAt)
+                        && exam.questions == exam.checks + 1 && exam.passShare == nil
+                default:
+                    fits =
+                        exam.questions >= 1 && (1...exam.questions).contains(exam.passAt) && exam.checks == 0
+                        && exam.passShare == nil
+                }
+                guard fits else { throw .impossibleExam(chapter: chapter.id) }
             }
         }
     }

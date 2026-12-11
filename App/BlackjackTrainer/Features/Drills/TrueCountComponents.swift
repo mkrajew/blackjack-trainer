@@ -43,7 +43,7 @@ struct ShoeTrayView: View {
 }
 
 /// A box filled from the bottom with card backs seen edge-on; `marks` decks get a line each.
-private struct CardEdgeStack: View {
+struct CardEdgeStack: View {
     let fraction: Double
     let marks: Int
 

@@ -18,6 +18,8 @@ public final class DrillRunner<D: Drill> {
         case starting
         /// Cards to show. `duration` `nil` means the user flips the next card (``flip()``).
         case showing([Card], duration: Duration?)
+        /// The table as a player there sees it. `duration` `nil` means the user moves on (``flip()``).
+        case table(TableSnapshot, duration: Duration?)
         /// The shoe was shuffled; the count starts again.
         case shuffled
         case asking(DrillPrompt<D.Question>)
@@ -195,8 +197,11 @@ public final class DrillRunner<D: Drill> {
 
     /// Shows the next card when the user sets the pace.
     public func flip() {
-        guard !isPaused, case .showing(_, duration: nil) = phase else { return }
-        advance()
+        guard !isPaused else { return }
+        switch phase {
+        case .showing(_, duration: nil), .table(_, duration: nil): advance()
+        default: break
+        }
     }
 
     public func togglePause() {
@@ -248,6 +253,11 @@ public final class DrillRunner<D: Drill> {
                 countdown = Countdown(total: runTimeLimit, remaining: runTimeLimit, runningSince: nil)
             }
             if !isPaused { countdown?.start(at: date) }
+            if let duration { schedule(.advance, after: duration) }
+        case .showTable(let snapshot, let duration):
+            cardsShown += snapshot.newCards
+            showCount += 1
+            phase = .table(snapshot, duration: duration)
             if let duration { schedule(.advance, after: duration) }
         case .shuffled:
             phase = .shuffled
@@ -350,7 +360,7 @@ public final class DrillRunner<D: Drill> {
         switch action {
         case .advance:
             switch phase {
-            case .showing, .shuffled, .answered: advance()
+            case .showing, .table, .shuffled, .answered: advance()
             default: break
             }
         case .timeout:

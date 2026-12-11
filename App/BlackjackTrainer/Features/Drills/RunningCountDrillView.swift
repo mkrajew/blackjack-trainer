@@ -5,7 +5,8 @@ import TrainingKit
 
 /// Chapter 2's running count: cards (alone or in groups) in the centre at the level's pace, and at a random moment
 /// the count check sheet. A right count shows a toast and dealing goes on; a wrong one shows the count and Review.
-/// The running count is never on screen or read by VoiceOver during the drill.
+/// The running count is never on screen or read by VoiceOver during the drill. At the table view levels (D22 D1) the
+/// dealer and players play rounds on the table instead.
 struct RunningCountDrillView: View {
     typealias Runner = DrillRunner<RunningCountDrill>
 
@@ -17,6 +18,8 @@ struct RunningCountDrillView: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var toast: ToastMessage?
+    /// The last table of the table view, kept under the count check.
+    @State private var lastTable: TableSnapshot?
 
     var body: some View {
         DrillBoard(
@@ -28,9 +31,13 @@ struct RunningCountDrillView: View {
             onFinish: onFinish
         ) {
             VStack(spacing: Spacing.xl) {
-                Spacer()
-                cards
-                Spacer()
+                if let table {
+                    CasinoTableLayout(snapshot: table, showsTray: false)
+                } else {
+                    Spacer()
+                    cards
+                    Spacer()
+                }
                 if runner.questionCount == 0 {
                     Text(
                         "The count is never shown. A check comes at a random moment.",
@@ -46,6 +53,13 @@ struct RunningCountDrillView: View {
             .frame(maxWidth: .infinity)
         }
         .toast($toast)
+        .onChange(of: runner.phase) { _, phase in
+            switch phase {
+            case .table(let snapshot, _): lastTable = snapshot
+            case .showing, .shuffled: lastTable = nil
+            default: break
+            }
+        }
         .haptic(.countCheck, trigger: runner.questionCount)
         .onChange(of: runner.correctCount) {
             guard case .answered(let answered) = runner.phase, let feedback = answered.result.feedback else { return }
@@ -67,6 +81,13 @@ struct RunningCountDrillView: View {
                 )
             }
         }
+    }
+
+    /// The table to show: the one being dealt, or the last one while a check waits.
+    private var table: TableSnapshot? {
+        if case .table(let snapshot, _) = runner.phase { return snapshot }
+        if case .showing = runner.phase { return nil }
+        return lastTable
     }
 
     private var feedback: RunningCountDrill.Feedback? {
@@ -156,6 +177,13 @@ struct ShuffleNotice: View {
         RunningCountDrillView(runner: runner, system: system, decks: decks, onFinish: { _ in })
             .previewEnvironment()
             .preferredColorScheme(.dark)
+    }
+}
+
+#Preview("Running count, table view") {
+    if case .runningCount(let runner, let system, let decks) = LiveDrill.preview(.runningCount, level: 9) {
+        RunningCountDrillView(runner: runner, system: system, decks: decks, onFinish: { _ in })
+            .previewEnvironment()
     }
 }
 

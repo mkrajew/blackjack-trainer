@@ -121,10 +121,12 @@ public struct ExamReview: Hashable, Sendable {
         case hiddenCard
         /// Count to bet: one step of the flow answered wrong or too late.
         case countToBet(CountToBetDrill.Step, missed: Int)
+        /// Casino table: one kind of answer (bets, plays, insurance, running or true count checks) wrong or late.
+        case table(CasinoTableDrill.Kind, missed: Int)
     }
 
     /// In the order strategy categories (chart order), deviation groups, count checks, final count, hidden card,
-    /// then the steps of count to bet in flow order.
+    /// the steps of count to bet in flow order, then the casino table's kinds of answer.
     public let areas: [Area]
 
     /// - Parameter situations: The strategy situations of the user's rules, to name the hands missed.
@@ -153,12 +155,17 @@ public struct ExamReview: Hashable, Sendable {
             let missed = result.mistakes.count { $0 == step.item }
             if missed > 0 { areas.append(.countToBet(step, missed: missed)) }
         }
+        for kind in CasinoTableDrill.Kind.allCases {
+            let missed = result.mistakes.count { $0 == kind.item }
+            if missed > 0 { areas.append(.table(kind, missed: missed)) }
+        }
         self.areas = areas
     }
 
     /// The practice session that works on the areas: flashcards of the missed categories, the deviations drill
     /// (where missed items come back first), the deck countdown for the end of the deck, the running count for
-    /// checks alone, or for count to bet the drill of its first missed step; `nil` with nothing to improve.
+    /// checks alone, for count to bet the drill of its first missed step, or the table itself; `nil` with nothing to
+    /// improve.
     public var practice: PracticeSetup? {
         let categories = Set(
             areas.compactMap { area -> StrategySituation.Category? in
@@ -171,6 +178,7 @@ public struct ExamReview: Hashable, Sendable {
         if areas.contains(.finalCount) || areas.contains(.hiddenCard) { return PracticeSetup(drill: .deckCountdown) }
         for area in areas {
             if case .countToBet(let step, _) = area { return PracticeSetup(drill: step.practiceDrill) }
+            if case .table = area { return PracticeSetup(drill: .casinoTable) }
         }
         if !areas.isEmpty { return PracticeSetup(drill: .runningCount) }
         return nil

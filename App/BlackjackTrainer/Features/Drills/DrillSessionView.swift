@@ -70,6 +70,8 @@ struct DrillSessionView: View {
             CountToBetDrillView(runner: runner, system: system, decks: decks, onFinish: finish)
         case .deviations(let runner):
             DeviationsDrillView(runner: runner, onFinish: finish)
+        case .casinoTable(let runner, let ramp):
+            CasinoTableDrillView(runner: runner, ramp: ramp, onFinish: finish)
         }
     }
 

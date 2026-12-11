@@ -35,15 +35,21 @@ public struct Milestone: Hashable, Sendable, Identifiable {
 
 /// A chapter exam: one drill at a fixed level, no adaptation and no feedback (D18 E2, E4). Test-out is the same
 /// exam (E6); it can be retried any number of times (E8).
+///
+/// The casino table exam (D22 E3) counts rounds, not questions, because splits and insurance change how many
+/// answers a round asks: ``questions`` is its rounds, ``checks`` its count checks, ``passAt`` the count checks that
+/// must be right and ``passShare`` the share of bets, plays and insurance answers that must be right.
 public struct Exam: Hashable, Sendable {
     public var drill: DrillKind
     public var level: Int
-    /// Questions in the exam; a deck countdown asks its checks and then the final question.
+    /// Questions in the exam; a deck countdown asks its checks and then the final question; rounds at the table.
     public var questions: Int
-    /// Right answers needed to pass.
+    /// Right answers needed to pass; right count checks at the table.
     public var passAt: Int
-    /// Running count checks during a deck countdown.
+    /// Running count checks during a deck countdown; count checks at the table.
     public var checks: Int
+    /// At the table: the share of the other answers needed to pass.
+    public var passShare: Double?
 }
 
 extension Chapter: Decodable {
@@ -98,7 +104,7 @@ extension Milestone: Decodable {
 
 extension Exam: Decodable {
     private enum CodingKeys: String, CodingKey {
-        case drill, level, questions, passAt, checks
+        case drill, level, questions, passAt, checks, passShare
     }
 
     public init(from decoder: any Decoder) throws {
@@ -108,5 +114,6 @@ extension Exam: Decodable {
         questions = try container.decode(Int.self, forKey: .questions)
         passAt = try container.decode(Int.self, forKey: .passAt)
         checks = try container.decodeIfPresent(Int.self, forKey: .checks) ?? 0
+        passShare = try container.decodeIfPresent(Double.self, forKey: .passShare)
     }
 }

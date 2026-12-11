@@ -34,15 +34,24 @@ struct CurriculumTests {
 
     // MARK: - The shipped file
 
-    @Test("The shipped chapters follow D18 E1–E5 and D20 D")
+    @Test("The shipped chapters follow D18 E1–E5, D20 D, D21 and D22 E")
     func shippedChapters() throws {
         let chapters = Self.curriculum.chapters
         #expect(
             chapters.map(\.id) == [
                 "basic-strategy", "running-count", "true-count-and-betting", "deviations", "casino-table",
             ])
-        #expect(chapters.map(\.isAvailable) == [true, true, true, true, false])
-        #expect(chapters[4].drills.isEmpty && chapters[4].milestones.isEmpty && chapters[4].exam == nil)
+        #expect(chapters.allSatisfy { $0.isAvailable })
+
+        let table = chapters[4]
+        #expect(table.drills == [.casinoTable])
+        #expect(
+            table.milestones.map(\.criterion) == [
+                .level(.casinoTable, 2), .level(.casinoTable, 3), .level(.casinoTable, 5),
+            ])
+        #expect(
+            table.exam
+                == Exam(drill: .casinoTable, level: 4, questions: 20, passAt: 4, checks: 5, passShare: 0.92))
 
         let deviations = chapters[3]
         #expect(deviations.drills == [.deviations])
@@ -120,7 +129,7 @@ struct CurriculumTests {
 
     @Test("Ladder sizes per drill")
     func levelCounts() {
-        #expect(DrillKind.allCases.map(\.levelCount) == [4, 5, 5, 8, 6, 4, 5, 3, 3, 5])
+        #expect(DrillKind.allCases.map(\.levelCount) == [4, 5, 5, 10, 6, 4, 5, 3, 3, 5, 5])
     }
 
     @Test("A missing file is reported")
@@ -243,19 +252,23 @@ struct CurriculumTests {
             curriculum.chapters.map { curriculum.status(of: $0, progress: progress, records: [], now: start) }
         }
         let trueCount = curriculum.chapters[2]
-        #expect(statuses() == [.open, .locked, .locked, .locked, .comingLater])
+        #expect(statuses() == [.open, .locked, .locked, .locked, .locked])
         #expect(curriculum.examToSkip(to: runningCount, progress: progress) == basicStrategy)
         #expect(curriculum.examToSkip(to: basicStrategy, progress: progress) == nil)
         #expect(curriculum.examToSkip(to: trueCount, progress: progress) == nil)
         progress.passedExams["basic-strategy"] = start
-        #expect(statuses() == [.passed, .open, .locked, .locked, .comingLater])
+        #expect(statuses() == [.passed, .open, .locked, .locked, .locked])
         #expect(curriculum.examToSkip(to: runningCount, progress: progress) == nil)
         #expect(curriculum.examToSkip(to: trueCount, progress: progress) == runningCount)
         progress.passedExams["running-count"] = start
-        #expect(statuses() == [.passed, .passed, .open, .locked, .comingLater])
+        #expect(statuses() == [.passed, .passed, .open, .locked, .locked])
         #expect(curriculum.isUnlocked(curriculum.chapters[3], progress: progress) == false)
         progress.passedExams["true-count-and-betting"] = start
         #expect(curriculum.isUnlocked(curriculum.chapters[3], progress: progress))
+        #expect(curriculum.isUnlocked(curriculum.chapters[4], progress: progress) == false)
+        #expect(curriculum.examToSkip(to: curriculum.chapters[4], progress: progress) == curriculum.chapters[3])
+        progress.passedExams["deviations"] = start
+        #expect(statuses() == [.passed, .passed, .passed, .passed, .open])
     }
 
     @Test("Skipping needs an open chapter before with an exam")

@@ -18,6 +18,7 @@ extension DrillKind {
         case .betting: String(localized: "Betting", comment: "Drill name: bet from the true count")
         case .countToBet: String(localized: "Count to bet", comment: "Drill name: the chained flow from cards to bet")
         case .deviations: String(localized: "Deviations", comment: "Drill name: plays that change with the count")
+        case .casinoTable: String(localized: "Casino table", comment: "Drill name: bet, play and count at a table")
         }
     }
 
@@ -52,6 +53,10 @@ extension DrillKind {
         case .deviations:
             String(
                 localized: "A hand and a true count: stick to basic strategy or deviate.", comment: "Drill description")
+        case .casinoTable:
+            String(
+                localized: "Bet, play and keep the count at a table with other players.",
+                comment: "Drill description")
         }
     }
 
@@ -67,6 +72,7 @@ extension DrillKind {
         case .betting: "circle.circle"
         case .countToBet: "arrow.triangle.turn.up.right.diamond"
         case .deviations: "arrow.triangle.swap"
+        case .casinoTable: "person.3"
         }
     }
 
@@ -83,7 +89,7 @@ extension DrillKind {
             String(localized: "\(correct) of \(total) questions", comment: "Session summary under the accuracy")
         case .betting:
             String(localized: "\(correct) of \(total) bets", comment: "Session summary under the accuracy")
-        case .countToBet:
+        case .countToBet, .casinoTable:
             String(localized: "\(correct) of \(total) answers", comment: "Session summary under the accuracy")
         }
     }
@@ -111,6 +117,11 @@ extension DrillKind {
         case .runningCount:
             let step = RunningCountDrill.ladder[level - 1]
             let seconds = formattedSeconds(step.pace)
+            if let players = step.tablePlayers {
+                return String(
+                    localized: "Table view: dealer and \(players) players, a card every \(seconds) s",
+                    comment: "Running count level, e.g. 'Table view: dealer and 3 players, a card every 0.8 s'")
+            }
             if step.groupSize.upperBound == 1 {
                 return String(
                     localized: "A card every \(seconds) s", comment: "Running count level, e.g. 'A card every 1.5 s'")
@@ -163,6 +174,29 @@ extension DrillKind {
                 localized:
                     "\(step.cardsPerRound.lowerBound)–\(step.cardsPerRound.upperBound) cards, one every \(formattedSeconds(step.pace)) s; \(formattedSeconds(step.stepTimeLimit)) s per step",
                 comment: "Count to bet level, e.g. '6–10 cards, one every 0.75 s; 5 s per step'")
+        case .casinoTable:
+            let step = CasinoTableDrill.ladder[level - 1]
+            guard let limit = step.timeLimit else {
+                return String(
+                    localized: "Table of \(step.players + 1), no time limit, hints",
+                    comment:
+                        "Casino table level: the user and the other players, e.g. 'Table of 2, no time limit, hints'")
+            }
+            let seconds = formattedSeconds(limit)
+            return switch step.feedback {
+            case .immediate:
+                String(
+                    localized: "Table of \(step.players + 1), \(seconds) s per decision, hints",
+                    comment: "Casino table level, e.g. 'Table of 3, 10 s per decision, hints'")
+            case .afterRound:
+                String(
+                    localized: "Table of \(step.players + 1), \(seconds) s per decision, feedback after the round",
+                    comment: "Casino table level, e.g. 'Table of 4, 7 s per decision, feedback after the round'")
+            case .afterSession:
+                String(
+                    localized: "Table of \(step.players + 1), \(seconds) s per decision, feedback at the end",
+                    comment: "Casino table level, e.g. 'Table of 6, 4 s per decision, feedback at the end'")
+            }
         }
     }
 }
