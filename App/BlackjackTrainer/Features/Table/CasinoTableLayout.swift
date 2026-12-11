@@ -3,8 +3,9 @@ import DesignSystem
 import SwiftUI
 import TrainingKit
 
-/// The casino table as a player sees it (D22): the dealer at the top, the other players in a row, the user's spot
-/// at the bottom with its hands (side by side after a split), the bet and, once settled, the results.
+/// The casino table as a player sees it (D22): the dealer at the top, the other players around an oval arc below
+/// the dealer, as at a real table, and the user's spot at the bottom centre with its hands (side by side after a
+/// split), the bet and, once settled, the results.
 ///
 /// It draws a ``TableSnapshot`` exactly as the engine made it; it never works out cards or results (D4). The
 /// chapter 2 table view uses it without a user spot.
@@ -18,10 +19,8 @@ struct CasinoTableLayout: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        VStack(spacing: Spacing.m) {
-            dealer
-            others
-            Spacer(minLength: 0)
+        VStack(spacing: Spacing.xs) {
+            arc
             if let seat = snapshot.userSeat {
                 UserSpotView(seat: seat, showsTotals: showsTotals, isSettled: snapshot.isSettled)
             }
@@ -87,25 +86,54 @@ struct CasinoTableLayout: View {
 
     // MARK: Other players
 
-    @ViewBuilder private var others: some View {
-        let seats = snapshot.seats.filter { !$0.isUser }
-        if !seats.isEmpty {
-            let width = otherCardWidth(seats: seats.count)
-            HStack(alignment: .top, spacing: Spacing.xs) {
-                ForEach(Array(seats.enumerated()), id: \.offset) { index, seat in
+    /// The dealer at the top centre and the other players on the lower half of an oval around the table. The user's
+    /// place on the arc (the middle, where the user's spot sits below) is left free, so the others keep their order
+    /// left to right on either side of the user.
+    private var arc: some View {
+        GeometryReader { proxy in
+            let others = snapshot.seats.enumerated().filter { !$0.element.isUser }
+            let userSlot = snapshot.seats.firstIndex(where: \.isUser)
+            let width = otherCardWidth(seats: others.count)
+            let seatSize = CGSize(width: width * 2.4, height: width * 2.3)
+            let points = Self.arcPoints(
+                count: others.count, gap: userSlot, in: proxy.size, seat: seatSize,
+                top: Self.dealerWidth * 0.9)
+            ZStack {
+                dealer
+                    .position(x: proxy.size.width / 2, y: Self.dealerWidth * 0.9)
+                ForEach(Array(others.enumerated()), id: \.offset) { index, other in
                     OtherSeatView(
-                        seat: seat, number: index + 1, cardWidth: width, isSettled: snapshot.isSettled
+                        seat: other.element, number: index + 1, cardWidth: width, isSettled: snapshot.isSettled
                     )
-                    .frame(maxWidth: .infinity)
+                    .frame(width: seatSize.width, height: seatSize.height, alignment: .top)
+                    .position(points[index])
                 }
             }
+        }
+        .frame(minHeight: 260)
+    }
+
+    /// Centres of `count` seats on the lower half of an oval: from the left end, down through the bottom, up to the
+    /// right end, evenly spaced. With `gap`, that slot (the user's) stays free.
+    static func arcPoints(count: Int, gap: Int?, in size: CGSize, seat: CGSize, top: CGFloat) -> [CGPoint] {
+        let slots = count + (gap == nil ? 0 : 1)
+        guard slots > 0 else { return [] }
+        let start = 0.15 * Double.pi
+        let radiusX = max(size.width / 2 - seat.width / 2, 0)
+        let radiusY = max(size.height - seat.height / 2 - top, 0)
+        return (0..<slots).filter { $0 != gap }.map { slot in
+            let angle =
+                slots == 1 ? Double.pi / 2 : start + (Double.pi - 2 * start) * Double(slot) / Double(slots - 1)
+            return CGPoint(
+                x: size.width / 2 - radiusX * CGFloat(cos(angle)),
+                y: top + radiusY * CGFloat(sin(angle)))
         }
     }
 
     /// Smaller cards for a fuller table; larger ones for the chapter 2 table view, where there is no user spot.
     private func otherCardWidth(seats: Int) -> CGFloat {
-        if snapshot.userSeat == nil { return 56 }
-        return seats <= 2 ? 50 : 40
+        if snapshot.userSeat == nil { return 52 }
+        return seats <= 2 ? 46 : 38
     }
 
     static let dealerWidth: CGFloat = 62
@@ -123,12 +151,19 @@ private struct OtherSeatView: View {
     var body: some View {
         VStack(spacing: Spacing.xxs) {
             ForEach(Array(seat.hands.enumerated()), id: \.offset) { _, hand in
-                HStack(spacing: -cardWidth * 0.62) {
-                    ForEach(Array(hand.hand.cards.enumerated()), id: \.offset) { _, card in
+                // A cascade down and to the right, so a long hand grows in both directions instead of only sideways.
+                ZStack(alignment: .topLeading) {
+                    ForEach(Array(hand.hand.cards.enumerated()), id: \.offset) { index, card in
                         PlayingCardView(card, width: cardWidth)
+                            .offset(x: cardWidth * 0.3 * CGFloat(index), y: cardWidth * 0.2 * CGFloat(index))
                             .transition(.deal(reduceMotion: reduceMotion))
                     }
                 }
+                .frame(
+                    width: cardWidth * (1 + 0.3 * CGFloat(max(hand.hand.cards.count - 1, 0))),
+                    height: cardWidth * (1.4 + 0.2 * CGFloat(max(hand.hand.cards.count - 1, 0))),
+                    alignment: .topLeading
+                )
                 .padding(3)
                 .overlay {
                     RoundedRectangle(cornerRadius: Radius.s, style: .continuous)
@@ -164,7 +199,15 @@ private struct UserSpotView: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private static let cardWidth: CGFloat = 66
+    /// Smaller cards after a split, so up to four hands fit side by side.
+    private var cardWidth: CGFloat {
+        switch seat.hands.count {
+        case ...1: 66
+        case 2: 56
+        case 3: 44
+        default: 36
+        }
+    }
 
     var body: some View {
         VStack(spacing: Spacing.xs) {
@@ -173,7 +216,7 @@ private struct UserSpotView: View {
                     handView(hand)
                 }
             }
-            .frame(minHeight: Self.cardWidth * 1.4 + 8)
+            .frame(minHeight: 66 * 1.4 + 8)
             HStack(spacing: Spacing.xs) {
                 BoardZoneLabel(Text("You", comment: "Board zone label under the player's cards"))
                 if seat.bet > 0 {
@@ -198,9 +241,9 @@ private struct UserSpotView: View {
 
     private func handView(_ hand: TableSnapshot.SeatHand) -> some View {
         VStack(spacing: Spacing.xxs) {
-            HStack(spacing: -Self.cardWidth * 0.55) {
+            HStack(spacing: -cardWidth * (hand.hand.cards.count > 4 ? 0.7 : 0.55)) {
                 ForEach(Array(hand.hand.cards.enumerated()), id: \.offset) { _, card in
-                    PlayingCardView(card, width: Self.cardWidth)
+                    PlayingCardView(card, width: cardWidth)
                         .transition(.deal(reduceMotion: reduceMotion))
                 }
             }
