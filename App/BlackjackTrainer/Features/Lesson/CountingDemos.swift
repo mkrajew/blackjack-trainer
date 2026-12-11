@@ -92,16 +92,36 @@ struct ShoeVersusMachineDemo: View {
                 .textRole(.rowTitle)
                 .foregroundStyle(Palette.textPrimary)
             Chart {
-                ForEach(Array(counts.enumerated()), id: \.offset) { round, trueCount in
-                    BarMark(
-                        x: .value(String(localized: "Round", comment: "Chart axis: round number"), round + 1),
-                        y: .value(String(localized: "True count", comment: "Count to bet step"), trueCount)
-                    )
-                    .foregroundStyle(trueCount >= 2 ? Palette.accent : Palette.textTertiary)
+                if isFlat(counts) {
+                    // Bars of height zero would be invisible and look like a chart that never loaded.
+                    RuleMark(y: .value(String(localized: "True count", comment: "Count to bet step"), 0))
+                        .lineStyle(StrokeStyle(lineWidth: 2))
+                        .foregroundStyle(Palette.textPrimary)
+                        .annotation(position: .top, alignment: .center) {
+                            Text(
+                                "Always 0: the cards go back after every round",
+                                comment: "Shoe versus machine demo: note on the flat machine chart"
+                            )
+                            .textRole(.caption)
+                            .foregroundStyle(Palette.textSecondary)
+                        }
+                } else {
+                    ForEach(Array(counts.enumerated()), id: \.offset) { round, trueCount in
+                        BarMark(
+                            x: .value(String(localized: "Round", comment: "Chart axis: round number"), round + 1),
+                            y: .value(String(localized: "True count", comment: "Count to bet step"), trueCount)
+                        )
+                        .foregroundStyle(trueCount >= 2 ? Palette.accent : Palette.textTertiary)
+                    }
                 }
                 RuleMark(y: .value(String(localized: "True count", comment: "Count to bet step"), 2))
                     .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
                     .foregroundStyle(Palette.textSecondary)
+                    .annotation(position: .top, alignment: .trailing, spacing: 2) {
+                        Text("TC +2", comment: "Shoe versus machine demo: label of the dashed line at true count +2")
+                            .textRole(.caption)
+                            .foregroundStyle(Palette.textSecondary)
+                    }
             }
             .chartYScale(domain: -6...8)
             .chartXAxis(.hidden)
@@ -113,6 +133,11 @@ struct ShoeVersusMachineDemo: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(title)
         .accessibilityValue(Text(highlights(counts)))
+    }
+
+    /// Every round at a true count of 0, as with a shuffling machine.
+    private func isFlat(_ counts: [Int]) -> Bool {
+        !counts.isEmpty && counts.allSatisfy { $0 == 0 }
     }
 
     private func highlights(_ counts: [Int]) -> String {
