@@ -34,15 +34,15 @@ struct CurriculumTests {
 
     // MARK: - The shipped file
 
-    @Test("The shipped chapters follow D18 E1–E5")
+    @Test("The shipped chapters follow D18 E1–E5 and D20 D")
     func shippedChapters() throws {
         let chapters = Self.curriculum.chapters
         #expect(
             chapters.map(\.id) == [
                 "basic-strategy", "running-count", "true-count-and-betting", "deviations", "casino-table",
             ])
-        #expect(chapters.map(\.isAvailable) == [true, true, false, false, false])
-        #expect(chapters[2...].allSatisfy { $0.drills.isEmpty && $0.milestones.isEmpty && $0.exam == nil })
+        #expect(chapters.map(\.isAvailable) == [true, true, true, false, false])
+        #expect(chapters[3...].allSatisfy { $0.drills.isEmpty && $0.milestones.isEmpty && $0.exam == nil })
         #expect(chapters.allSatisfy { $0.title == "chapter.\($0.id).title" })
 
         #expect(basicStrategy.drills == [.rulesQuiz, .strategyFlashcards])
@@ -67,6 +67,21 @@ struct CurriculumTests {
         // Level 5 is "one card hidden, 30 s".
         #expect(DeckCountdownDrill.ladder[4] == .init(timeLimit: .seconds(30), hidesCard: true))
         #expect(Self.curriculum.chapter("running-count") == runningCount)
+
+        let trueCount = chapters[2]
+        #expect(trueCount.drills == [.decksRemaining, .trueCount, .betting, .countToBet])
+        #expect(
+            trueCount.milestones.map(\.criterion) == [
+                .level(.decksRemaining, 3), .level(.trueCount, 2), .level(.trueCount, 5), .level(.betting, 3),
+                .level(.countToBet, 3),
+            ]
+        )
+        #expect(trueCount.exam == Exam(drill: .countToBet, level: 3, questions: 32, passAt: 30, checks: 0))
+        // Level 3 is "6–10 cards at 0.75 s, 5 s per step"; 32 answers are 8 rounds of 4.
+        #expect(
+            CountToBetDrill.ladder[2]
+                == .init(cardsPerRound: 6...10, pace: .milliseconds(750), stepTimeLimit: .seconds(5)))
+        #expect(trueCount.exam!.questions == 8 * CountToBetDrill.Step.allCases.count)
         #expect(Self.curriculum.chapter("missing") == nil)
     }
 
@@ -92,7 +107,7 @@ struct CurriculumTests {
 
     @Test("Ladder sizes per drill")
     func levelCounts() {
-        #expect(DrillKind.allCases.map(\.levelCount) == [4, 5, 5, 8, 6])
+        #expect(DrillKind.allCases.map(\.levelCount) == [4, 5, 5, 8, 6, 4, 5, 3, 3])
     }
 
     @Test("A missing file is reported")
@@ -214,13 +229,20 @@ struct CurriculumTests {
         func statuses() -> [Curriculum.Status] {
             curriculum.chapters.map { curriculum.status(of: $0, progress: progress, records: [], now: start) }
         }
-        #expect(statuses() == [.open, .locked, .comingLater, .comingLater, .comingLater])
+        let trueCount = curriculum.chapters[2]
+        #expect(statuses() == [.open, .locked, .locked, .comingLater, .comingLater])
         #expect(curriculum.examToSkip(to: runningCount, progress: progress) == basicStrategy)
         #expect(curriculum.examToSkip(to: basicStrategy, progress: progress) == nil)
-        #expect(curriculum.examToSkip(to: curriculum.chapters[2], progress: progress) == nil)
+        #expect(curriculum.examToSkip(to: trueCount, progress: progress) == nil)
         progress.passedExams["basic-strategy"] = start
-        #expect(statuses() == [.passed, .open, .comingLater, .comingLater, .comingLater])
+        #expect(statuses() == [.passed, .open, .locked, .comingLater, .comingLater])
         #expect(curriculum.examToSkip(to: runningCount, progress: progress) == nil)
+        #expect(curriculum.examToSkip(to: trueCount, progress: progress) == runningCount)
+        progress.passedExams["running-count"] = start
+        #expect(statuses() == [.passed, .passed, .open, .comingLater, .comingLater])
+        #expect(curriculum.isUnlocked(curriculum.chapters[3], progress: progress) == false)
+        progress.passedExams["true-count-and-betting"] = start
+        #expect(curriculum.isUnlocked(curriculum.chapters[3], progress: progress))
     }
 
     @Test("Skipping needs an open chapter before with an exam")

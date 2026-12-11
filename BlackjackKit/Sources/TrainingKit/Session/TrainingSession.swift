@@ -156,7 +156,7 @@ public actor TrainingSession<D: Drill> {
             date: date
         )
         records.append(record)
-        drill.answered(prompt.question, correct: correct, at: date)
+        drill.answered(prompt.question, answer: answer, correct: correct, at: date)
         phase = .answered
         let result = AnswerResult(record: record, feedback: revealsAnswers ? evaluation.feedback : nil)
         continuation.yield(.answerEvaluated(result))

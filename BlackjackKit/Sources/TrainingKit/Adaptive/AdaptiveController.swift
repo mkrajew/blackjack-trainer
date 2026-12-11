@@ -16,7 +16,7 @@ public struct AdaptiveConfig: Hashable, Sendable, Codable {
         self.minAnswersToLower = minAnswersToLower
     }
 
-    /// The tuning of D18 A1.
+    /// The tuning of D18 A1 and D20 B.
     public static func standard(for kind: DrillKind) -> AdaptiveConfig {
         switch kind {
         case .rulesQuiz, .strategyFlashcards, .hiLoValues:
@@ -26,6 +26,11 @@ public struct AdaptiveConfig: Hashable, Sendable, Codable {
         case .deckCountdown:
             // Three decks: up after 3 of 3, down after at most 1 of 3.
             AdaptiveConfig(window: 3, raiseAt: 3, lowerBelow: 0.5, minAnswersToLower: 3)
+        case .decksRemaining, .trueCount, .betting:
+            AdaptiveConfig(window: 10, raiseAt: 9, lowerBelow: 0.7, minAnswersToLower: 5)
+        case .countToBet:
+            // Three rounds of four answers.
+            AdaptiveConfig(window: 12, raiseAt: 11, lowerBelow: 0.7, minAnswersToLower: 8)
         }
     }
 }
