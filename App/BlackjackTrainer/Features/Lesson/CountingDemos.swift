@@ -45,6 +45,8 @@ struct TrueCountDemo: View {
 /// per round shows the true count before it.
 struct ShoeVersusMachineDemo: View {
     private static let rounds = 100
+    /// True counts the chart shows; a rarer count stops at the edge, so no bar leaves the chart.
+    private static let shownRange = -6...6
 
     @State private var seed = UInt64.random(in: .min ... .max)
     @State private var shoe: [Int] = []
@@ -109,7 +111,9 @@ struct ShoeVersusMachineDemo: View {
                     ForEach(Array(counts.enumerated()), id: \.offset) { round, trueCount in
                         BarMark(
                             x: .value(String(localized: "Round", comment: "Chart axis: round number"), round + 1),
-                            y: .value(String(localized: "True count", comment: "Count to bet step"), trueCount)
+                            y: .value(
+                                String(localized: "True count", comment: "Count to bet step"),
+                                min(max(trueCount, Self.shownRange.lowerBound), Self.shownRange.upperBound))
                         )
                         .foregroundStyle(trueCount >= 2 ? Palette.accent : Palette.textTertiary)
                     }
@@ -118,7 +122,7 @@ struct ShoeVersusMachineDemo: View {
                     .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
                     .foregroundStyle(Palette.textSecondary)
             }
-            .chartYScale(domain: -6...8)
+            .chartYScale(domain: Self.shownRange)
             .chartYAxis {
                 AxisMarks(position: .trailing, values: [-5, 0, 5])
                 // 2 is where the dashed line sits: a label only, so no grid line covers it.
