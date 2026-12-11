@@ -774,9 +774,6 @@
       "comment" : "Exam result: advice on the running count step"
     },
     "Strategy chart" : {},
-    "TC +2" : {
-      "comment" : "Shoe versus machine demo: label of the dashed line at true count +2"
-    },
     "Take insurance" : {
       "comment" : "Deviations answer"
     },

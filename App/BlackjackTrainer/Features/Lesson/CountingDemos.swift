@@ -97,13 +97,13 @@ struct ShoeVersusMachineDemo: View {
                     RuleMark(y: .value(String(localized: "True count", comment: "Count to bet step"), 0))
                         .lineStyle(StrokeStyle(lineWidth: 2))
                         .foregroundStyle(Palette.textPrimary)
-                        .annotation(position: .top, alignment: .center) {
+                        .annotation(position: .bottom, alignment: .center, spacing: Spacing.xs) {
                             Text(
                                 "Always 0: the cards go back after every round",
                                 comment: "Shoe versus machine demo: note on the flat machine chart"
                             )
-                            .textRole(.caption)
-                            .foregroundStyle(Palette.textSecondary)
+                            .font(.caption2)
+                            .foregroundStyle(Palette.textTertiary)
                         }
                 } else {
                     ForEach(Array(counts.enumerated()), id: \.offset) { round, trueCount in
@@ -117,13 +117,12 @@ struct ShoeVersusMachineDemo: View {
                 RuleMark(y: .value(String(localized: "True count", comment: "Count to bet step"), 2))
                     .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
                     .foregroundStyle(Palette.textSecondary)
-                    .annotation(position: .top, alignment: .trailing, spacing: 2) {
-                        Text("TC +2", comment: "Shoe versus machine demo: label of the dashed line at true count +2")
-                            .textRole(.caption)
-                            .foregroundStyle(Palette.textSecondary)
-                    }
             }
             .chartYScale(domain: -6...8)
+            .chartYAxis {
+                // 2 is where the dashed line sits.
+                AxisMarks(position: .trailing, values: [-5, 0, 2, 5])
+            }
             .chartXAxis(.hidden)
             .frame(height: 110)
             Text(highlights(counts))
