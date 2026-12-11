@@ -42,6 +42,8 @@ struct DeckCountdownDrillTests {
                 run.questions.append((prompt, evaluation))
             case .shuffle:
                 Issue.record("One deck, no shuffle")
+            case .table:
+                Issue.record("No table in a deck countdown")
             }
         }
         #expect(drill.nextStep() == nil)

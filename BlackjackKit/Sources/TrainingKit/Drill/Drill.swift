@@ -50,6 +50,9 @@ public enum DrillStep<Question: Hashable & Sendable>: Hashable, Sendable {
     /// Show cards, all at once. With a duration the presenter moves on by itself after it; without one the user
     /// moves on (flips the next card).
     case show([Card], duration: Duration?)
+    /// Show the table as a player there sees it (D22). With a duration the presenter moves on by itself after it;
+    /// without one the user moves on.
+    case table(TableSnapshot, duration: Duration?)
     /// The shoe was shuffled: the running count starts again from the system's initial count.
     case shuffle
     /// Ask a question.

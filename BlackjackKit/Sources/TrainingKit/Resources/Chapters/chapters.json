@@ -60,6 +60,18 @@
       ],
       "exam": { "drill": "deviations", "level": 4, "questions": 40, "passAt": 37 }
     },
-    { "id": "casino-table", "number": 5, "title": "chapter.casino-table.title", "available": false }
+    {
+      "id": "casino-table",
+      "number": 5,
+      "title": "chapter.casino-table.title",
+      "available": true,
+      "drills": ["casinoTable"],
+      "milestones": [
+        { "id": "both-counts", "title": "milestone.casino-table.both-counts", "kind": "level", "drill": "casinoTable", "level": 2 },
+        { "id": "feedback-after-round", "title": "milestone.casino-table.feedback-after-round", "kind": "level", "drill": "casinoTable", "level": 3 },
+        { "id": "full-table", "title": "milestone.casino-table.full-table", "kind": "level", "drill": "casinoTable", "level": 5 }
+      ],
+      "exam": { "drill": "casinoTable", "level": 4, "questions": 20, "checks": 5, "passAt": 4, "passShare": 0.92 }
+    }
   ]
 }

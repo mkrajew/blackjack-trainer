@@ -77,6 +77,9 @@
     "%@ s per bet" : {
       "comment" : "Betting level, e.g. '5 s per bet'"
     },
+    "%@ s per bet and decision" : {
+      "comment" : "Exam condition, e.g. '5 s per bet and decision'"
+    },
     "%@ s per card" : {
       "comment" : "Card values level, e.g. '2 s per card'"
     },
@@ -260,6 +263,17 @@
     "%lld hands with a true count" : {
       "comment" : "Exam condition, e.g. '40 hands with a true count'"
     },
+    "%lld of %lld" : {
+      "comment" : "Casino table summary: wrong answers of all, e.g. '2 of 24'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld"
+          }
+        }
+      }
+    },
     "%lld of %lld answers" : {
       "comment" : "Session summary under the accuracy",
       "localizations" : {
@@ -326,6 +340,17 @@
         }
       }
     },
+    "%lld of %lld right" : {
+      "comment" : "Casino table summary, e.g. '3 of 4 right'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld right"
+          }
+        }
+      }
+    },
     "%lld of %lld right, %lld needed to pass" : {
       "comment" : "VoiceOver label of the exam score",
       "localizations" : {
@@ -359,6 +384,17 @@
         }
       }
     },
+    "%lld rounds at a table of %lld, cards every %@ s" : {
+      "comment" : "Exam condition, e.g. '20 rounds at a table of 5, cards every 0.8 s'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld rounds at a table of %2$lld, cards every %3$@ s"
+          }
+        }
+      }
+    },
     "%lld rounds of %lld–%lld cards, one every %@ s" : {
       "comment" : "Exam condition, e.g. '8 rounds of 6–10 cards, one every 0.75 s'",
       "localizations" : {
@@ -372,6 +408,9 @@
     },
     "%lld running count checks along the way; the clock stops for them" : {
       "comment" : "Exam condition, e.g. '2 running count checks along the way; …'"
+    },
+    "%lld running or true count checks, with no time limit" : {
+      "comment" : "Exam condition, e.g. '5 running or true count checks, with no time limit'"
     },
     "%lld units" : {
       "comment" : "A bet in betting units, e.g. '4 units' (plural rules)",
@@ -479,6 +518,17 @@
         }
       }
     },
+    "At TC %@ basic strategy holds: %@." : {
+      "comment" : "Casino table feedback, e.g. 'At TC −1 basic strategy holds: Hit.'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "At TC %1$@ basic strategy holds: %2$@."
+          }
+        }
+      }
+    },
     "At TC %@ don't take insurance. You take it only at TC ≥ %@." : {
       "comment" : "Deviation feedback; both arguments are true counts",
       "localizations" : {
@@ -512,6 +562,23 @@
         }
       }
     },
+    "At TC %@ insurance loses: decline it." : {
+      "comment" : "Casino table feedback; the argument is a true count"
+    },
+    "At TC %@ insurance pays: take it." : {
+      "comment" : "Casino table feedback; the argument is a true count"
+    },
+    "At TC %@ your bet ramp says %@." : {
+      "comment" : "Casino table feedback, e.g. 'At TC +3 your bet ramp says 4 units.'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "At TC %1$@ your bet ramp says %2$@."
+          }
+        }
+      }
+    },
     "Average answer" : {
       "comment" : "Session summary stat: average answer time"
     },
@@ -526,6 +593,17 @@
     },
     "Basic strategy never takes insurance, but at TC ≥ %@ you take it." : {
       "comment" : "Deviation feedback; the argument is a true count, e.g. '+3'"
+    },
+    "Basic strategy says %@, but at TC %@ you %@." : {
+      "comment" : "Casino table feedback, e.g. 'Basic strategy says Hit, but at TC +1 you Stand.'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Basic strategy says %1$@, but at TC %2$@ you %3$@."
+          }
+        }
+      }
     },
     "Basic strategy says %@, but at TC < %@ you %@." : {
       "comment" : "Deviation feedback, e.g. 'Basic strategy says Stand, but at TC < 0 you Hit.'",
@@ -549,17 +627,26 @@
         }
       }
     },
+    "Before each round, turn the count into a true count and bet what your ramp says." : {
+      "comment" : "Exam result: advice on bets at the casino table"
+    },
     "Best streak" : {
       "comment" : "Session summary stat: most right answers in a row"
     },
     "Bet" : {
       "comment" : "Chip picker: place the bet\nCount to bet step"
     },
+    "Bet %@" : {
+      "comment" : "Casino table feedback title, e.g. 'Bet 4 units'"
+    },
     "Bet ramp" : {
       "comment" : "Bet ramp screen title\nSettings row that opens the bet ramp"
     },
     "Bet what your ramp says at your true count." : {
       "comment" : "Exam result: advice on the bet step"
+    },
+    "Bet, play and keep the count at a table with other players." : {
+      "comment" : "Drill description"
     },
     "Bets" : {
       "comment" : "Session summary stat: bets placed"
@@ -570,9 +657,15 @@
     "Blackjack" : {
       "comment" : "Rules quiz answer: a natural 21"
     },
+    "Blackjack %@" : {
+      "comment" : "Table result of a hand, e.g. 'Blackjack +1.5'"
+    },
     "Blackjack pays" : {},
     "Bust" : {
       "comment" : "Rules quiz answer: over 21"
+    },
+    "Bust %@" : {
+      "comment" : "Table result of a hand, e.g. 'Bust −1'"
     },
     "Bust: %lld" : {
       "comment" : "A hand over 21, with its total"
@@ -596,6 +689,9 @@
     },
     "Cards seen" : {
       "comment" : "Session summary stat: cards seen"
+    },
+    "Casino table" : {
+      "comment" : "Drill name: bet, play and count at a table"
     },
     "Chapter" : {
       "comment" : "Stats tab: picker of the chapter the charts show"
@@ -642,11 +738,34 @@
     "Continuous shuffling machine" : {
       "comment" : "Shoe versus machine demo: chart title"
     },
+    "Count accuracy" : {
+      "comment" : "Casino table summary row"
+    },
+    "Count every card at the table, the other players' and the dealer's too." : {
+      "comment" : "Exam result: advice on running count checks at the casino table"
+    },
     "Count the cards as they come." : {
       "comment" : "Count to bet: hint while the round is dealt"
     },
     "Count to bet" : {
       "comment" : "Drill name: the chained flow from cards to bet"
+    },
+    "Dealer: %@, %@" : {
+      "comment" : "VoiceOver: the dealer's cards and total, e.g. 'Dealer: Ten, Seven, 17'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Dealer: %1$@, %2$@"
+          }
+        }
+      }
+    },
+    "Dealer: %@, hole card face down" : {
+      "comment" : "VoiceOver: the dealer's cards, e.g. 'Dealer: Ten, hole card face down'"
+    },
+    "Dealer: no cards yet" : {
+      "comment" : "VoiceOver: the dealer before the deal"
     },
     "Decks remaining" : {
       "comment" : "Board label in the chapter 3 drills\nCount to bet step\nDrill name: judge decks left from the discard tray"
@@ -720,6 +839,12 @@
     "Insurance at TC %@" : {
       "comment" : "A deviation mistake in the summary"
     },
+    "Insurance?" : {
+      "comment" : "Casino table prompt when the dealer shows an ace"
+    },
+    "Insured" : {
+      "comment" : "Table: the user took insurance"
+    },
     "Judge the discard tray in half decks and take it from the shoe's decks." : {
       "comment" : "Exam result: advice on the decks remaining step"
     },
@@ -727,14 +852,57 @@
       "comment" : "Deviation group"
     },
     "Lessons you finish appear here, ready to read again." : {},
+    "Loss %@" : {
+      "comment" : "Table result of a hand, e.g. 'Loss −1'"
+    },
     "More of the Illustrious 18" : {
       "comment" : "Deviation group"
     },
+    "Next round" : {
+      "comment" : "Casino table: moves on after the round review"
+    },
     "No basic strategy chart covers your table rules yet. Change them in Settings." : {},
     "No chart for these rules" : {},
+    "No checks" : {
+      "comment" : "Casino table summary: no count checks in the session"
+    },
     "No deviations for these rules" : {},
     "No insurance" : {
       "comment" : "Deviations answer"
+    },
+    "Pass with %@ of bets and plays right and %lld of %lld count checks" : {
+      "comment" : "Exam condition of the casino table, e.g. 'Pass with 92 % of bets and plays right and 4 of 5 count checks'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Pass with %1$@ of bets and plays right and %2$lld of %3$lld count checks"
+          }
+        }
+      }
+    },
+    "Place your bet" : {
+      "comment" : "Casino table prompt before the deal"
+    },
+    "Play basic strategy and switch to a deviation once the true count reaches its index." : {
+      "comment" : "Exam result: advice on plays at the casino table"
+    },
+    "Player %lld: %@" : {
+      "comment" : "VoiceOver: a virtual player's cards, e.g. 'Player 2: Ten, Six'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Player %1$lld: %2$@"
+          }
+        }
+      }
+    },
+    "Plays" : {
+      "comment" : "Casino table: one kind of answer"
+    },
+    "Push" : {
+      "comment" : "Table result: the hand ties the dealer"
     },
     "Ramp shown, no time limit" : {
       "comment" : "Betting level"
@@ -745,12 +913,72 @@
     "Reference" : {
       "comment" : "Library section with the strategy chart and the glossary"
     },
+    "Replay" : {
+      "comment" : "Session summary: plays a casino table mistake again\nTitle of the casino table mistake replay"
+    },
     "Restore default" : {},
     "Round" : {
       "comment" : "Chart axis: round number"
     },
+    "Round %lld: %@ against %@" : {
+      "comment" : "A casino table mistake, e.g. 'Round 4: Hard 16 against 10'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Round %1$lld: %2$@ against %3$@"
+          }
+        }
+      }
+    },
+    "Round %lld: %lld to fix" : {
+      "comment" : "Casino table panel after a round with mistakes, e.g. 'Round 4: 2 to fix'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Round %1$lld: %2$lld to fix"
+          }
+        }
+      }
+    },
+    "Round %lld: a play" : {
+      "comment" : "A casino table mistake"
+    },
+    "Round %lld: insurance" : {
+      "comment" : "A casino table mistake, e.g. 'Round 5: insurance'"
+    },
+    "Round %lld: running count check" : {
+      "comment" : "A casino table mistake, e.g. 'Round 6: running count check'"
+    },
+    "Round %lld: the bet" : {
+      "comment" : "A casino table mistake, e.g. 'Round 3: the bet'"
+    },
+    "Round %lld: true count check" : {
+      "comment" : "A casino table mistake, e.g. 'Round 6: true count check'"
+    },
     "Round down: true count %@" : {
       "comment" : "True count calculation, second line, e.g. 'Round down: true count +2'"
+    },
+    "Rounds" : {
+      "comment" : "Session summary stat: rounds played at the table"
+    },
+    "Running count %@ ÷ %@ decks, rounded down: %@." : {
+      "comment" : "Casino table feedback, e.g. 'Running count +7 ÷ 2.5 decks, rounded down: +2.'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Running count %1$@ ÷ %2$@ decks, rounded down: %3$@."
+          }
+        }
+      }
+    },
+    "Running count at this moment: %@" : {
+      "comment" : "Casino table replay: the count the user should have had"
+    },
+    "Running count checks" : {
+      "comment" : "Casino table: one kind of answer"
     },
     "Running count when you joined" : {
       "comment" : "Count to bet: the count before the round"
@@ -767,6 +995,9 @@
     "Simulate again" : {
       "comment" : "Lesson demo button: play the rounds again"
     },
+    "Sit down" : {
+      "comment" : "Casino table: starts the first round"
+    },
     "Soft" : {
       "comment" : "Strategy chart tab: soft hands"
     },
@@ -774,8 +1005,72 @@
       "comment" : "Exam result: advice on the running count step"
     },
     "Strategy chart" : {},
+    "Surrender %@" : {
+      "comment" : "Table result of a hand, e.g. 'Surrender −0.5'"
+    },
+    "Table of %lld · round %lld" : {
+      "comment" : "Casino table board subtitle: the user and the other players, then the round, e.g. 'Table of 4 · round 4'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Table of %1$lld · round %2$lld"
+          }
+        }
+      }
+    },
+    "Table of %lld, %@ s per decision, feedback after the round" : {
+      "comment" : "Casino table level, e.g. 'Table of 4, 7 s per decision, feedback after the round'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Table of %1$lld, %2$@ s per decision, feedback after the round"
+          }
+        }
+      }
+    },
+    "Table of %lld, %@ s per decision, feedback at the end" : {
+      "comment" : "Casino table level, e.g. 'Table of 6, 4 s per decision, feedback at the end'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Table of %1$lld, %2$@ s per decision, feedback at the end"
+          }
+        }
+      }
+    },
+    "Table of %lld, %@ s per decision, hints" : {
+      "comment" : "Casino table level, e.g. 'Table of 3, 10 s per decision, hints'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Table of %1$lld, %2$@ s per decision, hints"
+          }
+        }
+      }
+    },
+    "Table of %lld, no time limit, hints" : {
+      "comment" : "Casino table level: the user and the other players, e.g. 'Table of 2, no time limit, hints'"
+    },
+    "Table view: dealer and %lld players, a card every %@ s" : {
+      "comment" : "Running count level, e.g. 'Table view: dealer and 3 players, a card every 0.8 s'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Table view: dealer and %1$lld players, a card every %2$@ s"
+          }
+        }
+      }
+    },
     "Take insurance" : {
       "comment" : "Deviations answer"
+    },
+    "Take insurance only at or above its index." : {
+      "comment" : "Exam result: advice on insurance at the casino table"
     },
     "Take the insurance" : {
       "comment" : "Feedback panel title"
@@ -786,8 +1081,17 @@
     "The default ramp is a common teaching example, not a rule: the right ramp depends on your bankroll and how much risk you take. This app only trains the habit and never deals with money." : {
       "comment" : "Bet ramp footer"
     },
+    "The running count so far is %@. Keep counting every card from here." : {
+      "comment" : "Casino table: the count when the user sits down, e.g. 'The running count so far is +3. …'"
+    },
+    "The running count was %@." : {
+      "comment" : "Casino table feedback after a running count check, e.g. 'The running count was +4.'"
+    },
     "The true count is %@" : {
       "comment" : "True count feedback, e.g. 'The true count is +2'"
+    },
+    "Tray" : {
+      "comment" : "Label under the small discard tray on the casino table"
     },
     "True count" : {
       "comment" : "Board badge label in the deviations drill\nBoard label in the chapter 3 drills\nCount to bet step\nDrill name"
@@ -801,6 +1105,9 @@
     "True count %@ or more" : {
       "comment" : "Bet ramp row, e.g. 'True count +5 or more'"
     },
+    "True count checks" : {
+      "comment" : "Casino table: one kind of answer"
+    },
     "Unlock every chapter" : {},
     "Unlocking chapters lets you try their lessons, drills and exams before passing the exams before them. Your progress stays as it is." : {},
     "What's the running count now?" : {
@@ -809,11 +1116,20 @@
     "What's the true count?" : {
       "comment" : "True count drill question"
     },
+    "Wrong bets" : {
+      "comment" : "Casino table summary row"
+    },
+    "Wrong plays" : {
+      "comment" : "Casino table summary row"
+    },
     "You bet %@" : {
       "comment" : "Betting feedback, e.g. 'You bet 2 units'"
     },
     "You declined insurance" : {
       "comment" : "Feedback panel"
+    },
+    "You join a table mid-shoe" : {
+      "comment" : "Casino table: panel before the first round"
     },
     "You took insurance" : {
       "comment" : "Feedback panel"
@@ -826,6 +1142,23 @@
     },
     "Your hand" : {},
     "Your hand on the left, the dealer's card on top. Tap a cell to see why." : {},
+    "Your hand: %@" : {
+      "comment" : "VoiceOver: the user's hand, e.g. 'Your hand: Ten, Six'"
+    },
+    "Your hand: %@, %@" : {
+      "comment" : "VoiceOver: the user's hand and its result, e.g. 'Your hand: Ten, Nine, Win +1'\nVoiceOver: the user's hand and total, e.g. 'Your hand: Ten, Six, Hard 16'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Your hand: %1$@, %2$@"
+          }
+        }
+      }
+    },
+    "Your play" : {
+      "comment" : "Casino table prompt on the user's turn"
+    },
     "Your ramp at %@: %@" : {
       "comment" : "True count calculation, third line, e.g. 'Your ramp at +2: 2 units'",
       "localizations" : {
@@ -5138,6 +5471,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Surrender"
+          }
+        }
+      }
+    },
+    "milestone.casino-table.both-counts" : {
+      "comment" : "Title from TrainingKit's chapters.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Running and true count at the table"
+          }
+        }
+      }
+    },
+    "milestone.casino-table.feedback-after-round" : {
+      "comment" : "Title from TrainingKit's chapters.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feedback after the round"
+          }
+        }
+      }
+    },
+    "milestone.casino-table.full-table" : {
+      "comment" : "Title from TrainingKit's chapters.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full table"
           }
         }
       }

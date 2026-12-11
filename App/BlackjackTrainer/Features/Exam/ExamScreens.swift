@@ -141,6 +141,29 @@ struct ExamStartView: View {
                     text: String(
                         localized: "\(formattedSeconds(step.stepTimeLimit)) s per step; no limit on the running count",
                         comment: "Exam condition, e.g. '5 s per step; no limit on the running count'")))
+        case .casinoTable:
+            let step = CasinoTableDrill.ladder[exam.level - 1]
+            conditions.append(
+                Condition(
+                    systemImage: exam.drill.systemImage,
+                    text: String(
+                        localized:
+                            "\(exam.questions) rounds at a table of \(step.players + 1), cards every \(formattedSeconds(step.pace)) s",
+                        comment: "Exam condition, e.g. '20 rounds at a table of 5, cards every 0.8 s'")))
+            if let limit = step.timeLimit {
+                conditions.append(
+                    Condition(
+                        systemImage: "timer",
+                        text: String(
+                            localized: "\(formattedSeconds(limit)) s per bet and decision",
+                            comment: "Exam condition, e.g. '5 s per bet and decision'")))
+            }
+            conditions.append(
+                Condition(
+                    systemImage: "number",
+                    text: String(
+                        localized: "\(exam.checks) running or true count checks, with no time limit",
+                        comment: "Exam condition, e.g. '5 running or true count checks, with no time limit'")))
         case .rulesQuiz, .hiLoValues, .runningCount, .decksRemaining, .trueCount, .betting:
             conditions.append(
                 Condition(
@@ -150,13 +173,22 @@ struct ExamStartView: View {
                         comment: "Exam condition of another drill, e.g. '20 questions · 2 s per card'")))
         }
         let pass =
-            exam.passAt == exam.questions
-            ? String(
-                localized: "Pass with all \(exam.questions) answers right",
-                comment: "Exam condition, e.g. 'Pass with all 3 answers right'")
-            : String(
-                localized: "Pass with \(exam.passAt) of \(exam.questions) right",
-                comment: "Exam condition, e.g. 'Pass with 48 of 50 right'")
+            if let passShare = exam.passShare {
+                String(
+                    localized:
+                        "Pass with \(passShare.formatted(.percent.precision(.fractionLength(0)))) of bets and plays right and \(exam.passAt) of \(exam.checks) count checks",
+                    comment:
+                        "Exam condition of the casino table, e.g. 'Pass with 92 % of bets and plays right and 4 of 5 count checks'"
+                )
+            } else if exam.passAt == exam.questions {
+                String(
+                    localized: "Pass with all \(exam.questions) answers right",
+                    comment: "Exam condition, e.g. 'Pass with all 3 answers right'")
+            } else {
+                String(
+                    localized: "Pass with \(exam.passAt) of \(exam.questions) right",
+                    comment: "Exam condition, e.g. 'Pass with 48 of 50 right'")
+            }
         conditions.append(Condition(systemImage: "target", text: pass))
         conditions.append(
             Condition(
@@ -355,6 +387,7 @@ extension ExamReview.Area {
         case .finalCount: "rectangle.stack"
         case .hiddenCard: "questionmark.square.dashed"
         case .countToBet(let step, _): step.practiceDrill.systemImage
+        case .table(let kind, _): kind.systemImage
         }
     }
 
@@ -380,6 +413,10 @@ extension ExamReview.Area {
             String(
                 localized: "\(step.title): \(missed) missed",
                 comment: "Exam result: mistakes in one step of count to bet, e.g. 'True count: 2 missed'")
+        case .table(let kind, let missed):
+            String(
+                localized: "\(kind.title): \(missed) missed",
+                comment: "Exam result: mistakes of one kind at the casino table, e.g. 'Plays: 2 missed'")
         }
     }
 
@@ -423,6 +460,29 @@ extension ExamReview.Area {
                 String(
                     localized: "Bet what your ramp says at your true count.",
                     comment: "Exam result: advice on the bet step")
+            }
+        case .table(let kind, _):
+            switch kind {
+            case .bet:
+                String(
+                    localized: "Before each round, turn the count into a true count and bet what your ramp says.",
+                    comment: "Exam result: advice on bets at the casino table")
+            case .insurance:
+                String(
+                    localized: "Take insurance only at or above its index.",
+                    comment: "Exam result: advice on insurance at the casino table")
+            case .play:
+                String(
+                    localized: "Play basic strategy and switch to a deviation once the true count reaches its index.",
+                    comment: "Exam result: advice on plays at the casino table")
+            case .runningCount:
+                String(
+                    localized: "Count every card at the table, the other players' and the dealer's too.",
+                    comment: "Exam result: advice on running count checks at the casino table")
+            case .trueCount:
+                String(
+                    localized: "Divide by the decks remaining and always round down, also below zero.",
+                    comment: "Exam result: advice on the true count step")
             }
         }
     }

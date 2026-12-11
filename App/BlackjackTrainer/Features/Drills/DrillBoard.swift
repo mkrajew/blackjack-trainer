@@ -25,6 +25,8 @@ struct SessionMistake: Identifiable, Hashable {
     let id = UUID()
     var title: String
     var detail: Detail
+    /// A casino table mistake that can be played again in the same situation (D22 C2).
+    var replay: TableReplay? = nil
 }
 
 /// The drill board every drill shares: top bar with close and pause, the answer timer, the drill's own content,

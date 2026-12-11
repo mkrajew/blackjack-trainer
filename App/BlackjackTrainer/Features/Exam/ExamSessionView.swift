@@ -98,6 +98,11 @@ struct ExamSessionView: View {
             TrueCountDrillView(runner: runner, onFinish: finish)
         case .betting(let runner, let ramp):
             BettingDrillView(runner: runner, ramp: ramp, onFinish: finish)
+        case .casinoTable(let runner, let ramp):
+            CasinoTableDrillView(
+                runner: runner, ramp: ramp,
+                subtitle: progressLine(CasinoTableDrillView.roundsSeen(runner), chapter.exam?.questions),
+                onFinish: finish)
         }
     }
 
@@ -223,6 +228,13 @@ extension LiveDrill {
             return .trueCount(runner(TrueCountDrill(rules: rules, seed: seed)))
         case .betting:
             return .betting(runner(BettingDrill(ramp: betRamp, seed: seed)), ramp: betRamp)
+        case .casinoTable:
+            let system = try CountingSystem.builtIn(id: countingSystemID)
+            let advisor = try StrategyAdvisor(rules: rules, countingSystem: countingSystemID)
+            let drill = exam.casinoTable(rules: rules, system: system, advisor: advisor, ramp: betRamp, seed: seed)
+            return .casinoTable(
+                DrillRunner(session: exam.session(drill), level: exam.level, questionLimit: nil),
+                ramp: betRamp)
         }
     }
 }
@@ -234,6 +246,11 @@ extension LiveDrill {
 
 #Preview("Chapter 3 exam") {
     ExamSessionView(chapter: try! Curriculum.builtIn().chapters[2])
+        .previewEnvironment()
+}
+
+#Preview("Chapter 5 exam") {
+    ExamSessionView(chapter: try! Curriculum.builtIn().chapters[4])
         .previewEnvironment()
 }
 
