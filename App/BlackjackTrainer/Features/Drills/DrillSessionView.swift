@@ -60,6 +60,14 @@ struct DrillSessionView: View {
             RunningCountDrillView(runner: runner, system: system, decks: decks, onFinish: finish)
         case .deckCountdown(let runner, let system):
             DeckCountdownDrillView(runner: runner, system: system, onFinish: finish)
+        case .decksRemaining(let runner, let decks):
+            DecksRemainingDrillView(runner: runner, decks: decks, onFinish: finish)
+        case .trueCount(let runner):
+            TrueCountDrillView(runner: runner, onFinish: finish)
+        case .betting(let runner, let ramp):
+            BettingDrillView(runner: runner, ramp: ramp, onFinish: finish)
+        case .countToBet(let runner, let system, let decks):
+            CountToBetDrillView(runner: runner, system: system, decks: decks, onFinish: finish)
         }
     }
 
@@ -69,6 +77,7 @@ struct DrillSessionView: View {
                 setup,
                 rules: settings.rules,
                 countingSystemID: settings.countingSystemID,
+                betRamp: settings.betRamp,
                 progress: training.progress,
                 stored: training.adaptiveState(for: setup.drill)
             )

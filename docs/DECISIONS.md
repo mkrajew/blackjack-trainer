@@ -96,7 +96,7 @@ Values for TrainingKit that the docs did not fix. Levels are numbered from 1 (P1
 - E2. Chapter 1 exam: 50 hands from all 330 situations, total hidden, 3 s per decision, pass at ≥ 48 of 50, no feedback.
 - E3. Chapter 2 milestones: Hi-Lo values P5, running count P3, P5 and P8, deck countdown P4.
 - E4. Chapter 2 exam: one deck with a hidden card in ≤ 30 s, with 2 running count checks at random points (the clock pauses for them); all 3 answers right.
-- E5. Chapters 3–5: title and order only, shown as coming later.
+- E5. Chapters 3–5: title and order only, shown as coming later. Chapter 3 is tuned in D20.
 - E6. Chapter 1 is open from the start; passing exam N opens chapter N + 1. Test-out is the same exam, available in an open chapter without practice; "Take the test to skip" on the next locked chapter starts the current chapter's exam.
 - E7. A passed chapter needs review after 14 days without practice, or below 80 % in its last 50 answers.
 - E8. Exams can be retried any number of times, with no waiting.

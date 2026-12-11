@@ -1,6 +1,7 @@
 import Foundation
 import SwiftData
 import Testing
+import TrainingKit
 
 @testable import BlackjackTrainer
 
@@ -35,5 +36,17 @@ struct AppSettingsTests {
         try TrainingStore(container: container).reset()
 
         #expect(AppSettings(defaults: defaults).hasSeenOnboarding)
+    }
+
+    @Test("The bet ramp starts at the default, is kept, and a broken stored ramp is made valid")
+    func betRamp() throws {
+        let defaults = try emptyDefaults("betRamp")
+        #expect(AppSettings(defaults: defaults).betRamp == .standard)
+
+        AppSettings(defaults: defaults).betRamp = BetRamp(units: [1, 3, 5])
+        #expect(AppSettings(defaults: defaults).betRamp == BetRamp(units: [1, 3, 5]))
+
+        defaults.set(try JSONEncoder().encode(BetRamp(units: [4, 2, 40])), forKey: "settings.betRamp")
+        #expect(AppSettings(defaults: defaults).betRamp == BetRamp(units: [4, 4, 20]))
     }
 }

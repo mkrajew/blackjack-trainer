@@ -34,6 +34,9 @@
         }
       }
     },
+    "%@ decks" : {
+      "comment" : "Decks remaining, e.g. '2.5 decks'"
+    },
     "%@ of %@, counts %@, count %@" : {
       "comment" : "VoiceOver for a review strip card, e.g. 'Five of hearts, counts +1, count +3'",
       "localizations" : {
@@ -48,11 +51,20 @@
     "%@ of milestones" : {
       "comment" : "Learn map: milestone progress of the open chapter, e.g. '40 % of milestones'"
     },
+    "%@ of rounds at true count +2 or more" : {
+      "comment" : "Penetration demo, e.g. '12 % of rounds at true count +2 or more'"
+    },
     "%@ of the way" : {
       "comment" : "Session summary: progress towards a milestone, e.g. '60 % of the way'\nVoiceOver value of a milestone, e.g. '60 % of the way'"
     },
+    "%@ remaining" : {
+      "comment" : "Decks remaining feedback, e.g. '3.5 decks remaining'"
+    },
     "%@ s" : {
       "comment" : "A time in seconds, e.g. '2.4 s'"
+    },
+    "%@ s per bet" : {
+      "comment" : "Betting level, e.g. '5 s per bet'"
     },
     "%@ s per card" : {
       "comment" : "Card values level, e.g. '2 s per card'"
@@ -72,6 +84,21 @@
     "%@ s per hand, total shown" : {
       "comment" : "Flashcards level, e.g. '7 s per hand, total shown'"
     },
+    "%@ s per step; no limit on the running count" : {
+      "comment" : "Exam condition, e.g. '5 s per step; no limit on the running count'"
+    },
+    "%@ s, by eye" : {
+      "comment" : "Decks remaining level, e.g. '4 s, by eye'"
+    },
+    "%@ s, decks given" : {
+      "comment" : "True count level, e.g. '10 s, decks given'"
+    },
+    "%@ s, decks given, negative counts too" : {
+      "comment" : "True count level, e.g. '7 s, decks given, negative counts too'"
+    },
+    "%@ s, tray with deck marks" : {
+      "comment" : "Decks remaining level, e.g. '6 s, tray with deck marks'"
+    },
     "%@ unlocks when you pass the chapter %lld exam." : {
       "comment" : "Practice tab footer about the next locked chapter, e.g. 'Running count unlocks when you pass the chapter 1 exam.'",
       "localizations" : {
@@ -79,6 +106,17 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ unlocks when you pass the chapter %2$lld exam."
+          }
+        }
+      }
+    },
+    "%@ with %@ left" : {
+      "comment" : "A true count mistake in the summary, e.g. '+5 with 2.5 decks left'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ with %2$@ left"
           }
         }
       }
@@ -105,6 +143,31 @@
         }
       }
     },
+    "%@ ÷ %@ = %@" : {
+      "comment" : "True count calculation, e.g. '+5 ÷ 2.5 = +2.00'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ ÷ %2$@ = %3$@"
+          }
+        }
+      }
+    },
+    "%@ ÷ %@ → %@ → %@" : {
+      "comment" : "Toast after a right bet: the whole calculation, e.g. '+6 ÷ 3 → +2 → 2 units'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ ÷ %2$@ → %3$@ → %4$@"
+          }
+        }
+      }
+    },
+    "%@+" : {
+      "comment" : "Bet ramp table: this true count or more, e.g. '+5+'"
+    },
     "%@, %lld answered" : {
       "comment" : "VoiceOver value of a day in the accuracy chart, e.g. '85%, 20 answered'",
       "localizations" : {
@@ -121,6 +184,17 @@
     },
     "%@, practiced" : {
       "comment" : "Week strip cell for VoiceOver, e.g. 'Monday, practiced'"
+    },
+    "%@: %@" : {
+      "comment" : "VoiceOver: one bet ramp step, e.g. '+3: 4 units'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@"
+          }
+        }
+      }
     },
     "%@: %@." : {
       "comment" : "A strategy rule for a chart row, e.g. 'Soft 17: double against 3–6 and hit against 2 and 7–A.'",
@@ -155,11 +229,44 @@
         }
       }
     },
+    "%lld cards left are %@ decks; to the nearest half deck, %@." : {
+      "comment" : "Decks feedback, e.g. '178 cards left are 3.42 decks; to the nearest half deck, 3.5.'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld cards left are %2$@ decks; to the nearest half deck, %3$@."
+          }
+        }
+      }
+    },
     "%lld decks" : {
       "comment" : "A table rule, e.g. '6 decks'"
     },
     "%lld hands from the whole chart" : {
       "comment" : "Exam condition, e.g. '50 hands from the whole chart'"
+    },
+    "%lld of %lld answers" : {
+      "comment" : "Session summary under the accuracy",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld answers"
+          }
+        }
+      }
+    },
+    "%lld of %lld bets" : {
+      "comment" : "Session summary under the accuracy",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld bets"
+          }
+        }
+      }
     },
     "%lld of %lld cards" : {
       "comment" : "Session summary under the accuracy",
@@ -238,11 +345,70 @@
         }
       }
     },
+    "%lld rounds of %lld–%lld cards, one every %@ s" : {
+      "comment" : "Exam condition, e.g. '8 rounds of 6–10 cards, one every 0.75 s'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld rounds of %2$lld–%3$lld cards, one every %4$@ s"
+          }
+        }
+      }
+    },
     "%lld running count checks along the way; the clock stops for them" : {
       "comment" : "Exam condition, e.g. '2 running count checks along the way; …'"
     },
+    "%lld units" : {
+      "comment" : "A bet in betting units, e.g. '4 units' (plural rules)",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld unit"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld units"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld-day streak" : {
       "comment" : "Learn map: days in a row with practice, e.g. '12-day streak'"
+    },
+    "%lld–%lld cards, one every %@ s; %@ s per step" : {
+      "comment" : "Count to bet level, e.g. '6–10 cards, one every 0.75 s; 5 s per step'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld–%2$lld cards, one every %3$@ s; %4$@ s per step"
+          }
+        }
+      }
+    },
+    "%lld–%lld units" : {
+      "comment" : "Bet ramp spread in Settings, e.g. '1–8 units'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld–%2$lld units"
+          }
+        }
+      }
+    },
+    "1 deck" : {
+      "comment" : "Decks remaining: exactly one deck"
     },
     "A card every %@ s" : {
       "comment" : "Running count level, e.g. 'A card every 1.5 s'"
@@ -256,6 +422,12 @@
     "A hand against the dealer's card: pick the basic strategy play." : {
       "comment" : "Drill description"
     },
+    "A round of cards, then count, decks, true count and bet in one flow." : {
+      "comment" : "Drill description"
+    },
+    "A true count: pick the bet from your bet ramp." : {
+      "comment" : "Drill description"
+    },
     "About" : {},
     "Accuracy" : {
       "comment" : "Session summary: label under the accuracy numeral\nStats chart axis\nStats tab stat: share of right answers\nStats tab: title of the accuracy chart"
@@ -266,12 +438,26 @@
     "Add %@" : {
       "comment" : "VoiceOver label of a button that adds a card of this rank to a hand"
     },
+    "After each round: running count, decks remaining, true count and bet" : {
+      "comment" : "Exam condition of the chapter 3 exam"
+    },
     "All your training history and levels will be deleted. This cannot be undone." : {},
     "Answers" : {
       "comment" : "Stats tab stat: questions answered in the period"
     },
     "As you master them" : {
       "comment" : "Flashcard setting: categories join one by one"
+    },
+    "At %@ your ramp bets %@" : {
+      "comment" : "Betting feedback, e.g. 'At +3 your ramp bets 4 units'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "At %1$@ your ramp bets %2$@"
+          }
+        }
+      }
     },
     "Average answer" : {
       "comment" : "Session summary stat: average answer time"
@@ -287,6 +473,21 @@
     },
     "Best streak" : {
       "comment" : "Session summary stat: most right answers in a row"
+    },
+    "Bet" : {
+      "comment" : "Chip picker: place the bet\nCount to bet step"
+    },
+    "Bet ramp" : {
+      "comment" : "Bet ramp screen title\nSettings row that opens the bet ramp"
+    },
+    "Bet what your ramp says at your true count." : {
+      "comment" : "Exam result: advice on the bet step"
+    },
+    "Bets" : {
+      "comment" : "Session summary stat: bets placed"
+    },
+    "Betting" : {
+      "comment" : "Drill name: bet from the true count\nSettings section header"
     },
     "Blackjack" : {
       "comment" : "Rules quiz answer: a natural 21"
@@ -360,22 +561,164 @@
     "Chapter exam" : {
       "comment" : "Exam board subtitle"
     },
+    "Continuous shuffling machine" : {
+      "comment" : "Shoe versus machine demo: chart title"
+    },
+    "Count the cards as they come." : {
+      "comment" : "Count to bet: hint while the round is dealt"
+    },
+    "Count to bet" : {
+      "comment" : "Drill name: the chained flow from cards to bet"
+    },
+    "Decks remaining" : {
+      "comment" : "Board label in the chapter 3 drills\nCount to bet step\nDrill name: judge decks left from the discard tray"
+    },
+    "Discard tray" : {
+      "comment" : "Label under the discard tray in the chapter 3 drills"
+    },
+    "Discard tray with %lld cards" : {
+      "comment" : "A decks remaining mistake in the summary, e.g. 'Discard tray with 120 cards'"
+    },
+    "Discard tray: %@ of a %lld-deck shoe" : {
+      "comment" : "VoiceOver label of the shoe and discard tray, e.g. 'Discard tray: 42 % of a 6-deck shoe'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Discard tray: %1$@ of a %2$lld-deck shoe"
+          }
+        }
+      }
+    },
+    "Divide by the decks remaining and always round down, also below zero." : {
+      "comment" : "Exam result: advice on the true count step"
+    },
+    "Divide the running count by the decks remaining and round down." : {
+      "comment" : "Drill description"
+    },
     "Glossary" : {},
     "Hard" : {
       "comment" : "Strategy chart tab: hard hands"
     },
+    "Highest true count %@ · %lld of %lld rounds at +2 or more" : {
+      "comment" : "Shoe versus machine demo, e.g. 'Highest true count +5 · 14 of 100 rounds at +2 or more'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Highest true count %1$@ · %2$lld of %3$lld rounds at +2 or more"
+          }
+        }
+      }
+    },
+    "How many decks are left in the shoe?" : {
+      "comment" : "Decks remaining drill question"
+    },
+    "How many decks are left?" : {
+      "comment" : "Count to bet: decks remaining step"
+    },
+    "How many units to bet at each true count, for the betting drills. Units only, never money." : {
+      "comment" : "Settings footer under the bet ramp"
+    },
+    "How much do you bet?" : {
+      "comment" : "Betting drill question"
+    },
+    "Judge the discard tray in half decks and take it from the shoe's decks." : {
+      "comment" : "Exam result: advice on the decks remaining step"
+    },
     "Lessons you finish appear here, ready to read again." : {},
     "No basic strategy chart covers your table rules yet. Change them in Settings." : {},
     "No chart for these rules" : {},
+    "Ramp shown, no time limit" : {
+      "comment" : "Betting level"
+    },
+    "Read the discard tray: how many decks are left?" : {
+      "comment" : "Drill description"
+    },
     "Reference" : {
       "comment" : "Library section with the strategy chart and the glossary"
+    },
+    "Restore default" : {},
+    "Round" : {
+      "comment" : "Chart axis: round number"
+    },
+    "Round down: true count %@" : {
+      "comment" : "True count calculation, second line, e.g. 'Round down: true count +2'"
+    },
+    "Running count when you joined" : {
+      "comment" : "Count to bet: the count before the round"
+    },
+    "Share" : {
+      "comment" : "Chart axis: share of rounds"
+    },
+    "Shoe" : {
+      "comment" : "Label under the shoe in the chapter 3 drills"
+    },
+    "Shoe with a cut card" : {
+      "comment" : "Shoe versus machine demo: chart title"
+    },
+    "Simulate again" : {
+      "comment" : "Lesson demo button: play the rounds again"
     },
     "Soft" : {
       "comment" : "Strategy chart tab: soft hands"
     },
+    "Start from the count you are given and add every card of the round." : {
+      "comment" : "Exam result: advice on the running count step"
+    },
     "Strategy chart" : {},
+    "The cut card after %@ of the shoe" : {
+      "comment" : "Penetration demo, e.g. 'The cut card after 75 % of the shoe'"
+    },
+    "The default ramp is a common teaching example, not a rule: the right ramp depends on your bankroll and how much risk you take. This app only trains the habit and never deals with money." : {
+      "comment" : "Bet ramp footer"
+    },
+    "The true count is %@" : {
+      "comment" : "True count feedback, e.g. 'The true count is +2'"
+    },
+    "True count" : {
+      "comment" : "Board label in the chapter 3 drills\nCount to bet step\nDrill name"
+    },
+    "True count %@" : {
+      "comment" : "A betting mistake in the summary, e.g. 'True count +3'\nBet ramp row, e.g. 'True count +3'"
+    },
+    "True count %@ or less" : {
+      "comment" : "Bet ramp row, e.g. 'True count +1 or less'"
+    },
+    "True count %@ or more" : {
+      "comment" : "Bet ramp row, e.g. 'True count +5 or more'"
+    },
+    "What's the running count now?" : {
+      "comment" : "Count to bet: running count step"
+    },
+    "What's the true count?" : {
+      "comment" : "True count drill question"
+    },
+    "You bet %@" : {
+      "comment" : "Betting feedback, e.g. 'You bet 2 units'"
+    },
+    "Your bet: %@" : {
+      "comment" : "VoiceOver: the bet so far"
+    },
+    "Your decks" : {
+      "comment" : "Count to bet: the user's own decks remaining"
+    },
     "Your hand" : {},
     "Your hand on the left, the dealer's card on top. Tap a cell to see why." : {},
+    "Your ramp at %@: %@" : {
+      "comment" : "True count calculation, third line, e.g. 'Your ramp at +2: 2 units'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Your ramp at %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "Your running count" : {
+      "comment" : "Count to bet: the user's own running count"
+    },
     "Your table doesn't allow %@ here, so %@ instead." : {
       "comment" : "Chart cell detail, e.g. 'Your table doesn't allow surrender here, so hit instead.'",
       "localizations" : {
@@ -392,6 +735,9 @@
     },
     "Your table: %@." : {
       "comment" : "Under the strategy chart, e.g. 'Your table: 6 decks, dealer stands on soft 17, …'"
+    },
+    "Your true count" : {
+      "comment" : "Count to bet: the user's own true count"
     },
     "chapter.basic-strategy.title" : {
       "comment" : "Title from TrainingKit's chapters.json",
@@ -4393,6 +4739,66 @@
       "comment" : "Exam result title when the exam was not passed"
     },
     "Nothing was deleted. Try again later." : {},
+    "milestone.true-count-and-betting.betting" : {
+      "comment" : "Title from TrainingKit's chapters.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Betting"
+          }
+        }
+      }
+    },
+    "milestone.true-count-and-betting.count-to-bet" : {
+      "comment" : "Title from TrainingKit's chapters.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Count to bet"
+          }
+        }
+      }
+    },
+    "milestone.true-count-and-betting.decks-by-eye" : {
+      "comment" : "Title from TrainingKit's chapters.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decks by eye"
+          }
+        }
+      }
+    },
+    "milestone.true-count-and-betting.negative-counts" : {
+      "comment" : "Title from TrainingKit's chapters.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Negative counts"
+          }
+        }
+      }
+    },
+    "milestone.true-count-and-betting.true-count" : {
+      "comment" : "Title from TrainingKit's chapters.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "True count from the tray"
+          }
+        }
+      }
+    },
     "no double after split" : {
       "comment" : "A table rule"
     },
@@ -4799,6 +5205,9 @@
     "Your answer, not right" : {},
     "Your answers still count for mastery, but your level does not change." : {
       "comment" : "Practice settings: explains a fixed level"
+    },
+    "≤%@" : {
+      "comment" : "Bet ramp table: this true count or less, e.g. '≤+1'"
     }
   },
   "version" : "1.0"

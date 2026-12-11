@@ -13,7 +13,8 @@ public struct CountingSimulation: Sendable {
     /// Players at the table, each betting one unit.
     public let players: Int
 
-    public init(rules: RuleSet = .standard, system: CountingSystem = .hiLo, advisor: StrategyAdvisor, players: Int = 3) {
+    public init(rules: RuleSet = .standard, system: CountingSystem = .hiLo, advisor: StrategyAdvisor, players: Int = 3)
+    {
         precondition(players > 0, "A table needs a player")
         self.rules = rules
         self.system = system

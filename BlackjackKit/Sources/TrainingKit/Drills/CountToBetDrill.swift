@@ -23,6 +23,16 @@ public struct CountToBetDrill: Drill {
         /// The item answers of this step are recorded under.
         public var item: String { "count-to-bet:\(rawValue)" }
 
+        /// The drill that practises this step on its own.
+        public var practiceDrill: DrillKind {
+            switch self {
+            case .runningCount: .runningCount
+            case .decksRemaining: .decksRemaining
+            case .trueCount: .trueCount
+            case .bet: .betting
+            }
+        }
+
         public init?(item: String) {
             guard item.hasPrefix("count-to-bet:") else { return nil }
             self.init(rawValue: String(item.dropFirst("count-to-bet:".count)))
@@ -82,7 +92,8 @@ public struct CountToBetDrill: Drill {
     public let ramp: BetRamp
     private var generator: SeededGenerator
     private var next = Step.runningCount
-    private var round = Round(startingCount: 0, review: [], runningCount: 0, tray: TrayState(decks: 1, cardsRemaining: 52))
+    private var round = Round(
+        startingCount: 0, review: [], runningCount: 0, tray: TrayState(decks: 1, cardsRemaining: 52))
     private var userRunningCount: Double?
     private var userDecks: Double?
     private var userTrueCount: Int?

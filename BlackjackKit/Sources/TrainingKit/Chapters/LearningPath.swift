@@ -152,15 +152,7 @@ public struct ExamReview: Hashable, Sendable {
         if !categories.isEmpty { return PracticeSetup(drill: .strategyFlashcards, categories: categories) }
         if areas.contains(.finalCount) || areas.contains(.hiddenCard) { return PracticeSetup(drill: .deckCountdown) }
         for area in areas {
-            guard case .countToBet(let step, _) = area else { continue }
-            let drill: DrillKind =
-                switch step {
-                case .runningCount: .runningCount
-                case .decksRemaining: .decksRemaining
-                case .trueCount: .trueCount
-                case .bet: .betting
-                }
-            return PracticeSetup(drill: drill)
+            if case .countToBet(let step, _) = area { return PracticeSetup(drill: step.practiceDrill) }
         }
         if !areas.isEmpty { return PracticeSetup(drill: .runningCount) }
         return nil

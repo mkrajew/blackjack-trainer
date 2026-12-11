@@ -21,6 +21,12 @@ public struct DecksRemainingDrill: Drill {
         public var decksRemaining: Double
         public var cardsRemaining: Int
         public var cardsDealt: Int
+
+        public init(tray: TrayState) {
+            decksRemaining = tray.decksRemaining
+            cardsRemaining = tray.cardsRemaining
+            cardsDealt = tray.cardsDealt
+        }
     }
 
     /// D20 A1.
@@ -71,11 +77,7 @@ public struct DecksRemainingDrill: Drill {
         let tray = question.tray
         return DrillEvaluation(
             correct: answer == tray.decksRemaining,
-            feedback: Feedback(
-                decksRemaining: tray.decksRemaining,
-                cardsRemaining: tray.cardsRemaining,
-                cardsDealt: tray.cardsDealt
-            )
+            feedback: Feedback(tray: tray)
         )
     }
 }

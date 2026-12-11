@@ -3,7 +3,7 @@ import DesignSystem
 import OSLog
 import SwiftUI
 
-/// Settings sheet: game rules, counting system and haptics, resetting progress, then the design system gallery, the
+/// Settings sheet: game rules, counting system, bet ramp and haptics, resetting progress, then the design system gallery, the
 /// introduction and the version.
 struct SettingsView: View {
     @Environment(AppSettings.self) private var settings
@@ -31,6 +31,26 @@ struct SettingsView: View {
                 } footer: {
                     Text("More counting systems will come in a later version.")
                         .foregroundStyle(Palette.textSecondary)
+                }
+                Section {
+                    NavigationLink {
+                        BetRampView(ramp: $settings.betRamp)
+                    } label: {
+                        LabeledContent {
+                            Text(settings.betRamp.spreadDescription)
+                                .monospacedDigit()
+                        } label: {
+                            Text("Bet ramp", comment: "Settings row that opens the bet ramp")
+                        }
+                    }
+                } header: {
+                    Text("Betting", comment: "Settings section header")
+                } footer: {
+                    Text(
+                        "How many units to bet at each true count, for the betting drills. Units only, never money.",
+                        comment: "Settings footer under the bet ramp"
+                    )
+                    .foregroundStyle(Palette.textSecondary)
                 }
                 Section {
                     Toggle("Haptics", isOn: $settings.hapticsEnabled)

@@ -12,6 +12,10 @@ enum LiveDrill {
     case hiLoValues(DrillRunner<CardValuesDrill>, system: CountingSystem)
     case runningCount(DrillRunner<RunningCountDrill>, system: CountingSystem, decks: Int)
     case deckCountdown(DrillRunner<DeckCountdownDrill>, system: CountingSystem)
+    case decksRemaining(DrillRunner<DecksRemainingDrill>, decks: Int)
+    case trueCount(DrillRunner<TrueCountDrill>)
+    case betting(DrillRunner<BettingDrill>, ramp: BetRamp)
+    case countToBet(DrillRunner<CountToBetDrill>, system: CountingSystem, decks: Int)
 
     enum BuildError: Error {
         /// No basic strategy chart covers the user's rules.
@@ -25,6 +29,7 @@ enum LiveDrill {
         _ setup: PracticeSetup,
         rules: RuleSet,
         countingSystemID: String,
+        betRamp: BetRamp = .standard,
         progress: LearnerProgress,
         stored: AdaptiveController.State?,
         now: Date = .now
@@ -97,6 +102,25 @@ enum LiveDrill {
                     runTimeLimit: timeLimit),
                 system: system
             )
+        case .decksRemaining:
+            return .decksRemaining(
+                runner(DecksRemainingDrill(rules: rules, seed: seed), pace: .init(afterCorrect: .milliseconds(600))),
+                decks: rules.decks)
+        case .trueCount:
+            return .trueCount(
+                runner(TrueCountDrill(rules: rules, seed: seed), pace: .init(afterCorrect: .milliseconds(600))))
+        case .betting:
+            return .betting(
+                runner(BettingDrill(ramp: betRamp, seed: seed), pace: .init(afterCorrect: .milliseconds(600))),
+                ramp: betRamp)
+        case .countToBet:
+            let system = try system()
+            return .countToBet(
+                runner(
+                    CountToBetDrill(rules: rules, system: system, ramp: betRamp, seed: seed),
+                    pace: .init(afterCorrect: .milliseconds(600))),
+                system: system,
+                decks: rules.decks)
         }
     }
 }

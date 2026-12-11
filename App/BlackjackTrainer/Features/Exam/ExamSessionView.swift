@@ -84,6 +84,16 @@ struct ExamSessionView: View {
             CardValuesDrillView(runner: runner, system: system, onFinish: finish)
         case .runningCount(let runner, let system, let decks):
             RunningCountDrillView(runner: runner, system: system, decks: decks, onFinish: finish)
+        case .countToBet(let runner, let system, let decks):
+            CountToBetDrillView(
+                runner: runner, system: system, decks: decks,
+                subtitle: progressLine(runner.questionCount, runner.questionLimit), onFinish: finish)
+        case .decksRemaining(let runner, let decks):
+            DecksRemainingDrillView(runner: runner, decks: decks, onFinish: finish)
+        case .trueCount(let runner):
+            TrueCountDrillView(runner: runner, onFinish: finish)
+        case .betting(let runner, let ramp):
+            BettingDrillView(runner: runner, ramp: ramp, onFinish: finish)
         }
     }
 
@@ -104,7 +114,8 @@ struct ExamSessionView: View {
 
     private func start() {
         guard let exam = chapter.exam,
-            let drill = try? LiveDrill.exam(exam, rules: settings.rules, countingSystemID: settings.countingSystemID)
+            let drill = try? LiveDrill.exam(
+                exam, rules: settings.rules, countingSystemID: settings.countingSystemID, betRamp: settings.betRamp)
         else {
             unavailable = true
             return
@@ -150,6 +161,7 @@ extension LiveDrill {
         _ exam: Exam,
         rules: RuleSet,
         countingSystemID: String,
+        betRamp: BetRamp = .standard,
         now: Date = .now
     ) throws -> LiveDrill {
         let seed = UInt64.random(in: .min ... .max)
@@ -189,12 +201,28 @@ extension LiveDrill {
             let system = try CountingSystem.builtIn(id: countingSystemID)
             return .runningCount(
                 runner(RunningCountDrill(rules: rules, system: system, seed: seed)), system: system, decks: rules.decks)
+        case .countToBet:
+            let system = try CountingSystem.builtIn(id: countingSystemID)
+            return .countToBet(
+                runner(exam.countToBet(rules: rules, system: system, ramp: betRamp, seed: seed)),
+                system: system, decks: rules.decks)
+        case .decksRemaining:
+            return .decksRemaining(runner(DecksRemainingDrill(rules: rules, seed: seed)), decks: rules.decks)
+        case .trueCount:
+            return .trueCount(runner(TrueCountDrill(rules: rules, seed: seed)))
+        case .betting:
+            return .betting(runner(BettingDrill(ramp: betRamp, seed: seed)), ramp: betRamp)
         }
     }
 }
 
 #Preview("Chapter 1 exam") {
     ExamSessionView(chapter: try! Curriculum.builtIn().chapters[0])
+        .previewEnvironment()
+}
+
+#Preview("Chapter 3 exam") {
+    ExamSessionView(chapter: try! Curriculum.builtIn().chapters[2])
         .previewEnvironment()
 }
 
