@@ -89,6 +89,11 @@ extension Exam {
         )
     }
 
+    /// The chapter 4 exam's drill: every deviation situation at most once, at random, whatever the mastery (D21).
+    public func deviations(advisor: StrategyAdvisor, date: Date, seed: UInt64) -> DeviationsDrill {
+        DeviationsDrill(advisor: advisor, selection: .random, level: level, date: date, seed: seed)
+    }
+
     /// The chapter 2 exam's drill: one deck at the exam's level with its checks (D18 E4).
     public func deckCountdown(system: CountingSystem = .hiLo, seed: UInt64) -> DeckCountdownDrill {
         DeckCountdownDrill(system: system, level: level, checks: checks, seed: seed)

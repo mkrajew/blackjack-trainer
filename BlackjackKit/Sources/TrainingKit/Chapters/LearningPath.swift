@@ -19,10 +19,12 @@ extension Curriculum {
         chapters.first { $0.isAvailable && isUnlocked($0, progress: progress) && progress.passedExams[$0.id] == nil }
     }
 
-    /// The drill that trains a milestone: its drill for a level, strategy flashcards for mastery.
+    /// The drill that trains a milestone: its drill for a level, strategy flashcards for strategy mastery, the
+    /// deviations drill for deviation mastery.
     public static func drill(for milestone: Milestone) -> DrillKind {
         switch milestone.criterion {
         case .mastery: .strategyFlashcards
+        case .deviationMastery: .deviations
         case .level(let drill, _): drill
         }
     }
@@ -34,6 +36,7 @@ extension Curriculum {
         progress: LearnerProgress,
         lessons: LessonLibrary,
         situations: [StrategySituation],
+        deviations: [DeviationSituation] = Curriculum.standardDeviations,
         needingReview: Set<String> = []
     ) -> NextStep? {
         guard let chapter = currentChapter(progress: progress) else {
@@ -46,7 +49,7 @@ extension Curriculum {
             return .lesson(lesson)
         }
         if let milestone = chapter.milestones.first(where: {
-            !isReached($0, progress: progress, situations: situations)
+            !isReached($0, progress: progress, situations: situations, deviations: deviations)
         }) {
             return .drill(Self.drill(for: milestone), milestone: milestone)
         }
@@ -108,6 +111,8 @@ public struct ExamReview: Hashable, Sendable {
     public enum Area: Hashable, Sendable {
         /// Strategy flashcards: the hands of one category answered wrong or too late, in exam order.
         case strategy(StrategySituation.Category, missed: [StrategySituation])
+        /// Deviations: the situations of one group answered wrong or too late, in exam order.
+        case deviations(DeviationSituation.Group, missed: [DeviationSituation])
         /// Deck countdown: running count checks during the deck answered wrong or too late.
         case countChecks(missed: Int)
         /// Deck countdown: the count after the deck.
@@ -116,16 +121,26 @@ public struct ExamReview: Hashable, Sendable {
         case hiddenCard
     }
 
-    /// In the order strategy categories (chart order), count checks, final count, hidden card.
+    /// In the order strategy categories (chart order), deviation groups, count checks, final count, hidden card.
     public let areas: [Area]
 
     /// - Parameter situations: The strategy situations of the user's rules, to name the hands missed.
-    public init(result: ExamResult, situations: [StrategySituation]) {
+    public init(
+        result: ExamResult,
+        situations: [StrategySituation],
+        deviations: [DeviationSituation] = Curriculum.standardDeviations
+    ) {
         let byID = Dictionary(situations.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         let missed = result.mistakes.compactMap { byID[$0] }
         var areas: [Area] = StrategySituation.Category.allCases.compactMap { category in
             let hands = missed.filter { $0.category == category }
             return hands.isEmpty ? nil : .strategy(category, missed: hands)
+        }
+        let deviationsByID = Dictionary(deviations.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        let missedDeviations = result.mistakes.compactMap { deviationsByID[$0] }
+        areas += DeviationSituation.Group.allCases.compactMap { group in
+            let missed = missedDeviations.filter { $0.group == group }
+            return missed.isEmpty ? nil : .deviations(group, missed: missed)
         }
         let checks = result.mistakes.count { $0 == DeckCountdownDrill.checkItem }
         if checks > 0 { areas.append(.countChecks(missed: checks)) }
@@ -134,7 +149,8 @@ public struct ExamReview: Hashable, Sendable {
         self.areas = areas
     }
 
-    /// The practice session that works on the areas: flashcards of the missed categories, the deck countdown for
+    /// The practice session that works on the areas: flashcards of the missed categories, the deviations drill
+    /// (where missed items come back first), the deck countdown for
     /// the end of the deck, or the running count for checks alone; `nil` with nothing to improve.
     public var practice: PracticeSetup? {
         let categories = Set(
@@ -142,6 +158,9 @@ public struct ExamReview: Hashable, Sendable {
                 if case .strategy(let category, _) = area { category } else { nil }
             })
         if !categories.isEmpty { return PracticeSetup(drill: .strategyFlashcards, categories: categories) }
+        if areas.contains(where: { if case .deviations = $0 { true } else { false } }) {
+            return PracticeSetup(drill: .deviations)
+        }
         if areas.contains(.finalCount) || areas.contains(.hiddenCard) { return PracticeSetup(drill: .deckCountdown) }
         if !areas.isEmpty { return PracticeSetup(drill: .runningCount) }
         return nil

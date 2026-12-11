@@ -56,41 +56,12 @@ struct StrategyFlashcardsDrillView: View {
     }
 
     private var table: some View {
-        VStack(spacing: Spacing.s) {
-            BoardZoneLabel(Text("Dealer", comment: "Board zone label above the dealer's cards"))
-            HStack(spacing: 10) {
-                if let question {
-                    PlayingCardView(question.dealerUpCard, width: PlayingCardView.Width.dealer)
-                        .dealt(order: 0, reduceMotion: reduceMotion)
-                        .id("dealer-\(runner.questionCount)")
-                    PlayingCardBack(width: PlayingCardView.Width.dealer)
-                        .dealt(order: 1, reduceMotion: reduceMotion)
-                        .id("hole-\(runner.questionCount)")
-                }
-            }
-            .frame(height: PlayingCardView.Width.dealer * 1.4)
-            Spacer(minLength: Spacing.l)
-            HStack(spacing: 10) {
-                if let question {
-                    ForEach(Array(question.cards.enumerated()), id: \.offset) { order, card in
-                        PlayingCardView(card)
-                            .dealt(order: order + 2, reduceMotion: reduceMotion)
-                            .id("player-\(runner.questionCount)-\(order)")
-                    }
-                }
-            }
-            .frame(height: PlayingCardView.Width.player * 1.4)
-            if let question, question.showsTotal {
-                Text(question.hand.totalTitle)
-                    .textRole(.rowTitle)
-                    .foregroundStyle(Palette.onBoard)
-            }
-            BoardZoneLabel(Text("You", comment: "Board zone label under the player's cards"))
-        }
-        .padding(.top, Spacing.xl)
-        .padding(.bottom, Spacing.l)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .animation(Motion.animation(Motion.deal, reduceMotion: reduceMotion), value: runner.questionCount)
+        FlashcardTable(
+            dealerUpCard: question?.dealerUpCard,
+            cards: question?.cards ?? [],
+            total: question.flatMap { $0.showsTotal ? $0.hand.totalTitle : nil },
+            questionNumber: runner.questionCount
+        )
     }
 
     // MARK: Feedback
@@ -113,27 +84,13 @@ struct StrategyFlashcardsDrillView: View {
     private func feedback(_ answered: Runner.Answered) -> some View {
         if let feedback = answered.result.feedback {
             let question = answered.prompt.question
-            HStack(alignment: .top, spacing: Spacing.s) {
-                VerdictIcon(correct: false)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(
-                        "The right play is \(feedback.action.title)",
-                        comment: "Feedback panel title, e.g. 'The right play is Double'"
-                    )
-                    .textRole(.rowTitle)
-                    .foregroundStyle(Palette.textPrimary)
-                    Group {
-                        if let chosen = answered.answer {
-                            Text("You chose \(chosen.title)", comment: "Feedback panel, e.g. 'You chose Stand'")
-                        } else {
-                            Text("Time's up", comment: "Feedback when no answer came in time")
-                        }
-                    }
-                    .textRole(.secondary)
-                    .foregroundStyle(Palette.textSecondary)
-                }
-            }
-            .accessibilityElement(children: .combine)
+            WrongAnswerHeader(
+                title: Text(
+                    "The right play is \(feedback.action.title)",
+                    comment: "Feedback panel title, e.g. 'The right play is Double'"),
+                chosen: answered.answer.map {
+                    Text("You chose \($0.title)", comment: "Feedback panel, e.g. 'You chose Stand'")
+                })
             let fragment = StrategyChartFragmentView(
                 StrategyChartFragment(chart: chart, row: feedback.row, dealer: question.dealerUpCard.rank))
             fragment
@@ -160,17 +117,6 @@ struct StrategyFlashcardsDrillView: View {
                 detail: .plays(you: answered.answer, right: feedback.action)
             )
         }
-    }
-}
-
-extension View {
-    /// A card dealt into a hand as the `order`-th card: the deal transition, delayed by the deal stagger.
-    func dealt(order: Int, reduceMotion: Bool) -> some View {
-        transition(.deal(reduceMotion: reduceMotion))
-            .transaction { transaction in
-                guard transaction.animation != nil, !reduceMotion else { return }
-                transaction.animation = Motion.deal.delay(Motion.dealStagger * Double(order))
-            }
     }
 }
 

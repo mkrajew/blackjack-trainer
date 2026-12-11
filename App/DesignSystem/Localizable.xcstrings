@@ -88,6 +88,9 @@
     "Nine" : {
       "comment" : "Card rank for VoiceOver"
     },
+    "No insurance" : {
+      "comment" : "Answer button: decline the insurance bet"
+    },
     "Not practised" : {
       "comment" : "Strategy heatmap legend: a hand never asked in the flashcards"
     },
@@ -127,6 +130,9 @@
     "Surrender" : {
       "comment" : "Answer button: give up the hand and half the bet"
     },
+    "Take insurance" : {
+      "comment" : "Answer button: accept the insurance bet"
+    },
     "Ten" : {
       "comment" : "Card rank for VoiceOver"
     },
@@ -136,6 +142,8 @@
     "Time left" : {
       "comment" : "VoiceOver label of the answer timer bar"
     },
+    "Turn face down" : {},
+    "Turn face up" : {},
     "Two" : {
       "comment" : "Card rank for VoiceOver"
     },

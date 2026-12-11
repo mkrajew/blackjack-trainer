@@ -341,6 +341,161 @@
           ]
         }
       ]
+    },
+    {
+      "id": "deviations",
+      "chapter": "deviations",
+      "title": "lesson.deviations.title",
+      "cards": [
+        {
+          "id": "why",
+          "title": "lesson.deviations.why.title",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "lesson.deviations.why.text1"
+            },
+            {
+              "type": "text",
+              "text": "lesson.deviations.why.text2"
+            }
+          ]
+        },
+        {
+          "id": "index",
+          "title": "lesson.deviations.index.title",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "lesson.deviations.index.text1"
+            },
+            {
+              "type": "image",
+              "image": "cards",
+              "cards": [
+                "7h",
+                "4c",
+                "5d"
+              ],
+              "total": true,
+              "caption": "lesson.deviations.index.caption1"
+            }
+          ]
+        },
+        {
+          "id": "insurance",
+          "title": "lesson.deviations.insurance.title",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "lesson.deviations.insurance.text1"
+            },
+            {
+              "type": "text",
+              "text": "lesson.deviations.insurance.text2"
+            },
+            {
+              "type": "question",
+              "prompt": "lesson.deviations.insurance.question",
+              "options": [
+                "lesson.deviations.insurance.option1",
+                "lesson.deviations.insurance.option2"
+              ],
+              "answer": 1,
+              "explanation": "lesson.deviations.insurance.explanation"
+            }
+          ]
+        },
+        {
+          "id": "border",
+          "title": "lesson.deviations.border.title",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "lesson.deviations.border.text1"
+            },
+            {
+              "type": "image",
+              "image": "cards",
+              "cards": [
+                "7h",
+                "5c"
+              ],
+              "total": true,
+              "caption": "lesson.deviations.border.caption1"
+            },
+            {
+              "type": "question",
+              "prompt": "lesson.deviations.border.question",
+              "options": [
+                "lesson.deviations.border.option1",
+                "lesson.deviations.border.option2"
+              ],
+              "answer": 0,
+              "explanation": "lesson.deviations.border.explanation"
+            }
+          ]
+        },
+        {
+          "id": "negative",
+          "title": "lesson.deviations.negative.title",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "lesson.deviations.negative.text1"
+            },
+            {
+              "type": "image",
+              "image": "cards",
+              "cards": [
+                "8s",
+                "5h"
+              ],
+              "total": true,
+              "caption": "lesson.deviations.negative.caption1"
+            },
+            {
+              "type": "question",
+              "prompt": "lesson.deviations.negative.question",
+              "options": [
+                "lesson.deviations.negative.option1",
+                "lesson.deviations.negative.option2"
+              ],
+              "answer": 1,
+              "explanation": "lesson.deviations.negative.explanation"
+            }
+          ]
+        },
+        {
+          "id": "surrender",
+          "title": "lesson.deviations.surrender.title",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "lesson.deviations.surrender.text1"
+            },
+            {
+              "type": "text",
+              "text": "lesson.deviations.surrender.text2"
+            }
+          ]
+        },
+        {
+          "id": "summary",
+          "title": "lesson.deviations.summary.title",
+          "blocks": [
+            {
+              "type": "summary",
+              "points": [
+                "lesson.deviations.summary.point1",
+                "lesson.deviations.summary.point2",
+                "lesson.deviations.summary.point3",
+                "lesson.deviations.summary.point4"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

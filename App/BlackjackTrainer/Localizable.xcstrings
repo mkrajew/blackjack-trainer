@@ -12,6 +12,17 @@
         }
       }
     },
+    "%@ against %@ at TC %@" : {
+      "comment" : "A deviation mistake in the summary, e.g. 'Hard 16 against 10 at TC +1'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ against %2$@ at TC %3$@"
+          }
+        }
+      }
+    },
     "%@ count %@" : {
       "comment" : "Counting legend part, e.g. '2–6 count +1'",
       "localizations" : {
@@ -134,7 +145,7 @@
       }
     },
     "%@: %lld missed" : {
-      "comment" : "Exam result: mistakes in one flashcard category, e.g. 'Soft hands: 2 missed'",
+      "comment" : "Exam result: mistakes in one deviation group, e.g. 'Key plays: 2 missed'\nExam result: mistakes in one flashcard category, e.g. 'Soft hands: 2 missed'",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -160,6 +171,9 @@
     },
     "%lld hands from the whole chart" : {
       "comment" : "Exam condition, e.g. '50 hands from the whole chart'"
+    },
+    "%lld hands with a true count" : {
+      "comment" : "Exam condition, e.g. '40 hands with a true count'"
     },
     "%lld of %lld cards" : {
       "comment" : "Session summary under the accuracy",
@@ -256,6 +270,9 @@
     "A hand against the dealer's card: pick the basic strategy play." : {
       "comment" : "Drill description"
     },
+    "A hand and a true count: stick to basic strategy or deviate." : {
+      "comment" : "Drill description"
+    },
     "About" : {},
     "Accuracy" : {
       "comment" : "Session summary: label under the accuracy numeral\nStats chart axis\nStats tab stat: share of right answers\nStats tab: title of the accuracy chart"
@@ -273,6 +290,39 @@
     "As you master them" : {
       "comment" : "Flashcard setting: categories join one by one"
     },
+    "At TC %@ don't take insurance. You take it only at TC ≥ %@." : {
+      "comment" : "Deviation feedback; both arguments are true counts",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "At TC %1$@ don't take insurance. You take it only at TC ≥ %2$@."
+          }
+        }
+      }
+    },
+    "At TC %@ follow basic strategy: %@. You %@ only at TC < %@." : {
+      "comment" : "Deviation feedback, e.g. 'At TC +1 follow basic strategy: Stand. You Hit only at TC < 0.'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "At TC %1$@ follow basic strategy: %2$@. You %3$@ only at TC < %4$@."
+          }
+        }
+      }
+    },
+    "At TC %@ follow basic strategy: %@. You %@ only at TC ≥ %@." : {
+      "comment" : "Deviation feedback, e.g. 'At TC −1 follow basic strategy: Hit. You Stand only at TC ≥ 0.'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "At TC %1$@ follow basic strategy: %2$@. You %3$@ only at TC ≥ %4$@."
+          }
+        }
+      }
+    },
     "Average answer" : {
       "comment" : "Session summary stat: average answer time"
     },
@@ -284,6 +334,31 @@
     },
     "Basic strategy is the best move for every hand against every dealer card: hit, stand, double, split or surrender." : {
       "comment" : "Onboarding text: basic strategy"
+    },
+    "Basic strategy never takes insurance, but at TC ≥ %@ you take it." : {
+      "comment" : "Deviation feedback; the argument is a true count, e.g. '+3'"
+    },
+    "Basic strategy says %@, but at TC < %@ you %@." : {
+      "comment" : "Deviation feedback, e.g. 'Basic strategy says Stand, but at TC < 0 you Hit.'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Basic strategy says %1$@, but at TC < %2$@ you %3$@."
+          }
+        }
+      }
+    },
+    "Basic strategy says %@, but at TC ≥ %@ you %@." : {
+      "comment" : "Deviation feedback, e.g. 'Basic strategy says Hit, but at TC ≥ 0 you Stand.'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Basic strategy says %1$@, but at TC ≥ %2$@ you %3$@."
+          }
+        }
+      }
     },
     "Best streak" : {
       "comment" : "Session summary stat: most right answers in a row"
@@ -360,13 +435,42 @@
     "Chapter exam" : {
       "comment" : "Exam board subtitle"
     },
+    "Deviations" : {
+      "comment" : "Drill name: plays that change with the count"
+    },
+    "Deviations need a table with four to eight decks where the dealer stands on soft 17. Change the rules in Settings." : {},
+    "Don't take insurance" : {
+      "comment" : "Feedback panel title"
+    },
+    "Doubles and twelves" : {
+      "comment" : "Deviation group"
+    },
+    "Fab 4 surrenders" : {
+      "comment" : "Deviation group"
+    },
     "Glossary" : {},
     "Hard" : {
       "comment" : "Strategy chart tab: hard hands"
     },
+    "Insurance" : {
+      "comment" : "The insurance decision, in a list of mistakes"
+    },
+    "Insurance at TC %@" : {
+      "comment" : "A deviation mistake in the summary"
+    },
+    "Key plays" : {
+      "comment" : "Deviation group"
+    },
     "Lessons you finish appear here, ready to read again." : {},
+    "More of the Illustrious 18" : {
+      "comment" : "Deviation group"
+    },
     "No basic strategy chart covers your table rules yet. Change them in Settings." : {},
     "No chart for these rules" : {},
+    "No deviations for these rules" : {},
+    "No insurance" : {
+      "comment" : "Deviations answer"
+    },
     "Reference" : {
       "comment" : "Library section with the strategy chart and the glossary"
     },
@@ -374,6 +478,21 @@
       "comment" : "Strategy chart tab: soft hands"
     },
     "Strategy chart" : {},
+    "Take insurance" : {
+      "comment" : "Deviations answer"
+    },
+    "Take the insurance" : {
+      "comment" : "Feedback panel title"
+    },
+    "True count" : {
+      "comment" : "Board badge label in the deviations drill"
+    },
+    "You declined insurance" : {
+      "comment" : "Feedback panel"
+    },
+    "You took insurance" : {
+      "comment" : "Feedback panel"
+    },
     "Your hand" : {},
     "Your hand on the left, the dealer's card on top. Tap a cell to see why." : {},
     "Your table doesn't allow %@ here, so %@ instead." : {
@@ -1372,6 +1491,402 @@
     "Learning path not available" : {},
     "late surrender" : {
       "comment" : "A table rule"
+    },
+    "lesson.deviations.border.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "12 against a 3: basic strategy hits. From a true count of +2 you stand."
+          }
+        }
+      }
+    },
+    "lesson.deviations.border.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+1 is below the index of +2, so basic strategy applies: hit."
+          }
+        }
+      }
+    },
+    "lesson.deviations.border.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hit"
+          }
+        }
+      }
+    },
+    "lesson.deviations.border.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stand"
+          }
+        }
+      }
+    },
+    "lesson.deviations.border.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have 12 against a 3 and the true count is +1. What do you do?"
+          }
+        }
+      }
+    },
+    "lesson.deviations.border.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A deviation is only half the rule. Below the index you still play basic strategy."
+          }
+        }
+      }
+    },
+    "lesson.deviations.border.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Know both sides"
+          }
+        }
+      }
+    },
+    "lesson.deviations.index.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "16 against a 10: stand at a true count of 0 or higher, hit below 0."
+          }
+        }
+      }
+    },
+    "lesson.deviations.index.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The index is the true count where the play changes. At the index or higher you make one play, below it the other."
+          }
+        }
+      }
+    },
+    "lesson.deviations.index.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every deviation has a number"
+          }
+        }
+      }
+    },
+    "lesson.deviations.insurance.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not yet: the index is +3."
+          }
+        }
+      }
+    },
+    "lesson.deviations.insurance.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yes"
+          }
+        }
+      }
+    },
+    "lesson.deviations.insurance.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No"
+          }
+        }
+      }
+    },
+    "lesson.deviations.insurance.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer shows an ace and the true count is +2. Do you take insurance?"
+          }
+        }
+      }
+    },
+    "lesson.deviations.insurance.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insurance pays 2 to 1 on the dealer having a ten under the ace. With enough tens left, that bet turns good."
+          }
+        }
+      }
+    },
+    "lesson.deviations.insurance.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take insurance at a true count of +3 or higher. Otherwise decline it."
+          }
+        }
+      }
+    },
+    "lesson.deviations.insurance.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insurance is worth the most"
+          }
+        }
+      }
+    },
+    "lesson.deviations.negative.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "13 against a 2: basic strategy stands. Below a true count of −1 you hit."
+          }
+        }
+      }
+    },
+    "lesson.deviations.negative.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At the index counts as reached: you hit only below −1."
+          }
+        }
+      }
+    },
+    "lesson.deviations.negative.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hit"
+          }
+        }
+      }
+    },
+    "lesson.deviations.negative.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stand"
+          }
+        }
+      }
+    },
+    "lesson.deviations.negative.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have 13 against a 2 and the true count is exactly −1. What do you do?"
+          }
+        }
+      }
+    },
+    "lesson.deviations.negative.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some indexes are negative. When many small cards are left, a hand you would normally stand on is safe to hit."
+          }
+        }
+      }
+    },
+    "lesson.deviations.negative.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Low counts matter too"
+          }
+        }
+      }
+    },
+    "lesson.deviations.summary.point1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deviations use the true count, not the running count."
+          }
+        }
+      }
+    },
+    "lesson.deviations.summary.point2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At the index or higher: one play. Below it: the other."
+          }
+        }
+      }
+    },
+    "lesson.deviations.summary.point3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insurance from +3. Stand 16 against a 10 from 0, 15 against a 10 from +4."
+          }
+        }
+      }
+    },
+    "lesson.deviations.summary.point4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Illustrious 18 and the Fab 4 are the deviations worth learning. Learn the most valuable first."
+          }
+        }
+      }
+    },
+    "lesson.deviations.summary.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheat sheet"
+          }
+        }
+      }
+    },
+    "lesson.deviations.surrender.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Four more deviations, the Fab 4, say when to give up a hand. For example, surrender 14 against a 10 from a true count of +3."
+          }
+        }
+      }
+    },
+    "lesson.deviations.surrender.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surrender needs your first two cards. With three or more, play the stand or hit deviation instead."
+          }
+        }
+      }
+    },
+    "lesson.deviations.surrender.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surrender has indexes as well"
+          }
+        }
+      }
+    },
+    "lesson.deviations.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When the count changes the play"
+          }
+        }
+      }
+    },
+    "lesson.deviations.why.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basic strategy is the best play when you know nothing about the cards left. Once you count, you do know something: a high true count means more tens and aces are coming."
+          }
+        }
+      }
+    },
+    "lesson.deviations.why.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For some hands that is enough to change the best play. Such a change is called a deviation."
+          }
+        }
+      }
+    },
+    "lesson.deviations.why.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Same hand, different shoe"
+          }
+        }
+      }
     },
     "lesson.hi-lo-values.balance.text1" : {
       "extractionState" : "manual",
@@ -3514,6 +4029,66 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Surrender"
+          }
+        }
+      }
+    },
+    "milestone.deviations.doubles-and-twelves" : {
+      "comment" : "Title from TrainingKit's chapters.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doubles and twelves"
+          }
+        }
+      }
+    },
+    "milestone.deviations.key-plays" : {
+      "comment" : "Title from TrainingKit's chapters.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Key plays"
+          }
+        }
+      }
+    },
+    "milestone.deviations.remaining" : {
+      "comment" : "Title from TrainingKit's chapters.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The rest of the Illustrious 18"
+          }
+        }
+      }
+    },
+    "milestone.deviations.speed" : {
+      "comment" : "Title from TrainingKit's chapters.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5 seconds a hand"
+          }
+        }
+      }
+    },
+    "milestone.deviations.surrender" : {
+      "comment" : "Title from TrainingKit's chapters.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fab 4 surrenders"
           }
         }
       }

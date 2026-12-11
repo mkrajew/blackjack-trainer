@@ -8,6 +8,7 @@ extension Curriculum {
     public static func milestone(_ milestone: Milestone, concerns drill: DrillKind) -> Bool {
         switch milestone.criterion {
         case .mastery: drill == .strategyFlashcards
+        case .deviationMastery: drill == .deviations
         case .level(let kind, _): kind == drill
         }
     }
@@ -17,9 +18,14 @@ extension Curriculum {
     public func share(
         of milestone: Milestone,
         progress: LearnerProgress,
-        situations: [StrategySituation]
+        situations: [StrategySituation],
+        deviations: [DeviationSituation] = Curriculum.standardDeviations
     ) -> Double {
         switch milestone.criterion {
+        case .deviationMastery(let group, let share):
+            let ids = deviations.filter { $0.group == group }.map(\.id)
+            guard share > 0, !ids.isEmpty else { return 1 }
+            return min(progress.mastery.masteredShare(of: ids) / share, 1)
         case .mastery(let category, let share):
             let ids = situations.filter { $0.category == category }.map(\.id)
             guard share > 0 else { return 1 }
@@ -35,10 +41,12 @@ extension Curriculum {
     public func nextMilestone(
         for drill: DrillKind,
         progress: LearnerProgress,
-        situations: [StrategySituation]
+        situations: [StrategySituation],
+        deviations: [DeviationSituation] = Curriculum.standardDeviations
     ) -> Milestone? {
         chapter(of: drill)?.milestones.first {
-            Self.milestone($0, concerns: drill) && !isReached($0, progress: progress, situations: situations)
+            Self.milestone($0, concerns: drill)
+                && !isReached($0, progress: progress, situations: situations, deviations: deviations)
         }
     }
 

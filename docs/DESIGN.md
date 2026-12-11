@@ -239,6 +239,8 @@ A fixed panel under the board on `background`, separated by a `separator` hairli
 - **Correct:** the tapped button fills with `success` (label `onSuccess`), the board shows a 5 pt `success` inner frame that fades out over 0.7 s, and the next hand deals in.
 - **Wrong:** the tapped button gets a 3 pt inner `error` ring, the correct button a 3 pt inner `success` ring, the others drop to 40 % opacity. The feedback panel rises above the pad.
 
+**Deviations drill:** the same table with a "True count +3" capsule (1 pt `onBoardSecondary` outline) between the dealer's and the player's cards. For a hand of three cards, Double, Split and Surrender are dimmed to 40 % and disabled. An insurance question replaces the pad with two 60 pt buttons, **Take insurance** and **No insurance**. Its feedback panel has the same header and a one-line rule ("Basic strategy says Hit, but at TC ≥ 0 you Stand.") instead of the chart.
+
 ### Feedback panel
 
 A rounded panel (sheet material) above the answer pad, over a black 28 % scrim on the board.

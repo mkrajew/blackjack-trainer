@@ -38,6 +38,7 @@ struct SessionReport {
         progress: LearnerProgress,
         progressBefore: LearnerProgress? = nil,
         situations: [StrategySituation],
+        deviations: [DeviationSituation] = Curriculum.standardDeviations,
         curriculum: Curriculum? = try? Curriculum.builtIn()
     ) {
         self.setup = setup
@@ -54,17 +55,20 @@ struct SessionReport {
             difficulty = .same(summary.endLevel)
         }
         if let curriculum,
-            let next = curriculum.nextMilestone(for: setup.drill, progress: progress, situations: situations)
+            let next = curriculum.nextMilestone(
+                for: setup.drill, progress: progress, situations: situations, deviations: deviations)
         {
             milestone = MilestoneProgress(
                 title: next.localizedTitle,
-                share: curriculum.share(of: next, progress: progress, situations: situations))
+                share: curriculum.share(
+                    of: next, progress: progress, situations: situations, deviations: deviations))
         } else {
             milestone = nil
         }
         if let curriculum, let progressBefore,
-            let before = curriculum.nextMilestone(for: setup.drill, progress: progressBefore, situations: situations),
-            curriculum.isReached(before, progress: progress, situations: situations)
+            let before = curriculum.nextMilestone(
+                for: setup.drill, progress: progressBefore, situations: situations, deviations: deviations),
+            curriculum.isReached(before, progress: progress, situations: situations, deviations: deviations)
         {
             completedMilestone = before.localizedTitle
         }
@@ -191,7 +195,8 @@ struct SessionSummaryView: View {
 
     private var itemsLabel: String {
         switch report.kind {
-        case .strategyFlashcards: String(localized: "Hands", comment: "Session summary stat: hands seen")
+        case .strategyFlashcards, .deviations:
+            String(localized: "Hands", comment: "Session summary stat: hands seen")
         case .hiLoValues, .runningCount, .deckCountdown:
             String(localized: "Cards seen", comment: "Session summary stat: cards seen")
         case .rulesQuiz: String(localized: "Questions", comment: "Session summary stat: questions answered")
@@ -297,7 +302,9 @@ struct SessionSummaryView: View {
                 }
             }
             Button(action: onPracticeAgain) {
-                if report.kind == .strategyFlashcards && !report.outcome.mistakes.isEmpty {
+                if (report.kind == .strategyFlashcards || report.kind == .deviations)
+                    && !report.outcome.mistakes.isEmpty
+                {
                     Text("Practice these mistakes", comment: "Starts another session; missed hands come back first")
                 } else {
                     Text("Practice again", comment: "Starts another session of the same drill")
