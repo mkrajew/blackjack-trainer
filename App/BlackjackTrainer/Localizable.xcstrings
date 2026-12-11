@@ -219,7 +219,7 @@
       }
     },
     "%@: %lld missed" : {
-      "comment" : "Exam result: mistakes in one deviation group, e.g. 'Key plays: 2 missed'\nExam result: mistakes in one flashcard category, e.g. 'Soft hands: 2 missed'",
+      "comment" : "Exam result: mistakes in one deviation group, e.g. 'Key plays: 2 missed'\nExam result: mistakes in one flashcard category, e.g. 'Soft hands: 2 missed'\nExam result: mistakes in one step of count to bet, e.g. 'True count: 2 missed'",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -453,7 +453,7 @@
       "comment" : "Practice setting: the level follows the user's answers"
     },
     "Add %@" : {
-      "comment" : "VoiceOver label of a button that adds a card of this rank to a hand"
+      "comment" : "VoiceOver: a chip button, e.g. 'Add 5 units'"
     },
     "After each round: running count, decks remaining, true count and bet" : {
       "comment" : "Exam condition of the chapter 3 exam"
@@ -940,7 +940,9 @@
     "Clean session. Nothing to review." : {
       "comment" : "Session summary without mistakes"
     },
-    "Clear" : {},
+    "Clear" : {
+      "comment" : "Chip picker: remove the bet"
+    },
     "Close" : {},
     "Collapsed" : {
       "comment" : "VoiceOver value of a collapsed chapter"
@@ -5444,7 +5446,9 @@
     "Paused" : {
       "comment" : "Drill board while paused"
     },
-    "Penetration" : {},
+    "Penetration" : {
+      "comment" : "Penetration demo slider"
+    },
     "Penetration is how much of the shoe is dealt before it is shuffled." : {},
     "Pick another counting system in Settings." : {},
     "Pick at least one kind of hand." : {
@@ -5537,7 +5541,7 @@
       "comment" : "Drill name"
     },
     "Running count" : {
-      "comment" : "Drill name"
+      "comment" : "Board label in the chapter 3 drills\nCount to bet step\nDrill name"
     },
     "Running count checks: %lld off" : {
       "comment" : "Exam result: wrong count checks during the deck, e.g. 'Running count checks: 1 off'"
@@ -5752,7 +5756,7 @@
       "comment" : "Rules quiz: the player doubled this hand"
     },
     "You said %@" : {
-      "comment" : "Card values feedback, e.g. 'You said +1'\nCount check: the user's wrong count, e.g. 'You said +1'"
+      "comment" : "Card values feedback, e.g. 'You said +1'\nCount check: the user's wrong count, e.g. 'You said +1'\nCount feedback, e.g. 'You said +3'\nDecks feedback, e.g. 'You said 3 decks'"
     },
     "You said %@, right: %@" : {
       "comment" : "Session summary: a wrong answer in words",
