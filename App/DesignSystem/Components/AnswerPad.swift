@@ -50,14 +50,17 @@ public struct AnswerPad: View {
     }
 
     let feedback: Feedback
+    let unavailable: Set<Answer>
     let onAnswer: (Answer) -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.displayScale) private var displayScale
 
-    /// Buttons stop responding while feedback is shown.
-    public init(feedback: Feedback = .none, onAnswer: @escaping (Answer) -> Void) {
+    /// Buttons stop responding while feedback is shown. `unavailable` answers are greyed out: the table does not
+    /// allow them for this hand.
+    public init(feedback: Feedback = .none, unavailable: Set<Answer> = [], onAnswer: @escaping (Answer) -> Void) {
         self.feedback = feedback
+        self.unavailable = unavailable
         self.onAnswer = onAnswer
     }
 
@@ -81,13 +84,7 @@ public struct AnswerPad: View {
                 }
             }
         }
-        .padding(Spacing.s)
-        .background(Palette.background, ignoresSafeAreaEdges: .bottom)
-        .overlay(alignment: .top) {
-            Rectangle()
-                .fill(Palette.separator)
-                .frame(height: 1 / displayScale)
-        }
+        .answerPanel(displayScale: displayScale)
         .disabled(feedback != .none)
         .animation(Motion.standard, value: feedback)
     }
@@ -99,11 +96,13 @@ public struct AnswerPad: View {
             AnswerLabel(answer: answer, isLarge: isLarge)
         }
         .buttonStyle(AnswerButtonStyle(state: state(of: answer), minHeight: isLarge ? 60 : 54))
-        .accessibilityValue(accessibilityValue(of: answer))
+        .accessibilityValue(spokenValue(of: state(of: answer)))
+        .disabled(unavailable.contains(answer))
     }
 
     private func state(of answer: Answer) -> AnswerButtonStyle.State {
-        switch feedback {
+        if unavailable.contains(answer) { return .dimmed }
+        return switch feedback {
         case .none: .idle
         case .correct(let chosen): chosen == answer ? .correctFilled : .idle
         case .wrong(let chosen, let correct):
@@ -116,23 +115,102 @@ public struct AnswerPad: View {
             }
         }
     }
+}
 
-    private func accessibilityValue(of answer: Answer) -> Text {
-        switch state(of: answer) {
-        case .correctFilled:
-            Text(
-                "Correct", bundle: #bundle,
-                comment: "VoiceOver value of the tapped answer button when the answer was right")
-        case .wrongRing:
-            Text(
-                "Wrong", bundle: #bundle,
-                comment: "VoiceOver value of the tapped answer button when the answer was wrong")
-        case .correctRing:
-            Text(
-                "Correct answer", bundle: #bundle,
-                comment: "VoiceOver value of the answer button with the right play, after a wrong answer")
-        case .idle, .dimmed: Text(verbatim: "")
+/// The two answers to an insurance offer, in the place of the answer pad and styled like it.
+public struct InsurancePad: View {
+    public nonisolated enum Feedback: Hashable, Sendable {
+        case none
+        /// The answer was right; `true` means taking insurance.
+        case correct(Bool)
+        /// The answer was wrong, or the time ran out; `correct` is the right one.
+        case wrong(timedOut: Bool, correct: Bool)
+    }
+
+    let feedback: Feedback
+    let onAnswer: (Bool) -> Void
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.displayScale) private var displayScale
+
+    public init(feedback: Feedback = .none, onAnswer: @escaping (Bool) -> Void) {
+        self.feedback = feedback
+        self.onAnswer = onAnswer
+    }
+
+    public var body: some View {
+        let layout =
+            dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: Spacing.xs)) : AnyLayout(HStackLayout(spacing: Spacing.xs))
+        layout {
+            button(takes: true)
+            button(takes: false)
         }
+        .answerPanel(displayScale: displayScale)
+        .disabled(feedback != .none)
+        .animation(Motion.standard, value: feedback)
+    }
+
+    private func button(takes: Bool) -> some View {
+        Button {
+            onAnswer(takes)
+        } label: {
+            Group {
+                if takes {
+                    Text("Take insurance", bundle: #bundle, comment: "Answer button: accept the insurance bet")
+                } else {
+                    Text("No insurance", bundle: #bundle, comment: "Answer button: decline the insurance bet")
+                }
+            }
+            .font(.headline)
+            .multilineTextAlignment(.center)
+        }
+        .buttonStyle(AnswerButtonStyle(state: state(takes: takes), minHeight: 60))
+        .accessibilityValue(spokenValue(of: state(takes: takes)))
+    }
+
+    private func state(takes: Bool) -> AnswerButtonStyle.State {
+        switch feedback {
+        case .none: .idle
+        case .correct(let right): takes == right ? .correctFilled : .idle
+        case .wrong(let timedOut, let right):
+            if takes == right {
+                .correctRing
+            } else {
+                timedOut ? .dimmed : .wrongRing
+            }
+        }
+    }
+}
+
+extension View {
+    /// The fixed panel under the board that holds the answer buttons.
+    fileprivate func answerPanel(displayScale: CGFloat) -> some View {
+        padding(Spacing.s)
+            .background(Palette.background, ignoresSafeAreaEdges: .bottom)
+            .overlay(alignment: .top) {
+                Rectangle()
+                    .fill(Palette.separator)
+                    .frame(height: 1 / displayScale)
+            }
+    }
+}
+
+private func spokenValue(of state: AnswerButtonStyle.State) -> Text {
+    switch state {
+    case .correctFilled:
+        Text(
+            "Correct", bundle: #bundle,
+            comment: "VoiceOver value of the tapped answer button when the answer was right")
+    case .wrongRing:
+        Text(
+            "Wrong", bundle: #bundle,
+            comment: "VoiceOver value of the tapped answer button when the answer was wrong")
+    case .correctRing:
+        Text(
+            "Correct answer", bundle: #bundle,
+            comment: "VoiceOver value of the answer button with the right play, after a wrong answer")
+    case .idle, .dimmed: Text(verbatim: "")
     }
 }
 
@@ -162,7 +240,7 @@ private struct AnswerLabel: View {
 }
 
 private struct AnswerButtonStyle: ButtonStyle {
-    enum State {
+    nonisolated enum State {
         case idle, correctFilled, wrongRing, correctRing, dimmed
     }
 
@@ -224,4 +302,20 @@ private struct AnswerButtonStyle: ButtonStyle {
     }
     .boardBackground()
     .dynamicTypeSize(.accessibility3)
+}
+
+#Preview("Three-card hand") {
+    VStack(spacing: 0) {
+        Spacer()
+        AnswerPad(unavailable: [.double, .split, .surrender]) { _ in }
+    }
+    .boardBackground()
+}
+
+#Preview("Insurance, wrong") {
+    VStack(spacing: 0) {
+        Spacer()
+        InsurancePad(feedback: .wrong(timedOut: false, correct: true)) { _ in }
+    }
+    .boardBackground()
 }

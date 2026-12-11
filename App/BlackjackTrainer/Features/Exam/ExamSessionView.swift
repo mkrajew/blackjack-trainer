@@ -78,6 +78,10 @@ struct ExamSessionView: View {
                 runner: runner, system: system,
                 subtitle: String(localized: "Chapter exam", comment: "Exam board subtitle"),
                 onFinish: finish)
+        case .deviations(let runner):
+            DeviationsDrillView(
+                runner: runner, subtitle: progressLine(runner.questionCount, runner.questionLimit),
+                onFinish: finish)
         case .rulesQuiz(let runner):
             RulesQuizDrillView(runner: runner, onFinish: finish)
         case .hiLoValues(let runner, let system):
@@ -135,7 +139,10 @@ struct ExamSessionView: View {
             report = ExamReport(
                 chapter: chapter,
                 result: result,
-                review: ExamReview(result: result, situations: situations),
+                review: ExamReview(
+                    result: result, situations: situations,
+                    deviations: DeviationSituation.builtIn(
+                        rules: settings.rules, countingSystem: settings.countingSystemID)),
                 saved: saved,
                 unlocked: result.passed && !wasPassed ? next : nil
             )
@@ -179,6 +186,10 @@ extension LiveDrill {
                     exam.deckCountdown(system: system, seed: seed), pace: .init(afterCorrect: nil),
                     runTimeLimit: timeLimit),
                 system: system)
+        case .deviations:
+            let advisor = try StrategyAdvisor(rules: rules, countingSystem: countingSystemID)
+            guard advisor.deviations != nil else { throw BuildError.noDeviations }
+            return .deviations(runner(exam.deviations(advisor: advisor, date: now, seed: seed)))
         case .rulesQuiz:
             let advisor = try StrategyAdvisor(rules: rules, countingSystem: nil)
             return .rulesQuiz(runner(RulesQuizDrill(advisor: advisor, seed: seed)))

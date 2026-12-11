@@ -77,7 +77,8 @@ struct PracticeView: View {
     private var progress: LearnerProgress {
         var progress = training.progress
         if settings.unlocksAllChapters, let curriculum {
-            for chapter in curriculum.chapters where chapter.isAvailable {
+            // Chapters still coming later too: the one after them needs their exam to count as passed.
+            for chapter in curriculum.chapters {
                 progress.passedExams[chapter.id] = progress.passedExams[chapter.id] ?? .distantPast
             }
         }

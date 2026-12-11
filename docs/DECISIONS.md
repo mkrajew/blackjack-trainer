@@ -111,3 +111,16 @@ Values for TrainingKit that the docs did not fix. Levels are numbered from 1 (P1
 
 **Why:** answers are what statistics, the streak and "needs review" query by drill and date, so they are rows. The learner's state is TrainingKit's own Codable values, always read and written whole; one JSON row keeps it exactly as TrainingKit defines it (no second model of mastery boxes to keep in step) and avoids SwiftData's weak spots with nested Codable types. If Stats needs to query mastery per situation, it can be split into rows in a later schema version. Settings are a handful of values read at launch; `UserDefaults` is the native place for them, and they survive a progress reset.
 
+
+## D21 — Chapter 4 tuning: deviations
+Approved by the team before implementation (#56). Indices and right answers come only from the deviation data and `StrategyAdvisor` (D16).
+
+- **What is asked:** the 22 decisions of the set (insurance, 17 plays, 4 surrenders), each on **both sides of its index** as a separate mastery item (44), so a deviation counts as learned only once the user knows when to depart and when to stay with basic strategy. Without late surrender the surrenders drop out (36 items).
+- **Groups**, joining when 90 % of the one before is mastered, by the reference's order of value: 1. key plays (numbers 1–5, insurance included); 2. doubles and twelves (6–12); 3. the rest of the Illustrious 18 (13–18); 4. the Fab 4.
+- **Three-card hands:** with late surrender, 16 against 10 and 9 and 15 against 10 are asked with three cards, because a two-card hand would be surrendered and the stand play would never come up. Surrender is greyed out, as are the other actions three cards do not allow.
+- **Levels** (time per decision, total, how far from the index the true count may be): P1 10 s, shown, 3; P2 8 s, shown, 2; P3 7 s, hidden, 2; P4 5 s, hidden, 2; P5 4 s, hidden, 1 (only the index and one below). Half the items are at or above the index, half below.
+- **Sessions** of 20 questions, adaptive like the strategy flashcards (D18 A1).
+- **Milestones:** one per group (90 % mastered; the Fab 4 one is reached at once without surrender) and Speed (level 4 reached).
+- **Exam:** 40 different items from all groups at level 4, pass at 37 right, no feedback.
+
+**Why:** most of the value is in a handful of plays, so they come first; asking both sides stops the user from learning "high count means depart" instead of the number; the narrowest spread at the top level tests the exact border.
