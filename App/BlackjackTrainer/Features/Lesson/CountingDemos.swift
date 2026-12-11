@@ -120,8 +120,11 @@ struct ShoeVersusMachineDemo: View {
             }
             .chartYScale(domain: -6...8)
             .chartYAxis {
-                // 2 is where the dashed line sits.
-                AxisMarks(position: .trailing, values: [-5, 0, 2, 5])
+                AxisMarks(position: .trailing, values: [-5, 0, 5])
+                // 2 is where the dashed line sits: a label only, so no grid line covers it.
+                AxisMarks(position: .trailing, values: [2]) { _ in
+                    AxisValueLabel()
+                }
             }
             .chartXAxis(.hidden)
             .frame(height: 110)
