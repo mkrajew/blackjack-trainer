@@ -28,6 +28,10 @@ public protocol Drill: Sendable {
 
     /// Called once per question with the final verdict, so the drill can schedule what comes back.
     mutating func answered(_ question: Question, correct: Bool, at date: Date)
+
+    /// Called once per question with the final verdict and the answer given (`nil` when none came), for a drill
+    /// whose next question builds on the user's answer. By default it calls ``answered(_:correct:at:)``.
+    mutating func answered(_ question: Question, answer: Answer?, correct: Bool, at date: Date)
 }
 
 extension Drill {
@@ -35,6 +39,10 @@ extension Drill {
     public var levels: ClosedRange<Int> { 1...levelCount }
 
     public mutating func answered(_ question: Question, correct: Bool, at date: Date) {}
+
+    public mutating func answered(_ question: Question, answer: Answer?, correct: Bool, at date: Date) {
+        answered(question, correct: correct, at: date)
+    }
 }
 
 /// What a drill wants to happen next.

@@ -13,7 +13,9 @@ struct LearnView: View {
     var body: some View {
         NavigationStack {
             Group {
-                if let path = LearningPath(training: training, rules: settings.rules) {
+                if let path = LearningPath(
+                    training: training, rules: settings.rules, unlocksAllChapters: settings.unlocksAllChapters)
+                {
                     LearnMap(path: path, open: open)
                 } else {
                     ContentUnavailableView(

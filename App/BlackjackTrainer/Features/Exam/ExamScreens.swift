@@ -119,7 +119,29 @@ struct ExamStartView: View {
                             localized: "\(exam.checks) running count checks along the way; the clock stops for them",
                             comment: "Exam condition, e.g. '2 running count checks along the way; …'")))
             }
-        case .rulesQuiz, .hiLoValues, .runningCount:
+        case .countToBet:
+            let step = CountToBetDrill.ladder[exam.level - 1]
+            let rounds = exam.questions / CountToBetDrill.Step.allCases.count
+            conditions.append(
+                Condition(
+                    systemImage: "rectangle.stack",
+                    text: String(
+                        localized:
+                            "\(rounds) rounds of \(step.cardsPerRound.lowerBound)–\(step.cardsPerRound.upperBound) cards, one every \(formattedSeconds(step.pace)) s",
+                        comment: "Exam condition, e.g. '8 rounds of 6–10 cards, one every 0.75 s'")))
+            conditions.append(
+                Condition(
+                    systemImage: "arrow.triangle.turn.up.right.diamond",
+                    text: String(
+                        localized: "After each round: running count, decks remaining, true count and bet",
+                        comment: "Exam condition of the chapter 3 exam")))
+            conditions.append(
+                Condition(
+                    systemImage: "timer",
+                    text: String(
+                        localized: "\(formattedSeconds(step.stepTimeLimit)) s per step; no limit on the running count",
+                        comment: "Exam condition, e.g. '5 s per step; no limit on the running count'")))
+        case .rulesQuiz, .hiLoValues, .runningCount, .decksRemaining, .trueCount, .betting:
             conditions.append(
                 Condition(
                     systemImage: exam.drill.systemImage,
@@ -332,6 +354,7 @@ extension ExamReview.Area {
         case .countChecks: "number"
         case .finalCount: "rectangle.stack"
         case .hiddenCard: "questionmark.square.dashed"
+        case .countToBet(let step, _): step.practiceDrill.systemImage
         }
     }
 
@@ -353,6 +376,10 @@ extension ExamReview.Area {
             String(localized: "The count after the deck", comment: "Exam result: the final count was wrong")
         case .hiddenCard:
             String(localized: "The hidden card", comment: "Exam result: the hidden card's group was wrong")
+        case .countToBet(let step, let missed):
+            String(
+                localized: "\(step.title): \(missed) missed",
+                comment: "Exam result: mistakes in one step of count to bet, e.g. 'True count: 2 missed'")
         }
     }
 
@@ -378,6 +405,25 @@ extension ExamReview.Area {
             String(
                 localized: "A full deck counts to 0: the final count tells you the hidden card's group.",
                 comment: "Exam result: advice on the hidden card (balanced system)")
+        case .countToBet(let step, _):
+            switch step {
+            case .runningCount:
+                String(
+                    localized: "Start from the count you are given and add every card of the round.",
+                    comment: "Exam result: advice on the running count step")
+            case .decksRemaining:
+                String(
+                    localized: "Judge the discard tray in half decks and take it from the shoe's decks.",
+                    comment: "Exam result: advice on the decks remaining step")
+            case .trueCount:
+                String(
+                    localized: "Divide by the decks remaining and always round down, also below zero.",
+                    comment: "Exam result: advice on the true count step")
+            case .bet:
+                String(
+                    localized: "Bet what your ramp says at your true count.",
+                    comment: "Exam result: advice on the bet step")
+            }
         }
     }
 }

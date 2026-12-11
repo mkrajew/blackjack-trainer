@@ -10,6 +10,14 @@ public enum DrillKind: String, CaseIterable, Codable, CodingKeyRepresentable, Ha
     case runningCount
     /// One deck flipped by the user; the answer comes at the end, against the clock.
     case deckCountdown
+    /// The discard tray; the answer is decks remaining in half-deck steps.
+    case decksRemaining
+    /// A running count and decks remaining; the answer is the true count.
+    case trueCount
+    /// A true count; the answer is the bet from the bet ramp.
+    case betting
+    /// A round of cards, then running count, decks remaining, true count and bet.
+    case countToBet
     /// A hand, a dealer up card and a true count; the answer is the play with deviations, or insurance.
     case deviations
 
@@ -21,16 +29,23 @@ public enum DrillKind: String, CaseIterable, Codable, CodingKeyRepresentable, Ha
         case .hiLoValues: CardValuesDrill.ladder.count
         case .runningCount: RunningCountDrill.ladder.count
         case .deckCountdown: DeckCountdownDrill.ladder.count
+        case .decksRemaining: DecksRemainingDrill.ladder.count
+        case .trueCount: TrueCountDrill.ladder.count
+        case .betting: BettingDrill.ladder.count
+        case .countToBet: CountToBetDrill.ladder.count
         case .deviations: DeviationsDrill.ladder.count
         }
     }
 
-    /// Questions in one practice session (D18): a deck countdown is one deck, so one question.
+    /// Questions in one practice session (D18 D1, D20 B): a deck countdown is one deck, so one question; count to
+    /// bet is 5 rounds of 4 answers.
     public var questionsPerSession: Int {
         switch self {
         case .strategyFlashcards, .hiLoValues, .deviations: 20
         case .rulesQuiz, .runningCount: 10
         case .deckCountdown: 1
+        case .decksRemaining, .trueCount, .betting: 15
+        case .countToBet: 20
         }
     }
 }

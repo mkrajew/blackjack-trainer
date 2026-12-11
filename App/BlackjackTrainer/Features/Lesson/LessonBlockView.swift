@@ -27,6 +27,12 @@ struct LessonBlockView: View {
             HandValueDemo()
         case .interactive(.runningCount):
             RunningCountDemo()
+        case .interactive(.trueCount):
+            TrueCountDemo()
+        case .interactive(.shoeVersusMachine):
+            ShoeVersusMachineDemo()
+        case .interactive(.penetration):
+            PenetrationDemo()
         case .question(let question):
             LessonQuestionView(question: question)
         case .summary(let points):

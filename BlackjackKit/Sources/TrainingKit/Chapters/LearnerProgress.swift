@@ -99,6 +99,16 @@ extension Exam {
         DeckCountdownDrill(system: system, level: level, checks: checks, seed: seed)
     }
 
+    /// The chapter 3 exam's drill: rounds of count to bet at the exam's level (D20 D2).
+    public func countToBet(
+        rules: RuleSet = .standard,
+        system: CountingSystem = .hiLo,
+        ramp: BetRamp = .standard,
+        seed: UInt64
+    ) -> CountToBetDrill {
+        CountToBetDrill(rules: rules, system: system, ramp: ramp, level: level, seed: seed)
+    }
+
     /// Passed with at least ``passAt`` right answers; unanswered questions count as wrong.
     public func grade(_ summary: SessionSummary, chapter: String, date: Date) -> ExamResult {
         ExamResult(

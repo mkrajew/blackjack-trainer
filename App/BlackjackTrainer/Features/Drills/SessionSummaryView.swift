@@ -199,7 +199,10 @@ struct SessionSummaryView: View {
             String(localized: "Hands", comment: "Session summary stat: hands seen")
         case .hiLoValues, .runningCount, .deckCountdown:
             String(localized: "Cards seen", comment: "Session summary stat: cards seen")
-        case .rulesQuiz: String(localized: "Questions", comment: "Session summary stat: questions answered")
+        case .rulesQuiz, .decksRemaining, .trueCount:
+            String(localized: "Questions", comment: "Session summary stat: questions answered")
+        case .betting: String(localized: "Bets", comment: "Session summary stat: bets placed")
+        case .countToBet: String(localized: "Cards seen", comment: "Session summary stat: cards seen")
         }
     }
 

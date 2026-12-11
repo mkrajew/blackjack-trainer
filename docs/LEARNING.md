@@ -85,6 +85,7 @@ Main navigation (tabs): **Learn** (map) · **Practice** · **Voice** (placeholde
 - Betting drill: given a true count, choose the bet by tapping chips (bet ramp from settings).
 - Higher difficulty chains it: cards are dealt → count → estimate decks → true count → bet. After a mistake the full calculation is shown.
 - True count convention: see [DECISIONS.md](DECISIONS.md).
+- Levels, the bet ramp, milestones and the exam: D20 in [DECISIONS.md](DECISIONS.md). In the chained flow each step is graded on its own, against the user's earlier answers.
 
 ### Chapter 4 — deviations
 

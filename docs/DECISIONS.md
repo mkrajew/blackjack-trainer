@@ -96,7 +96,7 @@ Values for TrainingKit that the docs did not fix. Levels are numbered from 1 (P1
 - E2. Chapter 1 exam: 50 hands from all 330 situations, total hidden, 3 s per decision, pass at ≥ 48 of 50, no feedback.
 - E3. Chapter 2 milestones: Hi-Lo values P5, running count P3, P5 and P8, deck countdown P4.
 - E4. Chapter 2 exam: one deck with a hidden card in ≤ 30 s, with 2 running count checks at random points (the clock pauses for them); all 3 answers right.
-- E5. Chapters 3–5: title and order only, shown as coming later.
+- E5. Chapters 3–5: title and order only, shown as coming later. Chapter 3 is tuned in D20.
 - E6. Chapter 1 is open from the start; passing exam N opens chapter N + 1. Test-out is the same exam, available in an open chapter without practice; "Take the test to skip" on the next locked chapter starts the current chapter's exam.
 - E7. A passed chapter needs review after 14 days without practice, or below 80 % in its last 50 answers.
 - E8. Exams can be retried any number of times, with no waiting.
@@ -111,6 +111,28 @@ Values for TrainingKit that the docs did not fix. Levels are numbered from 1 (P1
 
 **Why:** answers are what statistics, the streak and "needs review" query by drill and date, so they are rows. The learner's state is TrainingKit's own Codable values, always read and written whole; one JSON row keeps it exactly as TrainingKit defines it (no second model of mastery boxes to keep in step) and avoids SwiftData's weak spots with nested Codable types. If Stats needs to query mastery per situation, it can be split into rows in a later schema version. Settings are a handful of values read at launch; `UserDefaults` is the native place for them, and they survive a progress reset.
 
+
+## D20 — Chapter 3 tuning: true count and betting
+Values for chapter 3 in the style of D18. The true count always comes from `TrueCount` (floored, decks remaining in half-deck steps; D10, D16). The shoe is the rules' shoe (D9: 6 decks).
+
+**A. Drills and levels**
+- A1. **Decks remaining:** the discard tray next to the shoe; the answer is decks remaining in half-deck steps (0.5–6), right when it equals `TrueCount.estimatedDecksRemaining`. The cards dealt are a few cards off a half-deck mark, so the right step is never a coin toss. P1 tray with deck marks, 10 s; P2 marks, 6 s; P3 no marks, 6 s; P4 no marks, 4 s.
+- A2. **True count:** the running count and the decks remaining; the answer is the true count. P1 decks given as a number, positive running counts only, 10 s; P2 negative counts too, 7 s; P3 decks read from the tray with marks, 10 s; P4 tray without marks, 7 s; P5 5 s.
+- A3. **Betting:** a true count; the answer is the bet in units from the bet ramp, built by tapping chips of 1 and 5 units. P1 the ramp is shown as a hint, no time limit; P2 ramp hidden, 5 s; P3 3 s.
+- A4. **Count to bet** (the chained flow): the user joins a table mid-shoe and is told the running count, one round of cards is dealt, then four answers: running count, decks remaining, true count, bet. Each step is graded on its own: the running count and decks remaining against the engine, the true count against the user's own running count and decks (through `TrueCount`), the bet against the user's own true count, so one slip is one mistake, not four. Feedback shows the full calculation (running count ÷ decks = exact value → floor → true count → bet). The tray has no marks. P1 4–6 cards at 1.5 s each, 10 s per step; P2 6–10 cards at 1.0 s, 7 s; P3 6–10 cards at 0.75 s, 5 s. The running count step has no time limit (as D18 C5).
+
+**B. Adaptive difficulty and sessions**
+- B1. Decks remaining, true count, betting: window of 10 answers, up at ≥ 9 of 10, down below 70 % after ≥ 5; 15 questions per session.
+- B2. Count to bet: window of 12 answers (3 rounds), up at ≥ 11 of 12, down below 70 % after ≥ 8; 5 rounds (20 answers) per session.
+
+**C. Bet ramp** (Settings, units only, no money)
+- C1. Default: true count ≤ +1 → 1 unit, +2 → 2, +3 → 4, +4 → 6, ≥ +5 → 8 (a 1–8 spread). It is a teaching default, not a published value: a ramp depends on bankroll and risk, so the user can change it. Each step is 1–20 units and never below the step before it.
+
+**D. Chapter**
+- D1. Milestones: decks remaining P3 (no marks), true count P2 (negative counts), true count P5, betting P3, count to bet P3.
+- D2. Exam: 8 rounds of count to bet at P3 (32 answers), no feedback, pass at ≥ 30 of 32. Passing it opens chapter 4.
+
+**Why:** the ladder follows LEARNING.md (given numbers → reading the tray by eye → everything in one flow). Grading each step of the flow against the user's previous answers trains each skill separately and keeps the exam fair without feedback; the engine still computes every expected value. The ramp is a setting rather than data with a reference, because no single ramp is "correct".
 
 ## D21 — Chapter 4 tuning: deviations
 Approved by the team before implementation (#56). Indices and right answers come only from the deviation data and `StrategyAdvisor` (D16).

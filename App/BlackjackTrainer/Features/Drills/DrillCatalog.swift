@@ -12,6 +12,11 @@ extension DrillKind {
         case .hiLoValues: String(localized: "Card values", comment: "Drill name: the counting tag of each card")
         case .runningCount: String(localized: "Running count", comment: "Drill name")
         case .deckCountdown: String(localized: "Deck countdown", comment: "Drill name: count a whole deck")
+        case .decksRemaining:
+            String(localized: "Decks remaining", comment: "Drill name: judge decks left from the discard tray")
+        case .trueCount: String(localized: "True count", comment: "Drill name")
+        case .betting: String(localized: "Betting", comment: "Drill name: bet from the true count")
+        case .countToBet: String(localized: "Count to bet", comment: "Drill name: the chained flow from cards to bet")
         case .deviations: String(localized: "Deviations", comment: "Drill name: plays that change with the count")
         }
     }
@@ -32,6 +37,18 @@ extension DrillKind {
                 comment: "Drill description")
         case .deckCountdown:
             String(localized: "Flip a whole deck against the clock, then give the count.", comment: "Drill description")
+        case .decksRemaining:
+            String(localized: "Read the discard tray: how many decks are left?", comment: "Drill description")
+        case .trueCount:
+            String(
+                localized: "Divide the running count by the decks remaining and round down.",
+                comment: "Drill description")
+        case .betting:
+            String(localized: "A true count: pick the bet from your bet ramp.", comment: "Drill description")
+        case .countToBet:
+            String(
+                localized: "A round of cards, then count, decks, true count and bet in one flow.",
+                comment: "Drill description")
         case .deviations:
             String(
                 localized: "A hand and a true count: stick to basic strategy or deviate.", comment: "Drill description")
@@ -45,6 +62,10 @@ extension DrillKind {
         case .hiLoValues: "plus.forwardslash.minus"
         case .runningCount: "rectangle.stack"
         case .deckCountdown: "timer"
+        case .decksRemaining: "tray.full"
+        case .trueCount: "divide"
+        case .betting: "circle.circle"
+        case .countToBet: "arrow.triangle.turn.up.right.diamond"
         case .deviations: "arrow.triangle.swap"
         }
     }
@@ -58,8 +79,12 @@ extension DrillKind {
             String(localized: "\(correct) of \(total) cards", comment: "Session summary under the accuracy")
         case .runningCount:
             String(localized: "\(correct) of \(total) count checks", comment: "Session summary under the accuracy")
-        case .rulesQuiz, .deckCountdown:
+        case .rulesQuiz, .deckCountdown, .decksRemaining, .trueCount:
             String(localized: "\(correct) of \(total) questions", comment: "Session summary under the accuracy")
+        case .betting:
+            String(localized: "\(correct) of \(total) bets", comment: "Session summary under the accuracy")
+        case .countToBet:
+            String(localized: "\(correct) of \(total) answers", comment: "Session summary under the accuracy")
         }
     }
 
@@ -99,6 +124,45 @@ extension DrillKind {
             return step.hidesCard
                 ? String(localized: "\(seconds) s per deck, one card hidden", comment: "Deck countdown level")
                 : String(localized: "\(seconds) s per deck", comment: "Deck countdown level, e.g. '45 s per deck'")
+        case .decksRemaining:
+            let step = DecksRemainingDrill.ladder[level - 1]
+            let seconds = formattedSeconds(step.timeLimit)
+            return step.showsMarks
+                ? String(
+                    localized: "\(seconds) s, tray with deck marks",
+                    comment: "Decks remaining level, e.g. '6 s, tray with deck marks'")
+                : String(localized: "\(seconds) s, by eye", comment: "Decks remaining level, e.g. '4 s, by eye'")
+        case .trueCount:
+            let step = TrueCountDrill.ladder[level - 1]
+            let seconds = formattedSeconds(step.timeLimit)
+            switch step.decks {
+            case .number:
+                return step.allowsNegative
+                    ? String(
+                        localized: "\(seconds) s, decks given, negative counts too",
+                        comment: "True count level, e.g. '7 s, decks given, negative counts too'")
+                    : String(
+                        localized: "\(seconds) s, decks given", comment: "True count level, e.g. '10 s, decks given'")
+            case .tray(let marks):
+                return marks
+                    ? String(
+                        localized: "\(seconds) s, tray with deck marks",
+                        comment: "Decks remaining level, e.g. '6 s, tray with deck marks'")
+                    : String(localized: "\(seconds) s, by eye", comment: "Decks remaining level, e.g. '4 s, by eye'")
+            }
+        case .betting:
+            let step = BettingDrill.ladder[level - 1]
+            guard let limit = step.timeLimit else {
+                return String(localized: "Ramp shown, no time limit", comment: "Betting level")
+            }
+            let seconds = formattedSeconds(limit)
+            return String(localized: "\(seconds) s per bet", comment: "Betting level, e.g. '5 s per bet'")
+        case .countToBet:
+            let step = CountToBetDrill.ladder[level - 1]
+            return String(
+                localized:
+                    "\(step.cardsPerRound.lowerBound)–\(step.cardsPerRound.upperBound) cards, one every \(formattedSeconds(step.pace)) s; \(formattedSeconds(step.stepTimeLimit)) s per step",
+                comment: "Count to bet level, e.g. '6–10 cards, one every 0.75 s; 5 s per step'")
         }
     }
 }

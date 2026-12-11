@@ -119,9 +119,12 @@ public struct ExamReview: Hashable, Sendable {
         case finalCount
         /// Deck countdown: the group of the hidden card.
         case hiddenCard
+        /// Count to bet: one step of the flow answered wrong or too late.
+        case countToBet(CountToBetDrill.Step, missed: Int)
     }
 
-    /// In the order strategy categories (chart order), deviation groups, count checks, final count, hidden card.
+    /// In the order strategy categories (chart order), deviation groups, count checks, final count, hidden card,
+    /// then the steps of count to bet in flow order.
     public let areas: [Area]
 
     /// - Parameter situations: The strategy situations of the user's rules, to name the hands missed.
@@ -146,12 +149,16 @@ public struct ExamReview: Hashable, Sendable {
         if checks > 0 { areas.append(.countChecks(missed: checks)) }
         if result.mistakes.contains(DeckCountdownDrill.countItem) { areas.append(.finalCount) }
         if result.mistakes.contains(DeckCountdownDrill.hiddenCardItem) { areas.append(.hiddenCard) }
+        for step in CountToBetDrill.Step.allCases {
+            let missed = result.mistakes.count { $0 == step.item }
+            if missed > 0 { areas.append(.countToBet(step, missed: missed)) }
+        }
         self.areas = areas
     }
 
     /// The practice session that works on the areas: flashcards of the missed categories, the deviations drill
-    /// (where missed items come back first), the deck countdown for
-    /// the end of the deck, or the running count for checks alone; `nil` with nothing to improve.
+    /// (where missed items come back first), the deck countdown for the end of the deck, the running count for
+    /// checks alone, or for count to bet the drill of its first missed step; `nil` with nothing to improve.
     public var practice: PracticeSetup? {
         let categories = Set(
             areas.compactMap { area -> StrategySituation.Category? in
@@ -162,6 +169,9 @@ public struct ExamReview: Hashable, Sendable {
             return PracticeSetup(drill: .deviations)
         }
         if areas.contains(.finalCount) || areas.contains(.hiddenCard) { return PracticeSetup(drill: .deckCountdown) }
+        for area in areas {
+            if case .countToBet(let step, _) = area { return PracticeSetup(drill: step.practiceDrill) }
+        }
         if !areas.isEmpty { return PracticeSetup(drill: .runningCount) }
         return nil
     }

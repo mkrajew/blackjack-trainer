@@ -45,6 +45,9 @@
         }
       }
     },
+    "%@ decks" : {
+      "comment" : "Decks remaining, e.g. '2.5 decks'"
+    },
     "%@ of %@, counts %@, count %@" : {
       "comment" : "VoiceOver for a review strip card, e.g. 'Five of hearts, counts +1, count +3'",
       "localizations" : {
@@ -59,11 +62,20 @@
     "%@ of milestones" : {
       "comment" : "Learn map: milestone progress of the open chapter, e.g. '40 % of milestones'"
     },
+    "%@ of rounds at true count +2 or more" : {
+      "comment" : "Penetration demo, e.g. '12 % of rounds at true count +2 or more'"
+    },
     "%@ of the way" : {
       "comment" : "Session summary: progress towards a milestone, e.g. '60 % of the way'\nVoiceOver value of a milestone, e.g. '60 % of the way'"
     },
+    "%@ remaining" : {
+      "comment" : "Decks remaining feedback, e.g. '3.5 decks remaining'"
+    },
     "%@ s" : {
       "comment" : "A time in seconds, e.g. '2.4 s'"
+    },
+    "%@ s per bet" : {
+      "comment" : "Betting level, e.g. '5 s per bet'"
     },
     "%@ s per card" : {
       "comment" : "Card values level, e.g. '2 s per card'"
@@ -83,6 +95,21 @@
     "%@ s per hand, total shown" : {
       "comment" : "Flashcards level, e.g. '7 s per hand, total shown'"
     },
+    "%@ s per step; no limit on the running count" : {
+      "comment" : "Exam condition, e.g. '5 s per step; no limit on the running count'"
+    },
+    "%@ s, by eye" : {
+      "comment" : "Decks remaining level, e.g. '4 s, by eye'"
+    },
+    "%@ s, decks given" : {
+      "comment" : "True count level, e.g. '10 s, decks given'"
+    },
+    "%@ s, decks given, negative counts too" : {
+      "comment" : "True count level, e.g. '7 s, decks given, negative counts too'"
+    },
+    "%@ s, tray with deck marks" : {
+      "comment" : "Decks remaining level, e.g. '6 s, tray with deck marks'"
+    },
     "%@ unlocks when you pass the chapter %lld exam." : {
       "comment" : "Practice tab footer about the next locked chapter, e.g. 'Running count unlocks when you pass the chapter 1 exam.'",
       "localizations" : {
@@ -90,6 +117,17 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ unlocks when you pass the chapter %2$lld exam."
+          }
+        }
+      }
+    },
+    "%@ with %@ left" : {
+      "comment" : "A true count mistake in the summary, e.g. '+5 with 2.5 decks left'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ with %2$@ left"
           }
         }
       }
@@ -116,6 +154,31 @@
         }
       }
     },
+    "%@ ÷ %@ = %@" : {
+      "comment" : "True count calculation, e.g. '+5 ÷ 2.5 = +2.00'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ ÷ %2$@ = %3$@"
+          }
+        }
+      }
+    },
+    "%@ ÷ %@ → %@ → %@" : {
+      "comment" : "Toast after a right bet: the whole calculation, e.g. '+6 ÷ 3 → +2 → 2 units'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ ÷ %2$@ → %3$@ → %4$@"
+          }
+        }
+      }
+    },
+    "%@+" : {
+      "comment" : "Bet ramp table: this true count or more, e.g. '+5+'"
+    },
     "%@, %lld answered" : {
       "comment" : "VoiceOver value of a day in the accuracy chart, e.g. '85%, 20 answered'",
       "localizations" : {
@@ -133,6 +196,17 @@
     "%@, practiced" : {
       "comment" : "Week strip cell for VoiceOver, e.g. 'Monday, practiced'"
     },
+    "%@: %@" : {
+      "comment" : "VoiceOver: one bet ramp step, e.g. '+3: 4 units'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@"
+          }
+        }
+      }
+    },
     "%@: %@." : {
       "comment" : "A strategy rule for a chart row, e.g. 'Soft 17: double against 3–6 and hit against 2 and 7–A.'",
       "localizations" : {
@@ -145,7 +219,7 @@
       }
     },
     "%@: %lld missed" : {
-      "comment" : "Exam result: mistakes in one deviation group, e.g. 'Key plays: 2 missed'\nExam result: mistakes in one flashcard category, e.g. 'Soft hands: 2 missed'",
+      "comment" : "Exam result: mistakes in one deviation group, e.g. 'Key plays: 2 missed'\nExam result: mistakes in one flashcard category, e.g. 'Soft hands: 2 missed'\nExam result: mistakes in one step of count to bet, e.g. 'True count: 2 missed'",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -166,6 +240,17 @@
         }
       }
     },
+    "%lld cards left are %@ decks; to the nearest half deck, %@." : {
+      "comment" : "Decks feedback, e.g. '178 cards left are 3.42 decks; to the nearest half deck, 3.5.'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld cards left are %2$@ decks; to the nearest half deck, %3$@."
+          }
+        }
+      }
+    },
     "%lld decks" : {
       "comment" : "A table rule, e.g. '6 decks'"
     },
@@ -174,6 +259,28 @@
     },
     "%lld hands with a true count" : {
       "comment" : "Exam condition, e.g. '40 hands with a true count'"
+    },
+    "%lld of %lld answers" : {
+      "comment" : "Session summary under the accuracy",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld answers"
+          }
+        }
+      }
+    },
+    "%lld of %lld bets" : {
+      "comment" : "Session summary under the accuracy",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld bets"
+          }
+        }
+      }
     },
     "%lld of %lld cards" : {
       "comment" : "Session summary under the accuracy",
@@ -252,11 +359,70 @@
         }
       }
     },
+    "%lld rounds of %lld–%lld cards, one every %@ s" : {
+      "comment" : "Exam condition, e.g. '8 rounds of 6–10 cards, one every 0.75 s'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld rounds of %2$lld–%3$lld cards, one every %4$@ s"
+          }
+        }
+      }
+    },
     "%lld running count checks along the way; the clock stops for them" : {
       "comment" : "Exam condition, e.g. '2 running count checks along the way; …'"
     },
+    "%lld units" : {
+      "comment" : "A bet in betting units, e.g. '4 units' (plural rules)",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld unit"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld units"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld-day streak" : {
       "comment" : "Learn map: days in a row with practice, e.g. '12-day streak'"
+    },
+    "%lld–%lld cards, one every %@ s; %@ s per step" : {
+      "comment" : "Count to bet level, e.g. '6–10 cards, one every 0.75 s; 5 s per step'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld–%2$lld cards, one every %3$@ s; %4$@ s per step"
+          }
+        }
+      }
+    },
+    "%lld–%lld units" : {
+      "comment" : "Bet ramp spread in Settings, e.g. '1–8 units'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld–%2$lld units"
+          }
+        }
+      }
+    },
+    "1 deck" : {
+      "comment" : "Decks remaining: exactly one deck"
     },
     "A card every %@ s" : {
       "comment" : "Running count level, e.g. 'A card every 1.5 s'"
@@ -273,6 +439,12 @@
     "A hand and a true count: stick to basic strategy or deviate." : {
       "comment" : "Drill description"
     },
+    "A round of cards, then count, decks, true count and bet in one flow." : {
+      "comment" : "Drill description"
+    },
+    "A true count: pick the bet from your bet ramp." : {
+      "comment" : "Drill description"
+    },
     "About" : {},
     "Accuracy" : {
       "comment" : "Session summary: label under the accuracy numeral\nStats chart axis\nStats tab stat: share of right answers\nStats tab: title of the accuracy chart"
@@ -281,14 +453,31 @@
       "comment" : "Practice setting: the level follows the user's answers"
     },
     "Add %@" : {
-      "comment" : "VoiceOver label of a button that adds a card of this rank to a hand"
+      "comment" : "VoiceOver: a chip button, e.g. 'Add 5 units'"
+    },
+    "After each round: running count, decks remaining, true count and bet" : {
+      "comment" : "Exam condition of the chapter 3 exam"
     },
     "All your training history and levels will be deleted. This cannot be undone." : {},
+    "Always 0: the cards go back after every round" : {
+      "comment" : "Shoe versus machine demo: note on the flat machine chart"
+    },
     "Answers" : {
       "comment" : "Stats tab stat: questions answered in the period"
     },
     "As you master them" : {
       "comment" : "Flashcard setting: categories join one by one"
+    },
+    "At %@ your ramp bets %@" : {
+      "comment" : "Betting feedback, e.g. 'At +3 your ramp bets 4 units'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "At %1$@ your ramp bets %2$@"
+          }
+        }
+      }
     },
     "At TC %@ don't take insurance. You take it only at TC ≥ %@." : {
       "comment" : "Deviation feedback; both arguments are true counts",
@@ -363,6 +552,21 @@
     "Best streak" : {
       "comment" : "Session summary stat: most right answers in a row"
     },
+    "Bet" : {
+      "comment" : "Chip picker: place the bet\nCount to bet step"
+    },
+    "Bet ramp" : {
+      "comment" : "Bet ramp screen title\nSettings row that opens the bet ramp"
+    },
+    "Bet what your ramp says at your true count." : {
+      "comment" : "Exam result: advice on the bet step"
+    },
+    "Bets" : {
+      "comment" : "Session summary stat: bets placed"
+    },
+    "Betting" : {
+      "comment" : "Drill name: bet from the true count\nSettings section header"
+    },
     "Blackjack" : {
       "comment" : "Rules quiz answer: a natural 21"
     },
@@ -435,10 +639,45 @@
     "Chapter exam" : {
       "comment" : "Exam board subtitle"
     },
+    "Continuous shuffling machine" : {
+      "comment" : "Shoe versus machine demo: chart title"
+    },
+    "Count the cards as they come." : {
+      "comment" : "Count to bet: hint while the round is dealt"
+    },
+    "Count to bet" : {
+      "comment" : "Drill name: the chained flow from cards to bet"
+    },
+    "Decks remaining" : {
+      "comment" : "Board label in the chapter 3 drills\nCount to bet step\nDrill name: judge decks left from the discard tray"
+    },
     "Deviations" : {
       "comment" : "Drill name: plays that change with the count"
     },
     "Deviations need a table with four to eight decks where the dealer stands on soft 17. Change the rules in Settings." : {},
+    "Discard tray" : {
+      "comment" : "Label under the discard tray in the chapter 3 drills"
+    },
+    "Discard tray with %lld cards" : {
+      "comment" : "A decks remaining mistake in the summary, e.g. 'Discard tray with 120 cards'"
+    },
+    "Discard tray: %@ of a %lld-deck shoe" : {
+      "comment" : "VoiceOver label of the shoe and discard tray, e.g. 'Discard tray: 42 % of a 6-deck shoe'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Discard tray: %1$@ of a %2$lld-deck shoe"
+          }
+        }
+      }
+    },
+    "Divide by the decks remaining and always round down, also below zero." : {
+      "comment" : "Exam result: advice on the true count step"
+    },
+    "Divide the running count by the decks remaining and round down." : {
+      "comment" : "Drill description"
+    },
     "Don't take insurance" : {
       "comment" : "Feedback panel title"
     },
@@ -452,11 +691,37 @@
     "Hard" : {
       "comment" : "Strategy chart tab: hard hands"
     },
+    "Highest true count %@ · %lld of %lld rounds at +2 or more" : {
+      "comment" : "Shoe versus machine demo, e.g. 'Highest true count +5 · 14 of 100 rounds at +2 or more'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Highest true count %1$@ · %2$lld of %3$lld rounds at +2 or more"
+          }
+        }
+      }
+    },
+    "How many decks are left in the shoe?" : {
+      "comment" : "Decks remaining drill question"
+    },
+    "How many decks are left?" : {
+      "comment" : "Count to bet: decks remaining step"
+    },
+    "How many units to bet at each true count, for the betting drills. Units only, never money." : {
+      "comment" : "Settings footer under the bet ramp"
+    },
+    "How much do you bet?" : {
+      "comment" : "Betting drill question"
+    },
     "Insurance" : {
       "comment" : "The insurance decision, in a list of mistakes"
     },
     "Insurance at TC %@" : {
       "comment" : "A deviation mistake in the summary"
+    },
+    "Judge the discard tray in half decks and take it from the shoe's decks." : {
+      "comment" : "Exam result: advice on the decks remaining step"
     },
     "Key plays" : {
       "comment" : "Deviation group"
@@ -471,11 +736,42 @@
     "No insurance" : {
       "comment" : "Deviations answer"
     },
+    "Ramp shown, no time limit" : {
+      "comment" : "Betting level"
+    },
+    "Read the discard tray: how many decks are left?" : {
+      "comment" : "Drill description"
+    },
     "Reference" : {
       "comment" : "Library section with the strategy chart and the glossary"
     },
+    "Restore default" : {},
+    "Round" : {
+      "comment" : "Chart axis: round number"
+    },
+    "Round down: true count %@" : {
+      "comment" : "True count calculation, second line, e.g. 'Round down: true count +2'"
+    },
+    "Running count when you joined" : {
+      "comment" : "Count to bet: the count before the round"
+    },
+    "Share" : {
+      "comment" : "Chart axis: share of rounds"
+    },
+    "Shoe" : {
+      "comment" : "Label under the shoe in the chapter 3 drills"
+    },
+    "Shoe with a cut card" : {
+      "comment" : "Shoe versus machine demo: chart title"
+    },
+    "Simulate again" : {
+      "comment" : "Lesson demo button: play the rounds again"
+    },
     "Soft" : {
       "comment" : "Strategy chart tab: soft hands"
+    },
+    "Start from the count you are given and add every card of the round." : {
+      "comment" : "Exam result: advice on the running count step"
     },
     "Strategy chart" : {},
     "Take insurance" : {
@@ -484,8 +780,37 @@
     "Take the insurance" : {
       "comment" : "Feedback panel title"
     },
+    "The cut card after %@ of the shoe" : {
+      "comment" : "Penetration demo, e.g. 'The cut card after 75 % of the shoe'"
+    },
+    "The default ramp is a common teaching example, not a rule: the right ramp depends on your bankroll and how much risk you take. This app only trains the habit and never deals with money." : {
+      "comment" : "Bet ramp footer"
+    },
+    "The true count is %@" : {
+      "comment" : "True count feedback, e.g. 'The true count is +2'"
+    },
     "True count" : {
-      "comment" : "Board badge label in the deviations drill"
+      "comment" : "Board badge label in the deviations drill\nBoard label in the chapter 3 drills\nCount to bet step\nDrill name"
+    },
+    "True count %@" : {
+      "comment" : "A betting mistake in the summary, e.g. 'True count +3'\nBet ramp row, e.g. 'True count +3'"
+    },
+    "True count %@ or less" : {
+      "comment" : "Bet ramp row, e.g. 'True count +1 or less'"
+    },
+    "True count %@ or more" : {
+      "comment" : "Bet ramp row, e.g. 'True count +5 or more'"
+    },
+    "Unlock every chapter" : {},
+    "Unlocking chapters lets you try their lessons, drills and exams before passing the exams before them. Your progress stays as it is." : {},
+    "What's the running count now?" : {
+      "comment" : "Count to bet: running count step"
+    },
+    "What's the true count?" : {
+      "comment" : "True count drill question"
+    },
+    "You bet %@" : {
+      "comment" : "Betting feedback, e.g. 'You bet 2 units'"
     },
     "You declined insurance" : {
       "comment" : "Feedback panel"
@@ -493,8 +818,28 @@
     "You took insurance" : {
       "comment" : "Feedback panel"
     },
+    "Your bet: %@" : {
+      "comment" : "VoiceOver: the bet so far"
+    },
+    "Your decks" : {
+      "comment" : "Count to bet: the user's own decks remaining"
+    },
     "Your hand" : {},
     "Your hand on the left, the dealer's card on top. Tap a cell to see why." : {},
+    "Your ramp at %@: %@" : {
+      "comment" : "True count calculation, third line, e.g. 'Your ramp at +2: 2 units'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Your ramp at %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "Your running count" : {
+      "comment" : "Count to bet: the user's own running count"
+    },
     "Your table doesn't allow %@ here, so %@ instead." : {
       "comment" : "Chart cell detail, e.g. 'Your table doesn't allow surrender here, so hit instead.'",
       "localizations" : {
@@ -511,6 +856,9 @@
     },
     "Your table: %@." : {
       "comment" : "Under the strategy chart, e.g. 'Your table: 6 decks, dealer stands on soft 17, …'"
+    },
+    "Your true count" : {
+      "comment" : "Count to bet: the user's own true count"
     },
     "chapter.basic-strategy.title" : {
       "comment" : "Title from TrainingKit's chapters.json",
@@ -589,7 +937,9 @@
     "Clean session. Nothing to review." : {
       "comment" : "Session summary without mistakes"
     },
-    "Clear" : {},
+    "Clear" : {
+      "comment" : "Chip picker: remove the bet"
+    },
     "Close" : {},
     "Collapsed" : {
       "comment" : "VoiceOver value of a collapsed chapter"
@@ -3472,6 +3822,765 @@
         }
       }
     },
+    "lesson.true-count.betting.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At +3 the default ramp bets 4 units."
+          }
+        }
+      }
+    },
+    "lesson.true-count.betting.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 units"
+          }
+        }
+      }
+    },
+    "lesson.true-count.betting.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 units"
+          }
+        }
+      }
+    },
+    "lesson.true-count.betting.option3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "8 units"
+          }
+        }
+      }
+    },
+    "lesson.true-count.betting.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With the default ramp (≤ +1: 1, +2: 2, +3: 4, +4: 6, +5 or more: 8 units), what do you bet at a true count of +3?"
+          }
+        }
+      }
+    },
+    "lesson.true-count.betting.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The true count tells you when the shoe favours you. Bet the minimum while it does not, and raise the bet as the true count climbs."
+          }
+        }
+      }
+    },
+    "lesson.true-count.betting.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A bet ramp says how many units to bet at each true count. The app uses units, never money; you can change the ramp in Settings."
+          }
+        }
+      }
+    },
+    "lesson.true-count.betting.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bet with the true count"
+          }
+        }
+      }
+    },
+    "lesson.true-count.decks.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nobody counts the cards left. Look at the discard tray: how many decks are in it? Take that from the decks the shoe started with."
+          }
+        }
+      }
+    },
+    "lesson.true-count.decks.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Judge in half-deck steps. Six decks with 2.5 in the tray leave 3.5 decks."
+          }
+        }
+      }
+    },
+    "lesson.true-count.decks.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decks remaining, by eye"
+          }
+        }
+      }
+    },
+    "lesson.true-count.floor.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "−2 ÷ 4 = −0.5, and rounding down gives −1, not 0."
+          }
+        }
+      }
+    },
+    "lesson.true-count.floor.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0"
+          }
+        }
+      }
+    },
+    "lesson.true-count.floor.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "−1"
+          }
+        }
+      }
+    },
+    "lesson.true-count.floor.option3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "−2"
+          }
+        }
+      }
+    },
+    "lesson.true-count.floor.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Running count −2 with 4 decks left. What is the true count?"
+          }
+        }
+      }
+    },
+    "lesson.true-count.floor.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The true count is rounded down to a whole number, also below zero: +2.8 is +2, and −0.5 is −1."
+          }
+        }
+      }
+    },
+    "lesson.true-count.floor.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That is how the strategy indices in chapter 4 are defined: a play changes only once the true count has fully reached its index."
+          }
+        }
+      }
+    },
+    "lesson.true-count.floor.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Always round down"
+          }
+        }
+      }
+    },
+    "lesson.true-count.formula.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The true count is the running count divided by the decks still in the shoe: the surplus of high cards per deck."
+          }
+        }
+      }
+    },
+    "lesson.true-count.formula.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Running count +6 with 3 decks left is a true count of +2. The same +6 with 1.5 decks left is +4."
+          }
+        }
+      }
+    },
+    "lesson.true-count.formula.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divide by decks remaining"
+          }
+        }
+      }
+    },
+    "lesson.true-count.summary.point1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "True count = running count ÷ decks remaining."
+          }
+        }
+      }
+    },
+    "lesson.true-count.summary.point2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Judge decks remaining from the discard tray, in half-deck steps."
+          }
+        }
+      }
+    },
+    "lesson.true-count.summary.point3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Round down, also below zero: −0.5 is −1."
+          }
+        }
+      }
+    },
+    "lesson.true-count.summary.point4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bet with the true count, following your bet ramp."
+          }
+        }
+      }
+    },
+    "lesson.true-count.summary.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheat sheet"
+          }
+        }
+      }
+    },
+    "lesson.true-count.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The true count"
+          }
+        }
+      }
+    },
+    "lesson.true-count.try.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change the running count and the decks remaining, and watch the division and the rounding."
+          }
+        }
+      }
+    },
+    "lesson.true-count.try.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try it"
+          }
+        }
+      }
+    },
+    "lesson.true-count.why.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A running count of +6 says six more low cards than high cards have left the shoe. What it is worth depends on how many cards are still to come."
+          }
+        }
+      }
+    },
+    "lesson.true-count.why.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With one deck left, those extra tens and aces are packed into a few hands. With six decks left, they are spread so thin that they hardly matter."
+          }
+        }
+      }
+    },
+    "lesson.true-count.why.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Why the running count is not enough"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.explanation1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The cards go back after every round, so the shoe never runs down."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.explanation2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fewer decks and a deeper cut card both help."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.explanation3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basic strategy keeps the house edge as low as it gets."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.option11" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yes"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.option12" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.option21" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6 decks, 75 % penetration"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.option22" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "8 decks, 60 % penetration"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.option31" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Counting"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.option32" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basic strategy"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.option33" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neither"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.question1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The table uses a continuous shuffling machine. Does counting help?"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.question2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which table is better to count?"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.question3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What still works at a machine table?"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check yourself"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.decks.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The same running count of +6 is a true count of +6 with 1 deck left and +1 with 6 decks left. Fewer decks make the count swing more."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.decks.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Number of decks"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.machine.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A continuous shuffling machine takes the cards back after every round. The engine plays 100 rounds both ways; each bar is the true count before a round."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.machine.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shoe or shuffling machine"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.penetration.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penetration is how deep the cut card sits. The deeper it is, the more often the count gets high before the shuffle."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.penetration.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penetration"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.shoe.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer deals from a shoe of several decks. A cut card sits about three quarters of the way in."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.shoe.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Played cards go to the discard tray. When the cut card comes out, everything is shuffled and the count starts again."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.shoe.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shoe and cut card"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.spot.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuous shuffler: after each round the dealer puts the used cards into the machine and the discard tray never grows. Counting gains nothing."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.spot.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batch shuffler: two sets of cards take turns, and the discard tray grows as usual. Counting works."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.spot.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spotting a machine"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.summary.point1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shoe or hand shuffle, no continuous shuffler."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.summary.point2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penetration around 75 % or more."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.summary.point3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fewer decks."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.summary.point4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blackjack pays 3:2; avoid 6:5."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.summary.point5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Good rules: dealer stands on soft 17, double after split."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.summary.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheat sheet"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When counting makes sense"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.why.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The count tracks what is left in the shoe. Many tens and aces left give the player more blackjacks paid 3:2, better doubles and more dealer busts."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.why.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It works only if played cards stay out of play until the shuffle."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.why.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Why counting works"
+          }
+        }
+      }
+    },
     "lesson.your-moves.double-after-split.caption1" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4209,6 +5318,66 @@
       "comment" : "Exam result title when the exam was not passed"
     },
     "Nothing was deleted. Try again later." : {},
+    "milestone.true-count-and-betting.betting" : {
+      "comment" : "Title from TrainingKit's chapters.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Betting"
+          }
+        }
+      }
+    },
+    "milestone.true-count-and-betting.count-to-bet" : {
+      "comment" : "Title from TrainingKit's chapters.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Count to bet"
+          }
+        }
+      }
+    },
+    "milestone.true-count-and-betting.decks-by-eye" : {
+      "comment" : "Title from TrainingKit's chapters.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decks by eye"
+          }
+        }
+      }
+    },
+    "milestone.true-count-and-betting.negative-counts" : {
+      "comment" : "Title from TrainingKit's chapters.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Negative counts"
+          }
+        }
+      }
+    },
+    "milestone.true-count-and-betting.true-count" : {
+      "comment" : "Title from TrainingKit's chapters.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "True count from the tray"
+          }
+        }
+      }
+    },
     "no double after split" : {
       "comment" : "A table rule"
     },
@@ -4274,7 +5443,9 @@
     "Paused" : {
       "comment" : "Drill board while paused"
     },
-    "Penetration" : {},
+    "Penetration" : {
+      "comment" : "Penetration demo slider"
+    },
     "Penetration is how much of the shoe is dealt before it is shuffled." : {},
     "Pick another counting system in Settings." : {},
     "Pick at least one kind of hand." : {
@@ -4367,7 +5538,7 @@
       "comment" : "Drill name"
     },
     "Running count" : {
-      "comment" : "Drill name"
+      "comment" : "Board label in the chapter 3 drills\nCount to bet step\nDrill name"
     },
     "Running count checks: %lld off" : {
       "comment" : "Exam result: wrong count checks during the deck, e.g. 'Running count checks: 1 off'"
@@ -4537,8 +5708,6 @@
     "Try again" : {
       "comment" : "Exam result: back to the exam start screen"
     },
-    "Unlock every chapter in Practice" : {},
-    "Unlocking chapters lets you try their drills before passing the exams. Your progress stays as it is." : {},
     "Version" : {},
     "Voice" : {},
     "Well done." : {
@@ -4584,7 +5753,7 @@
       "comment" : "Rules quiz: the player doubled this hand"
     },
     "You said %@" : {
-      "comment" : "Card values feedback, e.g. 'You said +1'\nCount check: the user's wrong count, e.g. 'You said +1'"
+      "comment" : "Card values feedback, e.g. 'You said +1'\nCount check: the user's wrong count, e.g. 'You said +1'\nCount feedback, e.g. 'You said +3'\nDecks feedback, e.g. 'You said 3 decks'"
     },
     "You said %@, right: %@" : {
       "comment" : "Session summary: a wrong answer in words",
@@ -4615,6 +5784,9 @@
     "Your answer, not right" : {},
     "Your answers still count for mastery, but your level does not change." : {
       "comment" : "Practice settings: explains a fixed level"
+    },
+    "≤%@" : {
+      "comment" : "Bet ramp table: this true count or less, e.g. '≤+1'"
     }
   },
   "version" : "1.0"

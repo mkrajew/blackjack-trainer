@@ -30,7 +30,21 @@
       ],
       "exam": { "drill": "deckCountdown", "level": 5, "checks": 2, "questions": 3, "passAt": 3 }
     },
-    { "id": "true-count-and-betting", "number": 3, "title": "chapter.true-count-and-betting.title", "available": false },
+    {
+      "id": "true-count-and-betting",
+      "number": 3,
+      "title": "chapter.true-count-and-betting.title",
+      "available": true,
+      "drills": ["decksRemaining", "trueCount", "betting", "countToBet"],
+      "milestones": [
+        { "id": "decks-by-eye", "title": "milestone.true-count-and-betting.decks-by-eye", "kind": "level", "drill": "decksRemaining", "level": 3 },
+        { "id": "negative-counts", "title": "milestone.true-count-and-betting.negative-counts", "kind": "level", "drill": "trueCount", "level": 2 },
+        { "id": "true-count", "title": "milestone.true-count-and-betting.true-count", "kind": "level", "drill": "trueCount", "level": 5 },
+        { "id": "betting", "title": "milestone.true-count-and-betting.betting", "kind": "level", "drill": "betting", "level": 3 },
+        { "id": "count-to-bet", "title": "milestone.true-count-and-betting.count-to-bet", "kind": "level", "drill": "countToBet", "level": 3 }
+      ],
+      "exam": { "drill": "countToBet", "level": 3, "questions": 32, "passAt": 30 }
+    },
     {
       "id": "deviations",
       "number": 4,
