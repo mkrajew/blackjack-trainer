@@ -2,7 +2,7 @@
 """Writes the DesignSystem color assets and `Palette.swift` from the color tables in docs/DESIGN.md.
 
 DESIGN.md is the source of truth for colors. This script reads its tables ("App surfaces and text", "Status",
-"Board", "Playing cards" and "Actions") and writes:
+"Board", "Playing cards", "Actions" and "Mistake heatmap") and writes:
 - one color set per token, with an Any and a Dark appearance, under App/DesignSystem/Colors.xcassets;
 - App/DesignSystem/Foundations/Palette.swift, the Swift names for those assets (and the list the gallery shows);
 - the app's AccentColor (the global tint of system controls), from the `accent` token.
@@ -33,6 +33,7 @@ GROUPS = {
     "Board (drill table)": ("Board", "Board (drill table)"),
     "Playing cards": ("Cards", "Playing cards"),
     "Actions (strategy chart, legend, summary pills)": ("Actions", "Actions (strategy chart, legend, summary pills)"),
+    "Mistake heatmap (Stats)": ("Heatmap", "Mistake heatmap (Stats)"),
 }
 ACTION_TOKENS = {"Hit": "hit", "Stand": "stand", "Double (D, Ds)": "double", "Split": "split", "Surrender": "surrender"}
 ACTION_USE = "strategy chart cells, legend tags and summary pills"

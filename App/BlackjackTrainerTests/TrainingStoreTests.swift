@@ -170,6 +170,23 @@ struct TrainingStoreTests {
         #expect(try store.answers(for: [.hiLoValues], limit: 50) == values)
     }
 
+    @Test("Answers since a date: only these drills, from that date on, oldest first")
+    func answersSince() throws {
+        let first = (0..<3).map { answer("hard-12-vs-\($0 + 2)", correct: true, at: Double($0)) }
+        let values = (0..<2).map { answer("hi-lo:\($0 + 2)", drill: .hiLoValues, correct: false, at: 50 + Double($0)) }
+        let second = (0..<3).map { answer("soft-17-vs-\($0 + 2)", correct: $0 != 1, at: 100 + Double($0)) }
+        try store.record(session(second), finishedAt: start.addingTimeInterval(110))
+        try store.record(session(first), finishedAt: start.addingTimeInterval(10))
+        try store.record(session(values, drill: .hiLoValues), finishedAt: start.addingTimeInterval(60))
+
+        #expect(try store.answers(for: [.strategyFlashcards], since: nil) == first + second)
+        #expect(
+            try store.answers(for: [.strategyFlashcards], since: start.addingTimeInterval(2)) == [first[2]] + second)
+        #expect(
+            try store.answers(for: [.strategyFlashcards, .hiLoValues], since: start.addingTimeInterval(50)).count == 5)
+        #expect(try store.answers(for: [.rulesQuiz], since: nil).isEmpty)
+    }
+
     @Test("Practice days: one per day with a finished session, oldest first")
     func practiceDays() throws {
         let hour: TimeInterval = 3_600

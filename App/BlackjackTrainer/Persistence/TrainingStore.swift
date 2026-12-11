@@ -103,6 +103,18 @@ final class TrainingStore {
         return try context.fetch(descriptor).compactMap(\.answerRecord).reversed()
     }
 
+    /// Every answer of these drills on or after `start` (all of them when `nil`), oldest first: the Stats charts and
+    /// the strategy heatmap.
+    func answers(for drills: Set<DrillKind>, since start: Date?) throws -> [AnswerRecord] {
+        let names = drills.map(\.rawValue)
+        let from = start ?? .distantPast
+        let descriptor = FetchDescriptor<StoredAnswer>(
+            predicate: #Predicate { names.contains($0.drill) && $0.date >= from },
+            sortBy: [SortDescriptor(\.date)]
+        )
+        return try context.fetch(descriptor).compactMap(\.answerRecord)
+    }
+
     /// The days with at least one finished session, as the start of each day in `calendar`, oldest first: the
     /// streak and the week strip.
     func practiceDays(calendar: Calendar = .current) throws -> [Date] {

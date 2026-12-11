@@ -85,7 +85,20 @@ Muted tints, one per action, so the chart reads as a picture. The letter is alwa
 | Split | P | `#E5DDF2` | `#3D2A66` | `#322A48` | `#DDD0F5` |
 | Surrender | R | `#E6E3DE` | `#3F3B35` | `#33312D` | `#DDD8CF` |
 
-These tints are reused later for the strategy heatmap legend (Stats) and the Library chart.
+These tints are reused for the action legend under the strategy heatmap (Stats) and the Library chart.
+
+### Mistake heatmap (Stats)
+
+The strategy heatmap colours each chart cell by how often the user answers it wrong (latest 10 answers). One warm ramp, lightest for few mistakes; the chart letter stays in every cell. A cell never asked is `background` with a 1 pt `separator` ring and a `textSecondary` letter; a cell always answered right is `surface` with a `textPrimary` letter.
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `heatLow` | `#FCE3D3` | `#3B2014` | Heatmap cell wrong in under 15 % of answers |
+| `onHeatLow` | `#7A2A0A` | `#F5C6AE` | Letter on `heatLow` |
+| `heatMedium` | `#F7B08F` | `#6B2D17` | Heatmap cell wrong in 15–35 % of answers |
+| `onHeatMedium` | `#5A1A03` | `#FFD8C6` | Letter on `heatMedium` |
+| `heatHigh` | `#C2361F` | `#F26A52` | Heatmap cell wrong in 35 % of answers or more |
+| `onHeatHigh` | `#FFFFFF` | `#1F0500` | Letter on `heatHigh` |
 
 ### Contrast
 
@@ -122,6 +135,9 @@ WCAG 2.1 AA: 4.5:1 for text, 3:1 for large text and for non-text UI (icons, ring
 | `onDouble` | `double` | chart D / Ds | 8.1 | 9.1 | 4.5 |
 | `onSplit` | `split` | chart P | 9.3 | 9.2 | 4.5 |
 | `onSurrender` | `surrender` | chart R | 8.7 | 9.1 | 4.5 |
+| `onHeatLow` | `heatLow` | heatmap letter, few mistakes | 7.9 | 9.7 | 4.5 |
+| `onHeatMedium` | `heatMedium` | heatmap letter, some mistakes | 7.3 | 7.9 | 4.5 |
+| `onHeatHigh` | `heatHigh` | heatmap letter, many mistakes | 5.5 | 6.4 | 4.5 |
 
 Notes:
 - iOS `secondaryLabel` on white is about 3.5:1, so we use our own `textSecondary` instead.
@@ -263,6 +279,12 @@ When the cards stop, a system sheet rises with the custom keypad.
 
 ### Strategy flashcard and running count drill
 Full-screen covers over the tab bar: board, top bar and timer as above. Flashcard: dealer zone at the top, player zone in the middle, answer pad at the bottom. Running count: one card at a time in the center (156 pt), the hint "The count is never shown. A check comes at a random moment." at the bottom until the first check.
+
+### Stats
+- Large title "Stats", settings in the toolbar; before the first session a `ContentUnavailableView`.
+- Progress: a segmented picker of the chapters, three stat tiles (accuracy, average answer time, answers in the last 30 days), then two Swift Charts in `accent`: accuracy per day (line and points, 0–100 %) and average answer time per day (bars). Every point reads its day and value in VoiceOver.
+- Practice calendar: stat tiles (current streak, longest streak, days practised), the month with chevron buttons to earlier months, practised days as `accent` circles with an `onAccent` number, today with a 2 pt `accent` ring.
+- Strategy mistakes: a segmented picker (hard, soft, pairs), the heatmap with the chart fragment's grid and letters in the heat ramp (see Mistake heatmap), the heat legend, the action legend, and "Most missed": the three hands with the highest error rate and their right play as an action tag. A cell reads as "Hard 16 against 10: stand, 3 of 10 wrong".
 
 ### Session summary
 - Toolbar: Done (prominent). Title "Session complete", then the drill and its settings in `textSecondary`.

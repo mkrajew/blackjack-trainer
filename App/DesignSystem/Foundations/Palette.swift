@@ -133,6 +133,26 @@ public nonisolated enum Palette {
     /// Surrender letter and label on `surrender`.
     public static let onSurrender = Color("onSurrender", bundle: #bundle)
 
+    // MARK: Mistake heatmap (Stats)
+
+    /// Heatmap cell wrong in under 15 % of answers.
+    public static let heatLow = Color("heatLow", bundle: #bundle)
+
+    /// Letter on `heatLow`.
+    public static let onHeatLow = Color("onHeatLow", bundle: #bundle)
+
+    /// Heatmap cell wrong in 15–35 % of answers.
+    public static let heatMedium = Color("heatMedium", bundle: #bundle)
+
+    /// Letter on `heatMedium`.
+    public static let onHeatMedium = Color("onHeatMedium", bundle: #bundle)
+
+    /// Heatmap cell wrong in 35 % of answers or more.
+    public static let heatHigh = Color("heatHigh", bundle: #bundle)
+
+    /// Letter on `heatHigh`.
+    public static let onHeatHigh = Color("onHeatHigh", bundle: #bundle)
+
     // MARK: Gallery
 
     /// A token as the component gallery lists it.
@@ -357,6 +377,41 @@ public nonisolated enum Palette {
                     name: "onSurrender",
                     color: onSurrender,
                     use: "Surrender letter and label on `surrender`"
+                ),
+            ]
+        ),
+        (
+            "Mistake heatmap (Stats)",
+            [
+                Token(
+                    name: "heatLow",
+                    color: heatLow,
+                    use: "Heatmap cell wrong in under 15 % of answers"
+                ),
+                Token(
+                    name: "onHeatLow",
+                    color: onHeatLow,
+                    use: "Letter on `heatLow`"
+                ),
+                Token(
+                    name: "heatMedium",
+                    color: heatMedium,
+                    use: "Heatmap cell wrong in 15–35 % of answers"
+                ),
+                Token(
+                    name: "onHeatMedium",
+                    color: onHeatMedium,
+                    use: "Letter on `heatMedium`"
+                ),
+                Token(
+                    name: "heatHigh",
+                    color: heatHigh,
+                    use: "Heatmap cell wrong in 35 % of answers or more"
+                ),
+                Token(
+                    name: "onHeatHigh",
+                    color: onHeatHigh,
+                    use: "Letter on `heatHigh`"
                 ),
             ]
         ),

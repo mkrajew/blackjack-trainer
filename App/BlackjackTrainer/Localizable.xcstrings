@@ -2,7 +2,7 @@
   "sourceLanguage" : "en",
   "strings" : {
     "%@ against %@" : {
-      "comment" : "A flashcard mistake in the summary, e.g. 'Soft 17 against 3'\nPart of a strategy rule, e.g. 'double against 3–6' or 'hit against 2 and 7–A'",
+      "comment" : "A flashcard mistake in the summary, e.g. 'Soft 17 against 3'\nPart of a strategy rule, e.g. 'double against 3–6' or 'hit against 2 and 7–A'\nStats tab: a strategy hand, e.g. 'Hard 16 against Ten'",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -101,6 +101,17 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ · %2$lld of %3$lld"
+          }
+        }
+      }
+    },
+    "%@, %lld answered" : {
+      "comment" : "VoiceOver value of a day in the accuracy chart, e.g. '85%, 20 answered'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$lld answered"
           }
         }
       }
@@ -205,6 +216,17 @@
         }
       }
     },
+    "%lld of %lld wrong" : {
+      "comment" : "Stats tab: how often a hand was answered wrong, e.g. '3 of 10 wrong'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld wrong"
+          }
+        }
+      }
+    },
     "%lld questions · %@" : {
       "comment" : "Exam condition of another drill, e.g. '20 questions · 2 s per card'",
       "localizations" : {
@@ -236,7 +258,7 @@
     },
     "About" : {},
     "Accuracy" : {
-      "comment" : "Session summary: label under the accuracy numeral"
+      "comment" : "Session summary: label under the accuracy numeral\nStats chart axis\nStats tab stat: share of right answers\nStats tab: title of the accuracy chart"
     },
     "Adaptive" : {
       "comment" : "Practice setting: the level follows the user's answers"
@@ -245,11 +267,17 @@
       "comment" : "VoiceOver label of a button that adds a card of this rank to a hand"
     },
     "All your training history and levels will be deleted. This cannot be undone." : {},
+    "Answers" : {
+      "comment" : "Stats tab stat: questions answered in the period"
+    },
     "As you master them" : {
       "comment" : "Flashcard setting: categories join one by one"
     },
     "Average answer" : {
       "comment" : "Session summary stat: average answer time"
+    },
+    "Average answer time" : {
+      "comment" : "Stats tab stat\nStats tab: title of the answer time chart"
     },
     "Based on your last %lld answers" : {
       "comment" : "Session summary"
@@ -289,6 +317,9 @@
     },
     "Cards seen" : {
       "comment" : "Session summary stat: cards seen"
+    },
+    "Chapter" : {
+      "comment" : "Stats tab: picker of the chapter the charts show"
     },
     "Chapter %lld exam" : {
       "comment" : "Continue: the next step is the chapter exam, e.g. 'Chapter 1 exam'\nExam start screen title, e.g. 'Chapter 1 exam'"
@@ -465,6 +496,18 @@
     "Counting" : {},
     "Counting system" : {},
     "Counting system not available" : {},
+    "Current streak" : {
+      "comment" : "Stats tab stat: days in a row up to today"
+    },
+    "Day" : {
+      "comment" : "Stats chart axis"
+    },
+    "Days practised" : {
+      "comment" : "Stats tab stat: days with practice ever"
+    },
+    "Days practised: %lld" : {
+      "comment" : "Stats calendar: days with practice in the month shown, e.g. 'Days practised: 12'"
+    },
     "Dealer" : {
       "comment" : "Board zone label above the dealer's cards"
     },
@@ -564,7 +607,7 @@
       "comment" : "Exam condition"
     },
     "Hands" : {
-      "comment" : "Practice settings section: which flashcard hands to ask\nSession summary stat: hands seen"
+      "comment" : "Practice settings section: which flashcard hands to ask\nSession summary stat: hands seen\nStats tab: picker of the part of the strategy chart"
     },
     "Hands-free training" : {},
     "Haptics" : {},
@@ -1291,6 +1334,9 @@
     "Hits" : {
       "comment" : "Dealer on soft 17: the dealer takes another card"
     },
+    "How often you answer each hand wrong, from your latest %lld answers to it. The chart follows the rules in Settings." : {
+      "comment" : "Stats tab: what the strategy heatmap shows, e.g. 'latest 10 answers'"
+    },
     "I know basic strategy" : {
       "comment" : "Onboarding answer: opens the chapter 1 test-out"
     },
@@ -1314,6 +1360,9 @@
     },
     "Know this already? Pass the exam to skip ahead." : {
       "comment" : "Learn map, under the exam button: test-out"
+    },
+    "Last %lld days" : {
+      "comment" : "Stats tab: the period the charts cover, e.g. 'Last 30 days'"
     },
     "Late surrender" : {},
     "Learn" : {},
@@ -3397,6 +3446,9 @@
       "comment" : "Session summary: the level went up, e.g. 'Level up: A card every 1 s'"
     },
     "Library" : {},
+    "Longest streak" : {
+      "comment" : "Stats tab stat: most days in a row ever"
+    },
     "Lose %@" : {
       "comment" : "Rules quiz answer: the player loses, e.g. 'Lose 10'"
     },
@@ -3533,6 +3585,9 @@
       "comment" : "Session summary section title"
     },
     "More counting systems will come in a later version." : {},
+    "Most missed" : {
+      "comment" : "Stats tab: the strategy hands answered wrong most often"
+    },
     "Needs review" : {
       "comment" : "Learn map badge on a passed chapter"
     },
@@ -3545,6 +3600,9 @@
     "Next card" : {
       "comment" : "Deck countdown: flips the next card"
     },
+    "Next month" : {
+      "comment" : "Stats calendar button"
+    },
     "No answer" : {
       "comment" : "Session summary: the time ran out"
     },
@@ -3554,9 +3612,15 @@
     "No answer in time, the count was %@" : {
       "comment" : "Session summary: a count that timed out"
     },
+    "No answers in this chapter in the last %lld days." : {
+      "comment" : "Stats tab: a chapter without answers in the charts' period, e.g. 'last 30 days'"
+    },
     "No basic strategy chart covers these rules yet, so strategy drills cannot use them." : {},
     "No hints or feedback until the end" : {
       "comment" : "Exam condition"
+    },
+    "No practice" : {
+      "comment" : "VoiceOver: a day without practice in the calendar"
     },
     "No statistics yet" : {},
     "No strategy chart for these rules" : {},
@@ -3657,6 +3721,9 @@
     "Practice at a fixed level does not change your level." : {
       "comment" : "Session summary for a fixed level session"
     },
+    "Practice calendar" : {
+      "comment" : "Stats tab: title of the streak calendar"
+    },
     "Practice these mistakes" : {
       "comment" : "Starts another session; missed hands come back first"
     },
@@ -3665,6 +3732,18 @@
     },
     "Practice today to start one" : {
       "comment" : "Learn map, next to 'No streak yet'"
+    },
+    "Practise strategy flashcards to fill in the chart." : {
+      "comment" : "Stats tab: under an empty strategy heatmap"
+    },
+    "Practised" : {
+      "comment" : "VoiceOver: a day with practice in the calendar"
+    },
+    "Previous month" : {
+      "comment" : "Stats calendar button"
+    },
+    "Progress" : {
+      "comment" : "Stats tab: title of the accuracy and answer time charts"
     },
     "Progress could not be reset" : {},
     "Push: nothing won or lost" : {
@@ -3724,6 +3803,9 @@
     "Same level: %@" : {
       "comment" : "Session summary: the level did not change"
     },
+    "Seconds" : {
+      "comment" : "Stats chart axis"
+    },
     "Session complete" : {
       "comment" : "Session summary title"
     },
@@ -3772,6 +3854,7 @@
     "Starts where you left off and moves with your answers." : {
       "comment" : "Practice settings: explains the adaptive level"
     },
+    "Statistics not available" : {},
     "Stats" : {},
     "Still worth a look" : {
       "comment" : "Exam result section title after a pass with mistakes"
@@ -3779,6 +3862,9 @@
     "Strategy drills need a basic strategy chart for your table rules. Change the rules in Settings." : {},
     "Strategy flashcards" : {
       "comment" : "Drill name"
+    },
+    "Strategy mistakes" : {
+      "comment" : "Stats tab: title of the strategy heatmap"
     },
     "surrender" : {
       "comment" : "A blackjack play inside a sentence, e.g. 'surrender against 10'"
@@ -3795,7 +3881,7 @@
     "Tap a card to add it" : {},
     "Taps you feel for right and wrong answers, count checks and keypad keys." : {},
     "The chapters could not be loaded." : {
-      "comment" : "Learn tab error"
+      "comment" : "Learn tab error\nStats tab error"
     },
     "The clock runs from the first card to your answer." : {
       "comment" : "Hint at the bottom of the deck countdown"
@@ -3854,8 +3940,14 @@
     "Today, not practiced yet" : {
       "comment" : "Week strip cell for VoiceOver"
     },
+    "Today, not practised yet" : {
+      "comment" : "VoiceOver: today in the practice calendar"
+    },
     "Today, practiced" : {
       "comment" : "Week strip cell for VoiceOver"
+    },
+    "Today, practised" : {
+      "comment" : "VoiceOver: today in the practice calendar"
     },
     "Totals and who wins" : {
       "comment" : "Rules quiz level"
