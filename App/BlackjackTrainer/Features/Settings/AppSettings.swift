@@ -43,8 +43,9 @@ final class AppSettings {
         didSet { defaults.set(hapticsEnabled, forKey: Key.hapticsEnabled) }
     }
 
-    /// Developer setting: Practice offers the drills of every available chapter, passed or not, so they can be
-    /// tried before the exams exist. Changes nothing in the training record.
+    /// Developer setting: Practice offers the drills of every available chapter, and the Learn map opens every
+    /// locked chapter with its lessons and exam, so they can be tried without passing the exams before them.
+    /// Changes nothing in the training record.
     var unlocksAllChapters: Bool {
         didSet { defaults.set(unlocksAllChapters, forKey: Key.unlocksAllChapters) }
     }

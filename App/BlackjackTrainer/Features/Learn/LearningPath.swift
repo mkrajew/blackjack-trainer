@@ -24,8 +24,16 @@ struct LearningPath {
     let next: NextStep?
 
     /// Reads what the path needs from the store; `nil` when the shipped chapters or lessons cannot be loaded.
+    /// - Parameter unlocksAllChapters: The developer setting: a locked chapter shows as open, so its lessons and
+    ///   exam can be tried. The training record and Continue are not changed.
     @MainActor
-    init?(training: TrainingStore, rules: RuleSet, now: Date = .now, calendar: Calendar = .current) {
+    init?(
+        training: TrainingStore,
+        rules: RuleSet,
+        unlocksAllChapters: Bool = false,
+        now: Date = .now,
+        calendar: Calendar = .current
+    ) {
         guard let curriculum = Self.curriculum, let lessons = Self.lessons else { return nil }
         let progress = training.progress
         let situations = (try? StrategyChart.builtIn(for: rules)).map(StrategySituation.all(in:)) ?? []
@@ -33,7 +41,8 @@ struct LearningPath {
         for chapter in curriculum.chapters {
             let records =
                 (try? training.answers(for: Set(chapter.drills), limit: Curriculum.reviewWindow)) ?? []
-            statuses[chapter.id] = curriculum.status(of: chapter, progress: progress, records: records, now: now)
+            let status = curriculum.status(of: chapter, progress: progress, records: records, now: now)
+            statuses[chapter.id] = unlocksAllChapters && status == .locked ? .open : status
         }
         self.init(
             curriculum: curriculum,

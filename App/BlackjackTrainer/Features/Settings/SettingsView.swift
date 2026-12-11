@@ -67,7 +67,7 @@ struct SettingsView: View {
                         .foregroundStyle(Palette.textSecondary)
                 }
                 Section {
-                    Toggle("Unlock every chapter in Practice", isOn: $settings.unlocksAllChapters)
+                    Toggle("Unlock every chapter", isOn: $settings.unlocksAllChapters)
                     NavigationLink {
                         DesignSystemGallery()
                     } label: {
@@ -77,7 +77,7 @@ struct SettingsView: View {
                     Text("Developer")
                 } footer: {
                     Text(
-                        "Unlocking chapters lets you try their drills before passing the exams. Your progress stays as it is."
+                        "Unlocking chapters lets you try their lessons, drills and exams before passing the exams before them. Your progress stays as it is."
                     )
                     .foregroundStyle(Palette.textSecondary)
                 }

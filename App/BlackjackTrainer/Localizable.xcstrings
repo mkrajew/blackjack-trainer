@@ -798,6 +798,8 @@
     "True count %@ or more" : {
       "comment" : "Bet ramp row, e.g. 'True count +5 or more'"
     },
+    "Unlock every chapter" : {},
+    "Unlocking chapters lets you try their lessons, drills and exams before passing the exams before them. Your progress stays as it is." : {},
     "What's the running count now?" : {
       "comment" : "Count to bet: running count step"
     },
@@ -5699,8 +5701,6 @@
     "Try again" : {
       "comment" : "Exam result: back to the exam start screen"
     },
-    "Unlock every chapter in Practice" : {},
-    "Unlocking chapters lets you try their drills before passing the exams. Your progress stays as it is." : {},
     "Version" : {},
     "Voice" : {},
     "Well done." : {
