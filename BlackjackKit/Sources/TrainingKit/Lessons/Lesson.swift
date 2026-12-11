@@ -71,6 +71,12 @@ public enum LessonDemo: String, Hashable, Sendable, CaseIterable, Decodable {
     case handValue
     /// Turn cards one at a time and follow the Hi-Lo running count.
     case runningCount
+    /// Set a running count and decks remaining and see the true count, floored.
+    case trueCount
+    /// 100 rounds from a shoe and from a continuous shuffling machine, with the true count of each round.
+    case shoeVersusMachine
+    /// Move the cut card and see how often the true count reaches +2.
+    case penetration
 }
 
 public struct LessonQuestion: Hashable, Sendable, Decodable {

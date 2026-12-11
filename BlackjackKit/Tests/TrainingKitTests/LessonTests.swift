@@ -12,12 +12,15 @@ struct LessonTests {
         library = try LessonLibrary.builtIn()
     }
 
-    @Test("Chapter 1 has three lessons, chapter 2 two")
+    @Test("Chapter 1 has three lessons, chapters 2 and 3 two each")
     func builtIn() throws {
         #expect(
             library.lessons(inChapter: "basic-strategy").map(\.id)
                 == ["rules-of-the-game", "your-moves", "strategy-chart"])
         #expect(library.lessons(inChapter: "running-count").map(\.id) == ["hi-lo-values", "running-count"])
+        #expect(
+            library.lessons(inChapter: "true-count-and-betting").map(\.id)
+                == ["true-count", "when-counting-makes-sense"])
         let curriculum = try Curriculum.builtIn()
         for lesson in library.lessons {
             #expect(curriculum.chapter(lesson.chapter)?.isAvailable == true, "\(lesson.id)")
@@ -159,6 +162,45 @@ struct LessonTests {
         var deck = Counter(system: .hiLo, decks: 1)
         deck.count(Card.deck)
         #expect(deck.runningCount == 0)
+    }
+
+    @Test("The true count lesson's numbers are what the engine says (floored, D16)")
+    func trueCountClaims() {
+        #expect(TrueCount.value(runningCount: 6, decksRemaining: 3) == 2)
+        #expect(TrueCount.value(runningCount: 6, decksRemaining: 1.5) == 4)
+        #expect(TrueCount.value(runningCount: 6, decksRemaining: 1) == 6)
+        #expect(TrueCount.value(runningCount: 6, decksRemaining: 6) == 1)
+        #expect(TrueCount.value(runningCount: -2, decksRemaining: 4) == -1)
+        #expect(TrueCount.value(runningCount: 2.8, decksRemaining: 1) == 2)
+        #expect(BetRamp.standard.units(for: 3) == 4)
+        #expect(BetRamp.standard.units == [1, 2, 4, 6, 8])
+        #expect(RuleSet.standard.decks == 6)
+        #expect(RuleSet.standard.penetration == 0.75)
+    }
+
+    @Test("Shoe versus machine: real rounds; the shoe's true count climbs to +3 and more, the machine's stays at 0")
+    func shoeVersusMachine() throws {
+        let simulation = CountingSimulation(advisor: try StrategyAdvisor())
+        for seed in UInt64(1)...5 {
+            let shoe = simulation.trueCounts(mode: .cutCard(penetration: 0.75), rounds: 100, seed: seed)
+            let machine = simulation.trueCounts(mode: .continuousShuffle, rounds: 100, seed: seed)
+            #expect(shoe.count == 100 && machine.count == 100)
+            #expect(machine.allSatisfy { $0 == 0 })
+            #expect(Set(shoe).count > 3)
+            #expect(simulation.trueCounts(mode: .cutCard(penetration: 0.75), rounds: 100, seed: seed) == shoe)
+        }
+        let many = simulation.trueCounts(mode: .cutCard(penetration: 0.75), rounds: 2000, seed: 9)
+        #expect(many.contains { $0 >= 3 })
+        #expect(many.contains { $0 <= -3 })
+    }
+
+    @Test("Penetration: a deeper cut card gives more rounds at a true count of +2 or more")
+    func penetration() throws {
+        let simulation = CountingSimulation(advisor: try StrategyAdvisor())
+        let shallow = simulation.share(atLeast: 2, penetration: 0.5, rounds: 3000, seed: 4)
+        let deep = simulation.share(atLeast: 2, penetration: 0.85, rounds: 3000, seed: 4)
+        #expect(shallow > 0)
+        #expect(deep > shallow * 1.5, "\(shallow) → \(deep)")
     }
 
     private func cards(_ codes: String) -> [Card] {

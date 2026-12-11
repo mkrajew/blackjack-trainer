@@ -341,6 +341,140 @@
           ]
         }
       ]
+    },
+    {
+      "id": "true-count",
+      "chapter": "true-count-and-betting",
+      "title": "lesson.true-count.title",
+      "cards": [
+        {
+          "id": "why",
+          "title": "lesson.true-count.why.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.true-count.why.text1"},
+            {"type": "text", "text": "lesson.true-count.why.text2"}
+          ]
+        },
+        {
+          "id": "formula",
+          "title": "lesson.true-count.formula.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.true-count.formula.text1"},
+            {"type": "text", "text": "lesson.true-count.formula.text2"}
+          ]
+        },
+        {
+          "id": "decks",
+          "title": "lesson.true-count.decks.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.true-count.decks.text1"},
+            {"type": "text", "text": "lesson.true-count.decks.text2"}
+          ]
+        },
+        {
+          "id": "floor",
+          "title": "lesson.true-count.floor.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.true-count.floor.text1"},
+            {"type": "text", "text": "lesson.true-count.floor.text2"},
+            {"type": "question", "prompt": "lesson.true-count.floor.question", "options": ["lesson.true-count.floor.option1", "lesson.true-count.floor.option2", "lesson.true-count.floor.option3"], "answer": 1, "explanation": "lesson.true-count.floor.explanation"}
+          ]
+        },
+        {
+          "id": "try",
+          "title": "lesson.true-count.try.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.true-count.try.text1"},
+            {"type": "interactive", "demo": "trueCount"}
+          ]
+        },
+        {
+          "id": "betting",
+          "title": "lesson.true-count.betting.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.true-count.betting.text1"},
+            {"type": "text", "text": "lesson.true-count.betting.text2"},
+            {"type": "question", "prompt": "lesson.true-count.betting.question", "options": ["lesson.true-count.betting.option1", "lesson.true-count.betting.option2", "lesson.true-count.betting.option3"], "answer": 1, "explanation": "lesson.true-count.betting.explanation"}
+          ]
+        },
+        {
+          "id": "summary",
+          "title": "lesson.true-count.summary.title",
+          "blocks": [
+            {"type": "summary", "points": ["lesson.true-count.summary.point1", "lesson.true-count.summary.point2", "lesson.true-count.summary.point3", "lesson.true-count.summary.point4"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "when-counting-makes-sense",
+      "chapter": "true-count-and-betting",
+      "title": "lesson.when-counting-makes-sense.title",
+      "cards": [
+        {
+          "id": "why",
+          "title": "lesson.when-counting-makes-sense.why.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.when-counting-makes-sense.why.text1"},
+            {"type": "text", "text": "lesson.when-counting-makes-sense.why.text2"}
+          ]
+        },
+        {
+          "id": "shoe",
+          "title": "lesson.when-counting-makes-sense.shoe.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.when-counting-makes-sense.shoe.text1"},
+            {"type": "text", "text": "lesson.when-counting-makes-sense.shoe.text2"}
+          ]
+        },
+        {
+          "id": "machine",
+          "title": "lesson.when-counting-makes-sense.machine.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.when-counting-makes-sense.machine.text1"},
+            {"type": "interactive", "demo": "shoeVersusMachine"}
+          ]
+        },
+        {
+          "id": "spot",
+          "title": "lesson.when-counting-makes-sense.spot.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.when-counting-makes-sense.spot.text1"},
+            {"type": "text", "text": "lesson.when-counting-makes-sense.spot.text2"}
+          ]
+        },
+        {
+          "id": "penetration",
+          "title": "lesson.when-counting-makes-sense.penetration.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.when-counting-makes-sense.penetration.text1"},
+            {"type": "interactive", "demo": "penetration"}
+          ]
+        },
+        {
+          "id": "decks",
+          "title": "lesson.when-counting-makes-sense.decks.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.when-counting-makes-sense.decks.text1"}
+          ]
+        },
+        {
+          "id": "check",
+          "title": "lesson.when-counting-makes-sense.check.title",
+          "blocks": [
+            {"type": "question", "prompt": "lesson.when-counting-makes-sense.check.question1", "options": ["lesson.when-counting-makes-sense.check.option11", "lesson.when-counting-makes-sense.check.option12"], "answer": 1, "explanation": "lesson.when-counting-makes-sense.check.explanation1"},
+            {"type": "question", "prompt": "lesson.when-counting-makes-sense.check.question2", "options": ["lesson.when-counting-makes-sense.check.option21", "lesson.when-counting-makes-sense.check.option22"], "answer": 0, "explanation": "lesson.when-counting-makes-sense.check.explanation2"},
+            {"type": "question", "prompt": "lesson.when-counting-makes-sense.check.question3", "options": ["lesson.when-counting-makes-sense.check.option31", "lesson.when-counting-makes-sense.check.option32", "lesson.when-counting-makes-sense.check.option33"], "answer": 1, "explanation": "lesson.when-counting-makes-sense.check.explanation3"}
+          ]
+        },
+        {
+          "id": "summary",
+          "title": "lesson.when-counting-makes-sense.summary.title",
+          "blocks": [
+            {"type": "summary", "points": ["lesson.when-counting-makes-sense.summary.point1", "lesson.when-counting-makes-sense.summary.point2", "lesson.when-counting-makes-sense.summary.point3", "lesson.when-counting-makes-sense.summary.point4", "lesson.when-counting-makes-sense.summary.point5"]}
+          ]
+        }
+      ]
     }
   ]
 }

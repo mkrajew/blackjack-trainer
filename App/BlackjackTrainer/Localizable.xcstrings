@@ -2957,6 +2957,765 @@
         }
       }
     },
+    "lesson.true-count.betting.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At +3 the default ramp bets 4 units."
+          }
+        }
+      }
+    },
+    "lesson.true-count.betting.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 units"
+          }
+        }
+      }
+    },
+    "lesson.true-count.betting.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 units"
+          }
+        }
+      }
+    },
+    "lesson.true-count.betting.option3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "8 units"
+          }
+        }
+      }
+    },
+    "lesson.true-count.betting.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With the default ramp (≤ +1: 1, +2: 2, +3: 4, +4: 6, +5 or more: 8 units), what do you bet at a true count of +3?"
+          }
+        }
+      }
+    },
+    "lesson.true-count.betting.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The true count tells you when the shoe favours you. Bet the minimum while it does not, and raise the bet as the true count climbs."
+          }
+        }
+      }
+    },
+    "lesson.true-count.betting.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A bet ramp says how many units to bet at each true count. The app uses units, never money; you can change the ramp in Settings."
+          }
+        }
+      }
+    },
+    "lesson.true-count.betting.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bet with the true count"
+          }
+        }
+      }
+    },
+    "lesson.true-count.decks.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nobody counts the cards left. Look at the discard tray: how many decks are in it? Take that from the decks the shoe started with."
+          }
+        }
+      }
+    },
+    "lesson.true-count.decks.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Judge in half-deck steps. Six decks with 2.5 in the tray leave 3.5 decks."
+          }
+        }
+      }
+    },
+    "lesson.true-count.decks.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decks remaining, by eye"
+          }
+        }
+      }
+    },
+    "lesson.true-count.floor.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "−2 ÷ 4 = −0.5, and rounding down gives −1, not 0."
+          }
+        }
+      }
+    },
+    "lesson.true-count.floor.option1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0"
+          }
+        }
+      }
+    },
+    "lesson.true-count.floor.option2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "−1"
+          }
+        }
+      }
+    },
+    "lesson.true-count.floor.option3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "−2"
+          }
+        }
+      }
+    },
+    "lesson.true-count.floor.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Running count −2 with 4 decks left. What is the true count?"
+          }
+        }
+      }
+    },
+    "lesson.true-count.floor.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The true count is rounded down to a whole number, also below zero: +2.8 is +2, and −0.5 is −1."
+          }
+        }
+      }
+    },
+    "lesson.true-count.floor.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That is how the strategy indices in chapter 4 are defined: a play changes only once the true count has fully reached its index."
+          }
+        }
+      }
+    },
+    "lesson.true-count.floor.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Always round down"
+          }
+        }
+      }
+    },
+    "lesson.true-count.formula.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The true count is the running count divided by the decks still in the shoe: the surplus of high cards per deck."
+          }
+        }
+      }
+    },
+    "lesson.true-count.formula.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Running count +6 with 3 decks left is a true count of +2. The same +6 with 1.5 decks left is +4."
+          }
+        }
+      }
+    },
+    "lesson.true-count.formula.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divide by decks remaining"
+          }
+        }
+      }
+    },
+    "lesson.true-count.summary.point1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "True count = running count ÷ decks remaining."
+          }
+        }
+      }
+    },
+    "lesson.true-count.summary.point2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Judge decks remaining from the discard tray, in half-deck steps."
+          }
+        }
+      }
+    },
+    "lesson.true-count.summary.point3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Round down, also below zero: −0.5 is −1."
+          }
+        }
+      }
+    },
+    "lesson.true-count.summary.point4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bet with the true count, following your bet ramp."
+          }
+        }
+      }
+    },
+    "lesson.true-count.summary.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheat sheet"
+          }
+        }
+      }
+    },
+    "lesson.true-count.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The true count"
+          }
+        }
+      }
+    },
+    "lesson.true-count.try.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change the running count and the decks remaining, and watch the division and the rounding."
+          }
+        }
+      }
+    },
+    "lesson.true-count.try.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try it"
+          }
+        }
+      }
+    },
+    "lesson.true-count.why.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A running count of +6 says six more low cards than high cards have left the shoe. What it is worth depends on how many cards are still to come."
+          }
+        }
+      }
+    },
+    "lesson.true-count.why.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With one deck left, those extra tens and aces are packed into a few hands. With six decks left, they are spread so thin that they hardly matter."
+          }
+        }
+      }
+    },
+    "lesson.true-count.why.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Why the running count is not enough"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.explanation1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The cards go back after every round, so the shoe never runs down."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.explanation2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fewer decks and a deeper cut card both help."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.explanation3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basic strategy keeps the house edge as low as it gets."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.option11" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yes"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.option12" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.option21" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6 decks, 75 % penetration"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.option22" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "8 decks, 60 % penetration"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.option31" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Counting"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.option32" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basic strategy"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.option33" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neither"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.question1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The table uses a continuous shuffling machine. Does counting help?"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.question2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which table is better to count?"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.question3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What still works at a machine table?"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.check.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check yourself"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.decks.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The same running count of +6 is a true count of +6 with 1 deck left and +1 with 6 decks left. Fewer decks make the count swing more."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.decks.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Number of decks"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.machine.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A continuous shuffling machine takes the cards back after every round. The engine plays 100 rounds both ways; each bar is the true count before a round."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.machine.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shoe or shuffling machine"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.penetration.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penetration is how deep the cut card sits. The deeper it is, the more often the count gets high before the shuffle."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.penetration.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penetration"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.shoe.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer deals from a shoe of several decks. A cut card sits about three quarters of the way in."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.shoe.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Played cards go to the discard tray. When the cut card comes out, everything is shuffled and the count starts again."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.shoe.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shoe and cut card"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.spot.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuous shuffler: after each round the dealer puts the used cards into the machine and the discard tray never grows. Counting gains nothing."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.spot.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batch shuffler: two sets of cards take turns, and the discard tray grows as usual. Counting works."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.spot.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spotting a machine"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.summary.point1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shoe or hand shuffle, no continuous shuffler."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.summary.point2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penetration around 75 % or more."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.summary.point3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fewer decks."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.summary.point4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blackjack pays 3:2; avoid 6:5."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.summary.point5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Good rules: dealer stands on soft 17, double after split."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.summary.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheat sheet"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When counting makes sense"
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.why.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The count tracks what is left in the shoe. Many tens and aces left give the player more blackjacks paid 3:2, better doubles and more dealer busts."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.why.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It works only if played cards stay out of play until the shuffle."
+          }
+        }
+      }
+    },
+    "lesson.when-counting-makes-sense.why.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Why counting works"
+          }
+        }
+      }
+    },
     "lesson.your-moves.double-after-split.caption1" : {
       "extractionState" : "manual",
       "localizations" : {
