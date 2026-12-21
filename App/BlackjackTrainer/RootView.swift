@@ -33,7 +33,7 @@ struct RootView: View {
         .fullScreenCover(item: $destination) { destination in
             switch destination {
             case .lesson(let lesson): LessonView(lesson: lesson)
-            case .intro(let scenario): IntroRoundView(scenario: scenario)
+            case .intro(let scenario): IntroFlowView(start: scenario)
             case .practice(let setup): DrillSessionView(setup: setup)
             case .exam(let chapter): ExamSessionView(chapter: chapter)
             }

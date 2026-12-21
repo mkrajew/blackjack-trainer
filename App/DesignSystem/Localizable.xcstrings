@@ -49,6 +49,9 @@
     "Close" : {
       "comment" : "Drill board button that ends the drill"
     },
+    "clubs" : {
+      "comment" : "Card suit for VoiceOver"
+    },
     "Correct" : {
       "comment" : "VoiceOver value of the tapped answer button when the answer was right"
     },
@@ -58,8 +61,17 @@
     "Delete" : {
       "comment" : "Count keypad key that deletes the last digit"
     },
+    "diamonds" : {
+      "comment" : "Card suit for VoiceOver"
+    },
     "Double" : {
       "comment" : "Answer button: double the bet and take exactly one more card"
+    },
+    "double, else hit" : {
+      "comment" : "Strategy chart legend: what the letter D means (double if allowed, otherwise hit)"
+    },
+    "double, else stand" : {
+      "comment" : "Strategy chart legend: what the letters Ds mean (double if allowed, otherwise stand)"
     },
     "Eight" : {
       "comment" : "Card rank for VoiceOver"
@@ -75,6 +87,12 @@
     },
     "Four" : {
       "comment" : "Card rank for VoiceOver"
+    },
+    "hearts" : {
+      "comment" : "Card suit for VoiceOver"
+    },
+    "hit" : {
+      "comment" : "Strategy chart legend: what the letter H means"
     },
     "Hit" : {
       "comment" : "Answer button: take another card"
@@ -94,11 +112,11 @@
     "Not practised" : {
       "comment" : "Strategy heatmap legend: a hand never asked in the flashcards"
     },
-    "OK" : {
-      "comment" : "Count keypad button that submits the count"
-    },
     "Often wrong" : {
       "comment" : "Strategy heatmap legend: a hand answered wrong most often"
+    },
+    "OK" : {
+      "comment" : "Count keypad button that submits the count"
     },
     "Pause" : {
       "comment" : "Drill board button that pauses the drill"
@@ -121,14 +139,38 @@
     "Sometimes wrong" : {
       "comment" : "Strategy heatmap legend: a hand answered wrong fairly often"
     },
+    "spades" : {
+      "comment" : "Card suit for VoiceOver"
+    },
+    "split" : {
+      "comment" : "Strategy chart legend: what the letter P means"
+    },
     "Split" : {
       "comment" : "Answer button: split a pair into two hands"
+    },
+    "split if double after split, else hit" : {
+      "comment" : "Strategy chart legend: what the letters Ph mean"
+    },
+    "stand" : {
+      "comment" : "Strategy chart legend: what the letter S means"
     },
     "Stand" : {
       "comment" : "Answer button: take no more cards"
     },
+    "surrender" : {
+      "comment" : "Strategy chart legend: what the letter R means"
+    },
     "Surrender" : {
       "comment" : "Answer button: give up the hand and half the bet"
+    },
+    "surrender, else hit" : {
+      "comment" : "Strategy chart legend: what the letters Rh mean (surrender if allowed, otherwise hit)"
+    },
+    "surrender, else split" : {
+      "comment" : "Strategy chart legend: what the letters Rp mean (surrender if allowed, otherwise split)"
+    },
+    "surrender, else stand" : {
+      "comment" : "Strategy chart legend: what the letters Rs mean (surrender if allowed, otherwise stand)"
     },
     "Take insurance" : {
       "comment" : "Answer button: accept the insurance bet"
@@ -142,8 +184,6 @@
     "Time left" : {
       "comment" : "VoiceOver label of the answer timer bar"
     },
-    "Turn face down" : {},
-    "Turn face up" : {},
     "Two" : {
       "comment" : "Card rank for VoiceOver"
     },
@@ -152,48 +192,6 @@
     },
     "Your answer" : {
       "comment" : "VoiceOver label of the count keypad display"
-    },
-    "clubs" : {
-      "comment" : "Card suit for VoiceOver"
-    },
-    "diamonds" : {
-      "comment" : "Card suit for VoiceOver"
-    },
-    "double, else hit" : {
-      "comment" : "Strategy chart legend: what the letter D means (double if allowed, otherwise hit)"
-    },
-    "double, else stand" : {
-      "comment" : "Strategy chart legend: what the letters Ds mean (double if allowed, otherwise stand)"
-    },
-    "hearts" : {
-      "comment" : "Card suit for VoiceOver"
-    },
-    "hit" : {
-      "comment" : "Strategy chart legend: what the letter H means"
-    },
-    "spades" : {
-      "comment" : "Card suit for VoiceOver"
-    },
-    "split" : {
-      "comment" : "Strategy chart legend: what the letter P means"
-    },
-    "split if double after split, else hit" : {
-      "comment" : "Strategy chart legend: what the letters Ph mean"
-    },
-    "stand" : {
-      "comment" : "Strategy chart legend: what the letter S means"
-    },
-    "surrender" : {
-      "comment" : "Strategy chart legend: what the letter R means"
-    },
-    "surrender, else hit" : {
-      "comment" : "Strategy chart legend: what the letters Rh mean (surrender if allowed, otherwise hit)"
-    },
-    "surrender, else split" : {
-      "comment" : "Strategy chart legend: what the letters Rp mean (surrender if allowed, otherwise split)"
-    },
-    "surrender, else stand" : {
-      "comment" : "Strategy chart legend: what the letters Rs mean (surrender if allowed, otherwise stand)"
     }
   },
   "version" : "1.0"

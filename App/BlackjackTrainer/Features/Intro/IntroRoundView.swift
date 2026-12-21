@@ -11,6 +11,9 @@ import TrainingKit
 /// scenario is.
 struct IntroRoundView: View {
     let scenario: IntroScenario
+    /// The guided round that follows, if any: after this one the user goes straight on to it.
+    let next: IntroScenario?
+    let onNext: () -> Void
 
     @Environment(TrainingStore.self) private var training
     @Environment(\.dismiss) private var dismiss
@@ -33,8 +36,10 @@ struct IntroRoundView: View {
         case over
     }
 
-    init(scenario: IntroScenario) {
+    init(scenario: IntroScenario, next: IntroScenario? = nil, onNext: @escaping () -> Void = {}) {
         self.scenario = scenario
+        self.next = next
+        self.onNext = onNext
         _game = State(initialValue: try? IntroGame(scenario: scenario, seed: .random(in: .min ... .max)))
     }
 
@@ -81,7 +86,11 @@ struct IntroRoundView: View {
                     play(PlayerAction($0))
                 }
             case .insurance:
-                CoachNote(text: insuranceText)
+                if let note = game?.note {
+                    CoachNote(key: note)
+                } else {
+                    CoachNote(text: insuranceText)
+                }
                 InsurancePad { takes in
                     game?.resolveInsurance(takes: takes)
                     pump()
@@ -92,6 +101,10 @@ struct IntroRoundView: View {
                 }
                 if game?.isLastRound == false {
                     bigButton(Text("Next round", comment: "Introduction: deals the next round"), action: nextRound)
+                } else if let next {
+                    bigButton(
+                        Text("Next: \(next.localizedTitle)", comment: "Introduction: goes on to the next guided round"),
+                        action: onNext)
                 } else {
                     bigButton(Text("Done", comment: "Introduction: ends the guided round"), action: { dismiss() })
                 }
@@ -202,6 +215,32 @@ extension IntroScenario {
     /// The title from the String Catalog (the JSON holds the key).
     var localizedTitle: String {
         String(localized: String.LocalizationValue(title))
+    }
+}
+
+/// The guided rounds of a chapter one after the other: finishing a round opens the next without a trip to the Learn
+/// map. The last one ends with Done.
+struct IntroFlowView: View {
+    @State private var scenario: IntroScenario
+    private let rounds: [IntroScenario]
+
+    init(start: IntroScenario) {
+        _scenario = State(initialValue: start)
+        rounds = (try? IntroLibrary.builtIn().scenarios(inChapter: start.chapter)) ?? [start]
+    }
+
+    private var next: IntroScenario? {
+        guard let index = rounds.firstIndex(where: { $0.id == scenario.id }), rounds.indices.contains(index + 1)
+        else { return nil }
+        return rounds[index + 1]
+    }
+
+    var body: some View {
+        IntroRoundView(scenario: scenario, next: next) {
+            if let next { withAnimation(Motion.standard) { scenario = next } }
+        }
+        .id(scenario.id)
+        .transition(.opacity)
     }
 }
 

@@ -185,6 +185,9 @@ public struct TableGame: Sendable {
     private mutating func apply(_ change: (inout Round) throws -> Void) {
         guard var round else { return }
         let before = round.revealedCards.count
+        let handsBefore = round.spots.map(\.hands.count)
+        var actingHand: (spot: Int, hand: Int)?
+        if case .player(let spot, let hand) = round.phase { actingHand = (spot, hand) }
         do {
             try change(&round)
         } catch {
@@ -192,8 +195,13 @@ public struct TableGame: Sendable {
         }
         self.round = round
         let new = Array(round.revealedCards[before...])
+        // A split: the pair is parted first, then each new hand gets its card.
+        var split: (spot: Int, hand: Int)?
+        if let acting = actingHand, round.spots[acting.spot].hands.count > handsBefore[acting.spot] {
+            split = acting
+        }
         guard round.phase == .finished else {
-            pending.append(Frame(snapshot: snapshot(of: round, dealerCards: 1, newCards: new.count), cards: new))
+            pending += playerFrames(of: round, cards: new, split: split, dealerCards: 1, settled: false)
             return
         }
         // The dealer's cards after the up card come last: the hole card, then the dealer's hits.
@@ -201,15 +209,11 @@ public struct TableGame: Sendable {
         let playerCards = Array(new.dropLast(min(dealerReveals, new.count)))
         let dealerCards = Array(new.suffix(min(dealerReveals, new.count)))
         if dealerCards.isEmpty {
-            pending.append(
-                Frame(
-                    snapshot: snapshot(
-                        of: round, dealerCards: round.dealer.cards.count, settled: true, newCards: playerCards.count),
-                    cards: playerCards))
+            pending += playerFrames(
+                of: round, cards: playerCards, split: split, dealerCards: round.dealer.cards.count, settled: true)
             return
         }
-        pending.append(
-            Frame(snapshot: snapshot(of: round, dealerCards: 1, newCards: playerCards.count), cards: playerCards))
+        pending += playerFrames(of: round, cards: playerCards, split: split, dealerCards: 1, settled: false)
         let shownBefore = round.dealer.cards.count - dealerCards.count
         for (offset, card) in dealerCards.enumerated() {
             let shown = shownBefore + offset + 1
@@ -217,6 +221,44 @@ public struct TableGame: Sendable {
             pending.append(
                 Frame(snapshot: snapshot(of: round, dealerCards: shown, settled: last, newCards: 1), cards: [card]))
         }
+    }
+
+    /// The frames for the player's cards of one move: one frame with all of them, or after a split a frame with the
+    /// pair parted (one card per hand) and then one frame per card that joins a hand.
+    private func playerFrames(
+        of round: Round, cards: [Card], split: (spot: Int, hand: Int)?, dealerCards: Int, settled: Bool
+    ) -> [Frame] {
+        guard let split, !cards.isEmpty else {
+            return [
+                Frame(
+                    snapshot: snapshot(of: round, dealerCards: dealerCards, settled: settled, newCards: cards.count),
+                    cards: cards)
+            ]
+        }
+        let final = snapshot(of: round, dealerCards: dealerCards, settled: settled, newCards: 1)
+        // The hands from the split hand on got one card each, in order; take those cards off to see the pair parted.
+        let joined = (split.hand..<min(split.hand + cards.count, final.seats[split.spot].hands.count))
+        var shown = final
+        shown.isSettled = false
+        for index in joined {
+            var hand = shown.seats[split.spot].hands[index]
+            hand.outcome = nil
+            hand.net = nil
+            hand.hand = Hand(Array(hand.hand.cards.dropLast()), isFromSplit: hand.hand.isFromSplit)
+            shown.seats[split.spot].hands[index] = hand
+        }
+        shown.newCards = 0
+        var frames = [Frame(snapshot: shown, cards: [])]
+        for (offset, index) in joined.enumerated() {
+            shown.seats[split.spot].hands[index].hand = final.seats[split.spot].hands[index].hand
+            var frame = shown
+            frame.newCards = 1
+            if offset == joined.count - 1 {
+                frame = final
+            }
+            frames.append(Frame(snapshot: frame, cards: [cards[offset]]))
+        }
+        return frames
     }
 
     /// One frame per card of the first deal: a card to each spot, the dealer's up card, a second card to each

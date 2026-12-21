@@ -2,7 +2,7 @@
   "lessons": [
     {
       "id": "rules-of-the-game",
-      "chapter": "basic-strategy",
+      "chapter": "the-game",
       "title": "lesson.rules-of-the-game.title",
       "cards": [
         {
@@ -82,7 +82,7 @@
     },
     {
       "id": "your-moves",
-      "chapter": "basic-strategy",
+      "chapter": "the-game",
       "title": "lesson.your-moves.title",
       "cards": [
         {

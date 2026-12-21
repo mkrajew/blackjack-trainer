@@ -73,6 +73,8 @@ public struct IntroGame: Sendable {
             last = frame.snapshot
             return .frame(frame.snapshot)
         case .userInsurance:
+            // Without a note of its own the insurance offer is explained by the app; an old note would be stale.
+            note = scenario.note(for: .insurance)?.text
             return .insurance
         case .userPlay(let turn):
             if !announcedTurn {

@@ -11,6 +11,8 @@ public struct IntroScenario: Hashable, Sendable, Identifiable {
     public enum Cue: String, Hashable, Sendable, Decodable {
         /// At the empty table, before the deal.
         case start
+        /// The dealer shows an ace and the player decides on insurance.
+        case insurance
         /// The cards are dealt and the player is to act.
         case dealt
         /// The player took a card and may still act.

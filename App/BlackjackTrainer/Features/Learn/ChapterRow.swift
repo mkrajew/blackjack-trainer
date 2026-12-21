@@ -276,10 +276,23 @@ private struct ChapterDetails: View {
         let lessons = path.lessons.lessons(inChapter: chapter.id)
         if !lessons.isEmpty {
             VStack(alignment: .leading, spacing: 0) {
-                Text("Lessons", comment: "Learn map: heading above a chapter's lessons")
+                if chapter.isIntroduction {
+                    Text("Rulebook", comment: "Learn map: heading above the introduction's reference lessons")
+                        .textRole(.footnote)
+                        .foregroundStyle(Palette.textSecondary)
+                        .accessibilityAddTraits(.isHeader)
+                    Text(
+                        "Optional. Read the rules again whenever you want, now or later.",
+                        comment: "Learn map: under the Rulebook heading"
+                    )
                     .textRole(.footnote)
-                    .foregroundStyle(Palette.textSecondary)
-                    .accessibilityAddTraits(.isHeader)
+                    .foregroundStyle(Palette.textTertiary)
+                } else {
+                    Text("Lessons", comment: "Learn map: heading above a chapter's lessons")
+                        .textRole(.footnote)
+                        .foregroundStyle(Palette.textSecondary)
+                        .accessibilityAddTraits(.isHeader)
+                }
                 ForEach(lessons) { lesson in
                     Button {
                         open(.lesson(lesson))

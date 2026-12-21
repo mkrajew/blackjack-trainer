@@ -64,10 +64,10 @@ struct CurriculumTests {
         )
         #expect(chapters.allSatisfy { $0.title == "chapter.\($0.id).title" })
 
-        #expect(basicStrategy.drills == [.rulesQuiz, .strategyFlashcards])
+        #expect(basicStrategy.drills == [.strategyFlashcards])
         #expect(
             basicStrategy.milestones.map(\.criterion) == [
-                .level(.rulesQuiz, 4), .mastery(.hard, share: 0.9), .mastery(.soft, share: 0.9),
+                .mastery(.hard, share: 0.9), .mastery(.soft, share: 0.9),
                 .mastery(.pairs, share: 0.9), .mastery(.surrender, share: 1),
             ]
         )
@@ -229,12 +229,12 @@ struct CurriculumTests {
         for situation in Self.situations where situation.category == .surrender {
             for _ in 0..<3 { progress.mastery.record(situation.id, correct: true, at: start) }
         }
-        progress.highestLevels[.rulesQuiz] = 4
         let reached = basicStrategy.milestones.map {
             curriculum.isReached($0, progress: progress, situations: Self.situations)
         }
-        #expect(reached == [true, false, false, false, true])
-        #expect(curriculum.milestoneProgress(of: basicStrategy, progress: progress, situations: Self.situations) == 0.4)
+        #expect(reached == [false, false, false, true])
+        #expect(
+            curriculum.milestoneProgress(of: basicStrategy, progress: progress, situations: Self.situations) == 0.25)
         progress.highestLevels[.runningCount] = 5
         #expect(
             runningCount.milestones.map { curriculum.isReached($0, progress: progress, situations: Self.situations) }

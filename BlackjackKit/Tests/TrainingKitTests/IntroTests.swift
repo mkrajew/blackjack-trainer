@@ -48,8 +48,8 @@ struct IntroTests {
     func builtIn() throws {
         #expect(
             library.scenarios(inChapter: "the-game").map(\.id) == [
-                "first-hand", "hit", "bust", "soft-hand", "blackjack", "double", "split", "surrender", "push", "table",
-                "free-play",
+                "first-hand", "hit", "bust", "soft-hand", "twenty-one", "blackjack", "double", "split", "surrender",
+                "push", "insurance", "table", "free-play",
             ])
         let curriculum = try Curriculum.builtIn()
         for scenario in library.scenarios {
@@ -61,7 +61,7 @@ struct IntroTests {
     func scriptedRounds() throws {
         let first = try play("first-hand", [.stand])
         #expect(first.outcome == .win && first.net == 2)
-        #expect(first.snapshot.dealer.map(\.rank) == [.seven, .ten])
+        #expect(first.snapshot.dealer.map(\.rank) == [.seven, .six, .four])
 
         let hit = try play("hit", [.hit, .hit])
         #expect(hit.outcome == .win && hit.net == 2)
@@ -74,6 +74,11 @@ struct IntroTests {
         #expect(soft.outcome == .win)
         #expect(soft.snapshot.userSeat?.hands.first?.hand.isSoft == false)
         #expect(soft.snapshot.dealerHand.isBusted)
+
+        // 21 in three cards pays 1 to 1: it is not a blackjack.
+        let twentyOne = try play("twenty-one", [.hit])
+        #expect(twentyOne.outcome == .win && twentyOne.net == 2)
+        #expect(twentyOne.snapshot.userSeat?.hands.first?.hand.total == 21)
 
         let blackjack = try play("blackjack", [])
         #expect(blackjack.outcome == .blackjack && blackjack.net == 3)
@@ -114,6 +119,65 @@ struct IntroTests {
         #expect(splits == 1)
         #expect(snapshot?.userSeat?.hands.count == 2)
         #expect(snapshot?.userSeat?.hands.map(\.hand.cards.count) == [2, 2])
+    }
+
+    @Test("After a split the pair is parted first and only then does each hand get its card")
+    func splitFrames() throws {
+        let scenario = try #require(library.scenario("split"))
+        var game = try IntroGame(scenario: scenario, seed: 7)
+        game.deal()
+        var frames: [TableSnapshot] = []
+        var splitDone = false
+        while let event = game.next() {
+            switch event {
+            case .play(let turn, _):
+                if turn.handsOnSpot == 1 {
+                    game.play(.split)
+                    splitDone = true
+                    frames = []
+                } else {
+                    game.play(.stand)
+                }
+            case .frame(let snapshot) where splitDone: frames.append(snapshot)
+            case .insurance: game.resolveInsurance(takes: false)
+            case .roundOver: break
+            case .frame: break
+            }
+            if case .roundOver = event { break }
+        }
+        let counts = frames.compactMap { $0.userSeat?.hands.map(\.hand.cards.count) }
+        #expect(counts.first == [1, 1], "The first frame after the split shows the pair parted: \(counts)")
+        #expect(counts.dropFirst().first == [2, 1], "Then the first hand gets its card: \(counts)")
+        #expect(counts.contains([2, 2]))
+        #expect(counts.allSatisfy { $0.allSatisfy { $0 <= 2 } })
+    }
+
+    @Test("The insurance round asks, explains with its own note and settles the side bet")
+    func insurance() throws {
+        let scenario = try #require(library.scenario("insurance"))
+        func play(takes: Bool) throws -> (net: Double?, note: String?) {
+            var game = try IntroGame(scenario: scenario, seed: 2)
+            game.deal()
+            var asked: String?
+            var final: TableSnapshot?
+            while final == nil, let event = game.next() {
+                switch event {
+                case .insurance:
+                    asked = game.note
+                    game.resolveInsurance(takes: takes)
+                case .play: Issue.record("The dealer has a blackjack; no play expected")
+                case .roundOver(let snapshot): final = snapshot
+                case .frame: break
+                }
+            }
+            #expect(final?.dealerHand.isBlackjack == true)
+            return (final?.userSeat?.hands.first?.net, asked)
+        }
+        let declined = try play(takes: false)
+        #expect(declined.net == -2)
+        #expect(declined.note == "intro.insurance.insurance")
+        // The hand still loses; the insurance bet (1 unit, paid 2 to 1) is settled apart from it.
+        #expect(try play(takes: true).net == -2)
     }
 
     @Test("The coach speaks at the cues and the first action is narrowed, later ones are not")
