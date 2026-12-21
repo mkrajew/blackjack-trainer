@@ -247,7 +247,7 @@ private struct UserSpotView: View {
                 bet: Int(seat.insuranceBet.rounded(.up)), isDoubled: false,
                 net: isSettled ? seat.insuranceNet : nil)
         }
-        .transition(.move(edge: .bottom).combined(.opacity))
+        .transition(.move(edge: .bottom).combined(with: .opacity))
     }
 
     private func handView(_ hand: TableSnapshot.SeatHand) -> some View {

@@ -49,7 +49,7 @@ struct IntroTests {
         #expect(
             library.scenarios(inChapter: "the-game").map(\.id) == [
                 "first-hand", "push", "hit", "bust", "soft-hand", "blackjack", "twenty-one", "double", "split",
-                "surrender", "dealer-soft-17", "insurance", "table", "free-play",
+                "surrender", "dealer-soft-17", "insurance", "insurance-miss", "table", "free-play",
             ])
         let curriculum = try Curriculum.builtIn()
         for scenario in library.scenarios {
@@ -154,6 +154,52 @@ struct IntroTests {
         #expect(counts.dropFirst().first == [2, 1], "Then the first hand gets its card: \(counts)")
         #expect(counts.contains([2, 2]))
         #expect(counts.allSatisfy { $0.allSatisfy { $0 <= 2 } })
+    }
+
+    @Test("Insurance when the dealer has no blackjack costs the chip; the coach adds up each case")
+    func insuranceMiss() throws {
+        let scenario = try #require(library.scenario("insurance-miss"))
+        func play(takes: Bool) throws -> (hand: Double?, insurance: Double?, note: String?) {
+            var game = try IntroGame(scenario: scenario, seed: 2)
+            game.deal()
+            var final: TableSnapshot?
+            while final == nil, let event = game.next() {
+                switch event {
+                case .insurance: game.resolveInsurance(takes: takes)
+                case .play: game.play(.stand)
+                case .roundOver(let snapshot): final = snapshot
+                case .frame: break
+                }
+            }
+            #expect(final?.dealerHand.isBlackjack == false)
+            return (final?.userSeat?.hands.first?.net, final?.userSeat?.insuranceNet, game.note)
+        }
+        let insured = try play(takes: true)
+        #expect(insured.hand == 2 && insured.insurance == -1)
+        #expect(insured.note == "intro.insurance-miss.settled.win.insured")
+        let declined = try play(takes: false)
+        #expect(declined.hand == 2 && declined.insurance == nil)
+        #expect(declined.note == "intro.insurance-miss.settled.win.uninsured")
+    }
+
+    @Test("With a dealer blackjack, insurance cancels the loss of the hand")
+    func insuranceCancels() throws {
+        let scenario = try #require(library.scenario("insurance"))
+        func total(takes: Bool) throws -> (Double, String?) {
+            var game = try IntroGame(scenario: scenario, seed: 2)
+            game.deal()
+            var final: TableSnapshot?
+            while final == nil, let event = game.next() {
+                if case .insurance = event { game.resolveInsurance(takes: takes) }
+                if case .roundOver(let snapshot) = event { final = snapshot }
+            }
+            let seat = try #require(final?.userSeat)
+            return ((seat.net ?? 0) + (seat.insuranceNet ?? 0), game.note)
+        }
+        let insured = try total(takes: true)
+        #expect(insured.0 == 0 && insured.1 == "intro.insurance.settled.loss.insured")
+        let declined = try total(takes: false)
+        #expect(declined.0 == -2 && declined.1 == "intro.insurance.settled.loss.uninsured")
     }
 
     @Test("Doubling the first hand of a split gives its card first, and the second hand's card in a frame of its own")

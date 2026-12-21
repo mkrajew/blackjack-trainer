@@ -1844,7 +1844,7 @@
       "comment" : "Deck countdown: how long the user took, e.g. 'In 28.4 s'"
     },
     "Insurance" : {
-      "comment" : "Casino table: one kind of answer\nThe insurance decision, in a list of mistakes\nTable: label beside the chips of the insurance bet"
+      "comment" : "Casino table: one kind of answer\nTable: label beside the chips of the insurance bet\nThe insurance decision, in a list of mistakes"
     },
     "Insurance at TC %@" : {
       "comment" : "A deviation mistake in the summary"
@@ -2167,6 +2167,78 @@
         }
       }
     },
+    "intro.insurance-miss.dealt" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have 19, and the dealer has no blackjack, so the round goes on. Stand."
+          }
+        }
+      }
+    },
+    "intro.insurance-miss.insurance" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer shows an ace again. This time the face-down card does not make a blackjack. Take insurance and see what it costs, or play without it."
+          }
+        }
+      }
+    },
+    "intro.insurance-miss.settled.win.insured" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer had a soft 17 and stopped. Your hand won +2, but the insurance chip is lost: -1. Total: +2 - 1 = +1 instead of +2. Insurance only breaks even if the dealer has a blackjack 1 time in 3. It is less often, so on average insurance loses money: skip it."
+          }
+        }
+      }
+    },
+    "intro.insurance-miss.settled.win.uninsured" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No blackjack, so you win your full 2 chips. Insurance only breaks even if the dealer has a blackjack 1 time in 3. It is less often, so on average insurance loses money: skip it."
+          }
+        }
+      }
+    },
+    "intro.insurance-miss.start" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now the other case. Deal."
+          }
+        }
+      }
+    },
+    "intro.insurance-miss.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insurance: no blackjack"
+          }
+        }
+      }
+    },
     "intro.insurance.insurance" : {
       "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
       "extractionState" : "manual",
@@ -2174,19 +2246,31 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The dealer shows an ace and may have a blackjack with a 10-value card face down. **Insurance** is a side bet of half your bet (1 more chip) that pays 2 to 1 if the dealer has a blackjack. On average it loses money, so skip it. Take it here to see how it works, or not."
+            "value" : "The dealer shows an ace, so the face-down card may make a blackjack. **Insurance** is a side bet of half your bet: 1 more chip. If the dealer has a blackjack it pays 2 to 1, which cancels the 2 you lose on your hand. If not, you lose the insurance chip and play on. Take it this time to see how it works."
           }
         }
       }
     },
-    "intro.insurance.settled.loss" : {
+    "intro.insurance.settled.loss.insured" : {
       "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The dealer had a blackjack (ace and king), so your 19 loses. If you took insurance, it paid 2 to 1 and covered the loss of the hand; without it you lose your bet. Over many rounds the dealer has a blackjack less often than insurance needs, so it costs you."
+            "value" : "The dealer had a blackjack (ace and king), so your hand lost 2 chips. But insurance paid 2 to 1: +2. Total: -2 + 2 = 0. You break even, and your insurance chip stays yours."
+          }
+        }
+      }
+    },
+    "intro.insurance.settled.loss.uninsured" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer had a blackjack, so you lose your 2 chips. With insurance you would have lost nothing: the 2 won on the insurance bet would cancel the 2 lost on the hand."
           }
         }
       }
@@ -2210,7 +2294,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Insurance"
+            "value" : "Insurance: a blackjack"
           }
         }
       }
@@ -6632,7 +6716,7 @@
     "The dealer hits" : {
       "comment" : "Rules quiz answer"
     },
-    "The dealer shows an ace. Insurance is a side bet, for half your bet (you put down more chips), that the dealer has a blackjack. It loses more often than it wins, so say No for now." : {
+    "The dealer shows an ace. Insurance is a side bet of half your bet that the dealer has a blackjack. It pays 2 to 1, which cancels the loss of your hand; if there is no blackjack you lose the insurance chips. That happens more often than not, so say No for now." : {
       "comment" : "Introduction: explains the insurance offer"
     },
     "The dealer stands" : {

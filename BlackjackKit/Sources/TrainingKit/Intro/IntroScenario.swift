@@ -28,12 +28,16 @@ public struct IntroScenario: Hashable, Sendable, Identifiable {
         public var when: Cue
         /// For ``Cue/settled``: only when the player's first hand ended like this. `nil` matches any result.
         public var outcomes: [Round.Outcome]?
+        /// For ``Cue/settled``: only when the player did (`true`) or did not (`false`) take insurance. `nil` matches
+        /// both.
+        public var insured: Bool?
         /// String Catalog key.
         public var text: String
 
-        public init(when: Cue, outcomes: [Round.Outcome]? = nil, text: String) {
+        public init(when: Cue, outcomes: [Round.Outcome]? = nil, insured: Bool? = nil, text: String) {
             self.when = when
             self.outcomes = outcomes
+            self.insured = insured
             self.text = text
         }
     }
@@ -75,10 +79,12 @@ public struct IntroScenario: Hashable, Sendable, Identifiable {
         self.notes = notes
     }
 
-    /// The note for a cue, with the player's first hand result for ``Cue/settled``.
-    public func note(for cue: Cue, outcome: Round.Outcome? = nil) -> Note? {
+    /// The note for a cue, with the player's first hand result and whether the player took insurance for
+    /// ``Cue/settled``.
+    public func note(for cue: Cue, outcome: Round.Outcome? = nil, insured: Bool = false) -> Note? {
         notes.first { note in
             note.when == cue && (note.outcomes.map { outcome.map($0.contains) ?? false } ?? true)
+                && (note.insured.map { $0 == insured } ?? true)
         }
     }
 
@@ -108,13 +114,14 @@ extension IntroScenario: Decodable {
 
 extension IntroScenario.Note: Decodable {
     private enum CodingKeys: String, CodingKey {
-        case when, outcomes, text
+        case when, outcomes, insured, text
     }
 
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         when = try container.decode(IntroScenario.Cue.self, forKey: .when)
         outcomes = try container.decodeIfPresent([Round.Outcome].self, forKey: .outcomes)
+        insured = try container.decodeIfPresent(Bool.self, forKey: .insured)
         text = try container.decode(String.self, forKey: .text)
     }
 }

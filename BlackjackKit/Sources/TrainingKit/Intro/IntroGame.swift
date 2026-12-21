@@ -90,7 +90,7 @@ public struct IntroGame: Sendable {
         case .roundOver:
             isDealt = false
             let outcome = last?.userSeat?.hands.first?.outcome
-            say(.settled, outcome: outcome)
+            say(.settled, outcome: outcome, insured: last?.userSeat?.tookInsurance ?? false)
             return .roundOver(last ?? emptyTable)
         }
     }
@@ -120,8 +120,8 @@ public struct IntroGame: Sendable {
 
     /// A note for the cue replaces the current one; with none, the current note stays, except after a round, which
     /// leaves the table without one.
-    private mutating func say(_ cue: IntroScenario.Cue, outcome: Round.Outcome? = nil) {
-        if let found = scenario.note(for: cue, outcome: outcome) {
+    private mutating func say(_ cue: IntroScenario.Cue, outcome: Round.Outcome? = nil, insured: Bool = false) {
+        if let found = scenario.note(for: cue, outcome: outcome, insured: insured) {
             note = found.text
         } else if cue == .settled {
             note = nil
