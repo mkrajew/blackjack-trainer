@@ -137,10 +137,22 @@
           ]
         },
         {
+          "id": "insurance",
+          "title": "lesson.your-moves.insurance.title",
+          "blocks": [
+            {"type": "text", "text": "lesson.your-moves.insurance.text1"},
+            {"type": "image", "image": "cards", "cards": ["Ad", "Kh"], "total": true, "caption": "lesson.your-moves.insurance.caption1"},
+            {"type": "text", "text": "lesson.your-moves.insurance.text2"},
+            {"type": "text", "text": "lesson.your-moves.insurance.text3"},
+            {"type": "text", "text": "lesson.your-moves.insurance.text4"},
+            {"type": "text", "text": "lesson.your-moves.insurance.text5"}
+          ]
+        },
+        {
           "id": "summary",
           "title": "lesson.your-moves.summary.title",
           "blocks": [
-            {"type": "summary", "points": ["lesson.your-moves.summary.point1", "lesson.your-moves.summary.point2", "lesson.your-moves.summary.point3", "lesson.your-moves.summary.point4", "lesson.your-moves.summary.point5"]}
+            {"type": "summary", "points": ["lesson.your-moves.summary.point1", "lesson.your-moves.summary.point2", "lesson.your-moves.summary.point3", "lesson.your-moves.summary.point4", "lesson.your-moves.summary.point5", "lesson.your-moves.summary.point6"]}
           ]
         }
       ]

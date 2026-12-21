@@ -2282,7 +2282,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The dealer had a soft 17 and stopped. Your hand won +2, but the insurance chip is lost: -1. Total: +2 - 1 = +1 instead of +2. Insurance cost you a chip."
+            "value" : "The dealer had a soft 17 and stopped. Your hand won +2, but the insurance chip is lost: -1. Total: +2 - 1 = +1 instead of +2. Insurance cost you a chip. (With a tie it would have been 0 - 1 = -1.)"
           }
         }
       }
@@ -5663,6 +5663,83 @@
         }
       }
     },
+    "lesson.your-moves.insurance.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An ace and a 10-value card: the dealer's blackjack."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.insurance.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When the dealer's face-up card is an ace, you can take **insurance**: a side bet of half your bet, that the dealer's face-down card makes a blackjack."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.insurance.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**The dealer has a blackjack.** Insurance pays 2 to 1. That cancels the loss of your hand: you break even (-2 + 2 = 0). Without insurance you lose your bet."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.insurance.text3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**The dealer has no blackjack.** The insurance bet is lost at once and you play your hand as usual. Hand wins: +2 - 1 = +1. Hand ties (push): 0 - 1 = -1. Hand loses: -2 - 1 = -3."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.insurance.text4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insurance only breaks even if the dealer has a blackjack 1 time in 3. It happens less often, so on average it loses money: skip it."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.insurance.text5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At this table the dealer has two cards from the start and checks for a blackjack right away when an ace or a 10-value card shows. If there is none, the game goes on. Some European casinos deal the dealer's second card only after you have played; this app teaches the first style."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.insurance.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insurance"
+          }
+        }
+      }
+    },
     "lesson.your-moves.split.caption1" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5791,6 +5868,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Surrender: give up your first two cards, get half your bet back."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.summary.point6" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insurance: half your bet, pays 2 to 1 on a dealer blackjack. On average it loses money, so skip it."
           }
         }
       }

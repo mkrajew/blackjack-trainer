@@ -76,7 +76,7 @@ A beginner learns by playing, not by reading (D23). Each step is one round at th
 - Always standard rules (D9), whatever the settings.
 - Finishing a round opens the next one at once, without a trip to the Learn map; the last one ends with Done.
 - Playing every round to its end passes the chapter and opens chapter 1. It can be skipped at first launch or from the Learn map.
-- **Rulebook:** the old chapter 1 lessons "Rules of the game" and "Your moves" live here as optional reference, on the map and always in the Library. They are never required.
+- **Rulebook:** the old chapter 1 lessons "Rules of the game" and "Your moves" (which now has a page on insurance, with the push case and a note on the hole card) live here as optional reference, on the map and always in the Library. They are never required.
 
 ### Chapter 1 — strategy flashcards
 
