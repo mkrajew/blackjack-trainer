@@ -2042,7 +2042,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You get two cards, the dealer one face up and one face down. Cards 2 to 10 count as their number, and a king, queen or jack counts 10. Your king and 9 make 19. The dealer shows a 7. 19 is a strong hand, so **stand**: take no more cards. Then the dealer plays: the dealer always draws up to 16 and stops from 17."
+            "value" : "You get two cards, the dealer one face up and one face down. Cards 2 to 10 count as their number, and a king, queen or jack counts 10. Your king and 9 make 19. The dealer shows a 7. 19 is a strong hand, so **stand**: take no more cards. Then the dealer plays: the dealer always draws up to 16 and stops from 17. If you finish closer to 21, you win as many chips as you bet."
           }
         }
       }
@@ -2054,7 +2054,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The dealer had no choice: with 13 the dealer must take cards until reaching 17 or more. A 4 made 17, so the dealer stopped. Your 19 is closer to 21, so you win your bet."
+            "value" : "The dealer had no choice: with 13 the dealer must take cards until reaching 17 or more. A 4 made 17, so the dealer stopped. Your 19 is closer to 21, so you **win your bet**: the dealer pays you 2 more chips, the same as you put down, and you keep your own."
           }
         }
       }
@@ -2066,7 +2066,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Welcome to the table. You play against the dealer, not the other players: get closer to 21 than the dealer, without going over. Tap Deal."
+            "value" : "Welcome to the table. You play against the dealer, not the other players: get closer to 21 than the dealer, without going over. Your bet is the stack of chips in front of you. Tap Deal."
           }
         }
       }
@@ -6821,6 +6821,9 @@
     },
     "You took insurance" : {
       "comment" : "Feedback panel"
+    },
+    "You win %@" : {
+      "comment" : "VoiceOver: the chips won in a round"
     },
     "Your accuracy, answer times and strategy mistakes will appear here after your first session." : {},
     "Your answer, not right" : {},

@@ -15,6 +15,8 @@ struct CasinoTableLayout: View {
     var showsTotals = false
     /// The small discard tray under the dealer, to judge decks remaining.
     var showsTray = true
+    /// The user's bet and win as stacks of chips (the introduction).
+    var showsChips = false
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -22,7 +24,8 @@ struct CasinoTableLayout: View {
         VStack(spacing: Spacing.xs) {
             arc
             if let seat = snapshot.userSeat {
-                UserSpotView(seat: seat, showsTotals: showsTotals, isSettled: snapshot.isSettled)
+                UserSpotView(
+                    seat: seat, showsTotals: showsTotals, showsChips: showsChips, isSettled: snapshot.isSettled)
             }
         }
         .padding(.horizontal, Spacing.s)
@@ -185,6 +188,7 @@ private struct OtherSeatView: View {
 private struct UserSpotView: View {
     let seat: TableSnapshot.Seat
     let showsTotals: Bool
+    let showsChips: Bool
     let isSettled: Bool
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -209,7 +213,9 @@ private struct UserSpotView: View {
             .frame(minHeight: 66 * 1.4 + 8)
             HStack(spacing: Spacing.xs) {
                 BoardZoneLabel(Text("You", comment: "Board zone label under the player's cards"))
-                if seat.bet > 0 {
+                if seat.bet > 0 && showsChips {
+                    chips
+                } else if seat.bet > 0 {
                     Text(unitsText(seat.bet))
                         .textRole(.footnote)
                         .monospacedDigit()
@@ -225,6 +231,23 @@ private struct UserSpotView: View {
                         .textRole(.footnote)
                         .foregroundStyle(Palette.onBoardSecondary)
                 }
+            }
+        }
+    }
+
+    /// The bet as chips; once settled with a win, the chips won beside it.
+    private var chips: some View {
+        let net = isSettled ? seat.net : nil
+        return HStack(spacing: Spacing.s) {
+            ChipStack(units: seat.bet)
+                .opacity((net ?? 0) < 0 ? 0.4 : 1)
+            if let net, net > 0 {
+                Image(systemName: "plus")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Palette.onBoardSecondary)
+                    .accessibilityHidden(true)
+                ChipStack(units: Int(net.rounded(.down)), isWin: true)
+                    .transition(.scale.combined(.opacity))
             }
         }
     }

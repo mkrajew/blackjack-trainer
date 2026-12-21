@@ -51,7 +51,7 @@ struct IntroRoundView: View {
                 onClose: { dismiss() }
             )
             if let table = table ?? game?.emptyTable {
-                CasinoTableLayout(snapshot: table, showsTotals: true, showsTray: false)
+                CasinoTableLayout(snapshot: table, showsTotals: true, showsTray: false, showsChips: true)
             } else {
                 Spacer()
             }
