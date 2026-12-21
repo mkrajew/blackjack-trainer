@@ -832,6 +832,9 @@
         }
       }
     },
+    "Charts" : {
+      "comment" : "Tab bar: the strategy charts"
+    },
     "Check %lld, after %lld cards" : {
       "comment" : "A running count mistake in the summary, e.g. 'Check 3, after 12 cards'",
       "localizations" : {
@@ -1936,6 +1939,54 @@
         }
       }
     },
+    "intro.dealer-soft-17.dealt" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have 17. The dealer shows a 6 and hides a card. Stand and watch the dealer play."
+          }
+        }
+      }
+    },
+    "intro.dealer-soft-17.settled.push" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer's ace and 6 make a soft 17, and at this table the dealer stands on every 17, soft ones too. You both have 17, so it is a push again."
+          }
+        }
+      }
+    },
+    "intro.dealer-soft-17.start" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One more thing about the dealer. Deal."
+          }
+        }
+      }
+    },
+    "intro.dealer-soft-17.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer and soft 17"
+          }
+        }
+      }
+    },
     "intro.double.dealt" : {
       "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
       "extractionState" : "manual",
@@ -2171,7 +2222,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You have 17. The dealer shows a 6 and hides a card. Stand and watch the dealer play."
+            "value" : "You have 18. The dealer shows a 9 and hides a card. Stand and see."
           }
         }
       }
@@ -2183,7 +2234,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The dealer's ace and 6 make a soft 17, and at this table the dealer stands on every 17, soft ones too. You both have 17: a tie is a **push**. You keep your bet, and neither of you wins."
+            "value" : "The dealer also has 18. A tie is a **push**: you keep your bet, and neither of you wins or loses."
           }
         }
       }
@@ -2195,7 +2246,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "One more thing about the dealer. Deal."
+            "value" : "What if you and the dealer end up even? Deal."
           }
         }
       }

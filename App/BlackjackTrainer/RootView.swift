@@ -6,7 +6,7 @@ import TrainingKit
 enum AppTab: String {
     case learn
     case practice
-    case voice
+    case charts
     case stats
     case library
 }
@@ -48,8 +48,10 @@ struct RootView: View {
             Tab("Practice", systemImage: "target", value: .practice) {
                 PracticeView()
             }
-            Tab("Voice", systemImage: "waveform", value: .voice) {
-                VoiceView()
+            Tab("Charts", systemImage: "tablecells", value: .charts) {
+                NavigationStack {
+                    StrategyChartScreen()
+                }
             }
             Tab("Stats", systemImage: "chart.bar.xaxis", value: .stats) {
                 StatsView()

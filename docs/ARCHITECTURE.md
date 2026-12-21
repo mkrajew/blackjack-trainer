@@ -99,11 +99,11 @@ Colors (light/dark), typography helpers over Dynamic Type text styles, spacing, 
 
 ## BlackjackTrainer (app)
 
-- Feature folders: `Home`, `Lesson`, `Drills/…`, `Exam`, `Practice`, `Stats`, `Library`, `Settings`, `Onboarding`, `Voice` (placeholder).
+- Feature folders: `Home`, `Lesson`, `Drills/…`, `Exam`, `Practice`, `Stats`, `Library`, `Settings`, `Onboarding`, `Voice` (not in the tab bar yet).
 - Drill screens (`Features/Drills/`) take TrainingKit's `DrillRunner` and present it on the shared `DrillBoard` (top bar, timer, pause cover). `LiveDrill` builds a runner of the right drill type from the user's rules, counting system and stored adaptive state; `DrillSessionView` runs it as a full-screen cover, records the finished session in `TrainingStore` and shows `SessionSummaryView`. `EngineDisplay.swift` maps engine values to DesignSystem components and words (D17).
 - **SwiftData** (`Persistence/`, D19): `TrainingSchemaV1` with `StoredSession` and its `StoredAnswer`s, `StoredExam`, and one `StoredProgress` row holding TrainingKit's `LearnerProgress` and each drill's `AdaptiveController.State` as JSON; a `TrainingMigrationPlan` for later versions. `TrainingStore` (`@Observable`, in the environment) records a finished `SessionSummary` (with its `ExamResult` for an exam) in one save and reads the progress, a drill's adaptive state, the latest answers of a chapter's drills (for `Curriculum.status`), the answers of some drills since a date (for Stats), practice days and exams; it can reset everything. Settings are not in SwiftData: `AppSettings` keeps them in `UserDefaults`.
 - `Localizable.xcstrings` for all strings; lessons JSON uses string keys from the catalog.
-- Navigation: `TabView` (Learn, Practice, Voice, Stats, Library) with a `NavigationStack` per tab.
+- Navigation: `TabView` (Learn, Practice, Charts, Stats, Library; Voice joins when its stage starts) with a `NavigationStack` per tab.
 
 ## VoiceKit (later stage)
 

@@ -74,7 +74,7 @@ Stages in order. Each stage becomes a GitHub milestone; each bullet becomes one 
 
 - Move the Realtime client from the prototype into `VoiceKit`; refactor to Swift 6 / `@Observable`.
 - Backend: server-side instructions and tool definitions, endpoint protection, spending limit, URL in build config.
-- Tool bridge to `TrainingKit`; Voice tab with session types, status, transcript, pause/end.
+- Tool bridge to `TrainingKit`; bring the Voice tab back into the tab bar (it was replaced by Charts, D23) with session types, status, transcript, pause/end.
 - Interruptions, route changes, lock-screen info; results saved to stats.
 - Prompt test conversations, including off-topic attempts.
 

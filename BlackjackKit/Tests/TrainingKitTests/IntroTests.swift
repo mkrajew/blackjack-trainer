@@ -48,8 +48,8 @@ struct IntroTests {
     func builtIn() throws {
         #expect(
             library.scenarios(inChapter: "the-game").map(\.id) == [
-                "first-hand", "hit", "bust", "soft-hand", "twenty-one", "blackjack", "double", "split", "surrender",
-                "push", "insurance", "table", "free-play",
+                "first-hand", "push", "hit", "bust", "soft-hand", "blackjack", "twenty-one", "double", "split",
+                "surrender", "dealer-soft-17", "insurance", "table", "free-play",
             ])
         let curriculum = try Curriculum.builtIn()
         for scenario in library.scenarios {
@@ -91,7 +91,11 @@ struct IntroTests {
 
         let push = try play("push", [.stand])
         #expect(push.outcome == .push && push.net == 0)
-        #expect(push.snapshot.dealerHand.isSoft && push.snapshot.dealerHand.total == 17)
+        #expect(push.snapshot.dealerHand.total == 18)
+
+        let soft17 = try play("dealer-soft-17", [.stand])
+        #expect(soft17.outcome == .push && soft17.net == 0)
+        #expect(soft17.snapshot.dealerHand.isSoft && soft17.snapshot.dealerHand.total == 17)
     }
 
     @Test("A split plays two hands, each dealt a card in turn")
@@ -150,6 +154,41 @@ struct IntroTests {
         #expect(counts.dropFirst().first == [2, 1], "Then the first hand gets its card: \(counts)")
         #expect(counts.contains([2, 2]))
         #expect(counts.allSatisfy { $0.allSatisfy { $0 <= 2 } })
+    }
+
+    @Test("Doubling the first hand of a split gives its card first, and the second hand's card in a frame of its own")
+    func doubleAfterSplitFrames() throws {
+        let scenario = try #require(library.scenario("split"))
+        var game = try IntroGame(scenario: scenario, seed: 7)
+        game.deal()
+        var frames: [TableSnapshot] = []
+        var recording = false
+        var doubled = false
+        loop: while let event = game.next() {
+            switch event {
+            case .play(let turn, let offered):
+                if turn.handsOnSpot == 1 {
+                    game.play(.split)
+                    recording = true
+                } else if offered.contains(.double), !doubled {
+                    doubled = true
+                    game.play(.double)
+                } else {
+                    game.play(.stand)
+                }
+            case .frame(let snapshot) where recording: frames.append(snapshot)
+            case .frame: break
+            case .insurance: game.resolveInsurance(takes: false)
+            case .roundOver(let final):
+                frames.append(final)
+                break loop
+            }
+        }
+        let totals = frames.map { $0.userSeat?.hands.reduce(0) { $0 + $1.hand.cards.count } ?? 0 }
+        #expect(totals.count > 3 && totals.last == 5, "Hands end with 2 + 3 cards: \(totals)")
+        for (before, after) in zip(totals, totals.dropFirst()) {
+            #expect(after - before <= 1, "Two cards arrived together: \(totals)")
+        }
     }
 
     @Test("The insurance round asks, explains with its own note and settles the side bet")
