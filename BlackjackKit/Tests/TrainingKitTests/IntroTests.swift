@@ -189,6 +189,35 @@ struct IntroTests {
         for (before, after) in zip(totals, totals.dropFirst()) {
             #expect(after - before <= 1, "Two cards arrived together: \(totals)")
         }
+        // The extra bet goes down before the card of the doubled hand.
+        let placed = frames.firstIndex { $0.userSeat?.hands.first?.isDoubleBetPlaced == true }
+        let dealt = frames.firstIndex { $0.userSeat?.hands.first?.hand.isDoubled == true }
+        #expect(try #require(placed) < #require(dealt))
+        #expect(frames[try #require(placed)].userSeat?.hands.first?.hand.cards.count == 2)
+    }
+
+    @Test("A double puts its second bet down in a frame of its own before the card")
+    func doubleFrames() throws {
+        let scenario = try #require(library.scenario("double"))
+        var game = try IntroGame(scenario: scenario, seed: 7)
+        game.deal()
+        var frames: [TableSnapshot] = []
+        var acted = false
+        loop: while let event = game.next() {
+            switch event {
+            case .play:
+                acted = true
+                game.play(.double)
+            case .frame(let snapshot) where acted: frames.append(snapshot)
+            case .frame: break
+            case .insurance: game.resolveInsurance(takes: false)
+            case .roundOver: break loop
+            }
+        }
+        let hands = frames.compactMap { $0.userSeat?.hands.first }
+        let placed = try #require(hands.firstIndex { $0.isDoubleBetPlaced })
+        #expect(hands[placed].hand.cards.count == 2 && !hands[placed].hand.isDoubled)
+        #expect(hands[placed + 1].hand.cards.count == 3 && hands[placed + 1].hand.isDoubled)
     }
 
     @Test("The insurance round asks, explains with its own note and settles the side bet")

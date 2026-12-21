@@ -213,9 +213,7 @@ private struct UserSpotView: View {
             .frame(minHeight: 66 * 1.4 + 8)
             HStack(spacing: Spacing.xs) {
                 BoardZoneLabel(Text("You", comment: "Board zone label under the player's cards"))
-                if seat.bet > 0 && showsChips {
-                    chips
-                } else if seat.bet > 0 {
+                if seat.bet > 0 && !showsChips {
                     Text(unitsText(seat.bet))
                         .textRole(.footnote)
                         .monospacedDigit()
@@ -235,23 +233,6 @@ private struct UserSpotView: View {
         }
     }
 
-    /// The bet as chips; once settled with a win, the chips won beside it.
-    private var chips: some View {
-        let net = isSettled ? seat.net : nil
-        return HStack(spacing: Spacing.s) {
-            ChipStack(units: seat.bet)
-                .opacity((net ?? 0) < 0 ? 0.4 : 1)
-            if let net, net > 0 {
-                Image(systemName: "plus")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Palette.onBoardSecondary)
-                    .accessibilityHidden(true)
-                ChipStack(units: Int(net.rounded(.down)), isWin: true)
-                    .transition(.scale.combined(.opacity))
-            }
-        }
-    }
-
     private func handView(_ hand: TableSnapshot.SeatHand) -> some View {
         VStack(spacing: Spacing.xxs) {
             HStack(spacing: -cardWidth * (hand.hand.cards.count > 4 ? 0.7 : 0.55)) {
@@ -265,6 +246,11 @@ private struct UserSpotView: View {
                 RoundedRectangle(cornerRadius: Radius.m, style: .continuous)
                     .strokeBorder(
                         Palette.onBoard.opacity(hand.isActive && seat.hands.count > 1 ? 0.9 : 0), lineWidth: 2)
+            }
+            if showsChips && seat.bet > 0 {
+                HandBetChips(
+                    bet: seat.bet, isDoubled: hand.hand.isDoubled || hand.isDoubleBetPlaced,
+                    net: isSettled ? hand.net : nil)
             }
             if isSettled, let net = hand.net, let outcome = hand.outcome {
                 Text(outcome.title(net: net))

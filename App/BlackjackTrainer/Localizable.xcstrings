@@ -1910,7 +1910,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A king made 26. Over 21 is a **bust**: you lose at once, even if the dealer would have busted too. This is why you do not hit every hand."
+            "value" : "A king made 26. Over 21 is a **bust**: you lose at once and the dealer takes your chips, even if the dealer would have busted too. This is why you do not hit every hand."
           }
         }
       }
@@ -1994,7 +1994,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You have 11: any 10-value card makes 21, and the dealer shows a weak 6. This is the moment to **double**: you add a second bet equal to your first and take exactly one more card."
+            "value" : "You have 11: any 10-value card makes 21, and the dealer shows a weak 6. This is the moment to **double**: you put down a second bet equal to your first (2 more chips) and take exactly one more card."
           }
         }
       }
@@ -2006,7 +2006,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You doubled and won, so you win twice as much as a normal hand."
+            "value" : "You doubled and won, so you win twice as many chips as with a normal hand: 4 instead of 2."
           }
         }
       }
@@ -2342,7 +2342,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A pair of eights: 16 is a poor total. **Split** turns each 8 into its own hand with its own bet, and each gets a new card. Tap Split."
+            "value" : "A pair of eights: 16 is a poor total. **Split** turns each 8 into its own hand with its own bet: you put another 2 chips next to the first, and each hand gets a new card. Tap Split."
           }
         }
       }

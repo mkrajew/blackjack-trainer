@@ -188,9 +188,11 @@ public struct TableGame: Sendable {
         let handsBefore = round.spots.map(\.hands.count)
         var actingHand: (spot: Int, hand: Int)?
         var cardCountsBefore: [Int] = []
+        var wasDoubled = false
         if case .player(let spot, let hand) = round.phase {
             actingHand = (spot, hand)
             cardCountsBefore = round.spots[spot].hands.map { $0.hand.cards.count }
+            wasDoubled = round.spots[spot].hands[hand].hand.isDoubled
         }
         do {
             try change(&round)
@@ -201,10 +203,11 @@ public struct TableGame: Sendable {
         let new = Array(round.revealedCards[before...])
         // The hands of the acting spot that got a card, one entry per card in the order they were dealt. After a split
         // the pair is parted first: each of its two hands then holds one card.
-        var deals = CardDeals(spot: actingHand?.spot ?? 0, hands: [], isSplit: false)
+        var deals = CardDeals(spot: actingHand?.spot ?? 0, hands: [], isSplit: false, doubledHand: nil)
         if let acting = actingHand {
             let hands = round.spots[acting.spot].hands
             deals.isSplit = hands.count > handsBefore[acting.spot]
+            if !wasDoubled && hands[acting.hand].hand.isDoubled { deals.doubledHand = acting.hand }
             var held = cardCountsBefore
             if deals.isSplit { held.replaceSubrange(acting.hand...acting.hand, with: [1, 1]) }
             for index in acting.hand..<hands.count where index < held.count {
@@ -240,6 +243,8 @@ public struct TableGame: Sendable {
         /// The hand index of each card, in dealing order.
         var hands: [Int]
         var isSplit: Bool
+        /// The hand that was doubled by this move: its extra bet goes down before its card.
+        var doubledHand: Int?
     }
 
     /// The frames for the player's cards of one move: one frame per card, each added to its hand in turn, so cards
@@ -248,7 +253,7 @@ public struct TableGame: Sendable {
         of round: Round, cards: [Card], deals: CardDeals, dealerCards: Int, settled: Bool
     ) -> [Frame] {
         let final = snapshot(of: round, dealerCards: dealerCards, settled: settled, newCards: cards.count)
-        guard (deals.isSplit || cards.count > 1), deals.hands.count == cards.count else {
+        guard deals.isSplit || deals.doubledHand != nil || cards.count > 1, deals.hands.count == cards.count else {
             return [Frame(snapshot: final, cards: cards)]
         }
         // Take the cards off the hands they were dealt to, last first, to see the table before them.
@@ -263,7 +268,12 @@ public struct TableGame: Sendable {
             shown.seats[deals.spot].hands[index] = hand
         }
         var frames: [Frame] = []
-        if deals.isSplit { frames.append(Frame(snapshot: shown, cards: [])) }
+        if deals.isSplit || deals.doubledHand != nil {
+            // The pair parted, or the second bet of a double on the table, before any card arrives.
+            var first = shown
+            if let doubled = deals.doubledHand { first.seats[deals.spot].hands[doubled].isDoubleBetPlaced = true }
+            frames.append(Frame(snapshot: first, cards: []))
+        }
         for (offset, index) in deals.hands.enumerated() {
             shown.seats[deals.spot].hands[index].hand = final.seats[deals.spot].hands[index].hand
             var frame = shown

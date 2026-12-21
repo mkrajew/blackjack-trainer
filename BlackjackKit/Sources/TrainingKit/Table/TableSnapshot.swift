@@ -14,12 +14,19 @@ public struct TableSnapshot: Hashable, Sendable {
         public var outcome: Round.Outcome?
         /// Units won (positive) or lost (negative), once settled.
         public var net: Double?
+        /// The second bet of a double is on the table but its card has not come yet, so a presenter can show the chips
+        /// going down first. Once the card is dealt, `hand.isDoubled` says the same.
+        public var isDoubleBetPlaced: Bool
 
-        public init(hand: Hand, isActive: Bool = false, outcome: Round.Outcome? = nil, net: Double? = nil) {
+        public init(
+            hand: Hand, isActive: Bool = false, outcome: Round.Outcome? = nil, net: Double? = nil,
+            isDoubleBetPlaced: Bool = false
+        ) {
             self.hand = hand
             self.isActive = isActive
             self.outcome = outcome
             self.net = net
+            self.isDoubleBetPlaced = isDoubleBetPlaced
         }
     }
 
