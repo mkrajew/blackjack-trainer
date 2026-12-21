@@ -31,13 +31,18 @@ public struct IntroScenario: Hashable, Sendable, Identifiable {
         /// For ``Cue/settled``: only when the player did (`true`) or did not (`false`) take insurance. `nil` matches
         /// both.
         public var insured: Bool?
+        /// Only in this round of the scenario, counted from 1. `nil` matches every round.
+        public var round: Int?
         /// String Catalog key.
         public var text: String
 
-        public init(when: Cue, outcomes: [Round.Outcome]? = nil, insured: Bool? = nil, text: String) {
+        public init(
+            when: Cue, outcomes: [Round.Outcome]? = nil, insured: Bool? = nil, round: Int? = nil, text: String
+        ) {
             self.when = when
             self.outcomes = outcomes
             self.insured = insured
+            self.round = round
             self.text = text
         }
     }
@@ -81,10 +86,10 @@ public struct IntroScenario: Hashable, Sendable, Identifiable {
 
     /// The note for a cue, with the player's first hand result and whether the player took insurance for
     /// ``Cue/settled``.
-    public func note(for cue: Cue, outcome: Round.Outcome? = nil, insured: Bool = false) -> Note? {
+    public func note(for cue: Cue, outcome: Round.Outcome? = nil, insured: Bool = false, round: Int = 1) -> Note? {
         notes.first { note in
             note.when == cue && (note.outcomes.map { outcome.map($0.contains) ?? false } ?? true)
-                && (note.insured.map { $0 == insured } ?? true)
+                && (note.insured.map { $0 == insured } ?? true) && (note.round.map { $0 == round } ?? true)
         }
     }
 
@@ -114,7 +119,7 @@ extension IntroScenario: Decodable {
 
 extension IntroScenario.Note: Decodable {
     private enum CodingKeys: String, CodingKey {
-        case when, outcomes, insured, text
+        case when, outcomes, insured, round, text
     }
 
     public init(from decoder: any Decoder) throws {
@@ -122,6 +127,7 @@ extension IntroScenario.Note: Decodable {
         when = try container.decode(IntroScenario.Cue.self, forKey: .when)
         outcomes = try container.decodeIfPresent([Round.Outcome].self, forKey: .outcomes)
         insured = try container.decodeIfPresent(Bool.self, forKey: .insured)
+        round = try container.decodeIfPresent(Int.self, forKey: .round)
         text = try container.decode(String.self, forKey: .text)
     }
 }

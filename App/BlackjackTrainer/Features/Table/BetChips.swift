@@ -84,6 +84,10 @@ struct HandBetChips: View {
     /// Units won (positive) or lost (negative) once the hand is settled.
     let net: Double?
     var size: CGFloat = 22
+    /// 1 is the normal speed; the bigger, the slower every move of the chips.
+    var pace = 1.0
+    /// Milliseconds between the settled table and the dealer taking lost chips.
+    var sweepDelay = 900
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var entered = false
@@ -110,6 +114,9 @@ struct HandBetChips: View {
         return merged ? wager : bet
     }
     private var step: CGFloat { size * 0.18 }
+    private var animation: Animation {
+        Motion.animation(Motion.standard, reduceMotion: reduceMotion).speed(1 / pace)
+    }
 
     private var placed: [Placed] {
         var result: [Placed] = []
@@ -148,24 +155,24 @@ struct HandBetChips: View {
         }
         .offset(y: entered ? 0 : 36)
         .opacity(entered ? 1 : 0)
-        .animation(Motion.animation(Motion.standard, reduceMotion: reduceMotion), value: isDoubled)
-        .animation(Motion.animation(Motion.standard, reduceMotion: reduceMotion), value: merged)
-        .animation(Motion.animation(Motion.standard, reduceMotion: reduceMotion), value: net)
-        .animation(Motion.animation(Motion.standard, reduceMotion: reduceMotion), value: shownUnits)
-        .onAppear { withAnimation(Motion.animation(Motion.standard, reduceMotion: reduceMotion)) { entered = true } }
+        .animation(animation, value: isDoubled)
+        .animation(animation, value: merged)
+        .animation(animation, value: net)
+        .animation(animation, value: shownUnits)
+        .onAppear { withAnimation(animation) { entered = true } }
         .onChange(of: isDoubled) { _, doubled in
             guard doubled else { return }
             merged = false
             Task {
-                try? await Task.sleep(for: .milliseconds(reduceMotion ? 200 : 650))
-                withAnimation(Motion.animation(Motion.standard, reduceMotion: reduceMotion)) { merged = true }
+                try? await Task.sleep(for: .milliseconds(reduceMotion ? 200 : Int(650 * pace)))
+                withAnimation(animation) { merged = true }
             }
         }
         .onChange(of: isLoss) { _, lost in
             guard lost else { return }
             Task {
-                try? await Task.sleep(for: .milliseconds(900))
-                withAnimation(.easeIn(duration: reduceMotion ? 0.2 : 0.7)) { swept = true }
+                try? await Task.sleep(for: .milliseconds(sweepDelay))
+                withAnimation(.easeIn(duration: reduceMotion ? 0.2 : 0.7 * pace)) { swept = true }
             }
         }
         .accessibilityElement(children: .ignore)

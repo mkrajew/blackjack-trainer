@@ -2167,79 +2167,31 @@
         }
       }
     },
-    "intro.insurance-miss.dealt" : {
+    "intro.insurance.dealt.round2" : {
       "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You have 19, and the dealer has no blackjack, so the round goes on. Stand."
+            "value" : "You have 19 and the dealer has no blackjack, so the round goes on. Stand."
           }
         }
       }
     },
-    "intro.insurance-miss.insurance" : {
+    "intro.insurance.dealt.round3" : {
       "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The dealer shows an ace again. This time the face-down card does not make a blackjack. Take insurance and see what it costs, or play without it."
+            "value" : "16 is a weak hand against the dealer's ace. Stand and see."
           }
         }
       }
     },
-    "intro.insurance-miss.settled.win.insured" : {
-      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The dealer had a soft 17 and stopped. Your hand won +2, but the insurance chip is lost: -1. Total: +2 - 1 = +1 instead of +2. Insurance only breaks even if the dealer has a blackjack 1 time in 3. It is less often, so on average insurance loses money: skip it."
-          }
-        }
-      }
-    },
-    "intro.insurance-miss.settled.win.uninsured" : {
-      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No blackjack, so you win your full 2 chips. Insurance only breaks even if the dealer has a blackjack 1 time in 3. It is less often, so on average insurance loses money: skip it."
-          }
-        }
-      }
-    },
-    "intro.insurance-miss.start" : {
-      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Now the other case. Deal."
-          }
-        }
-      }
-    },
-    "intro.insurance-miss.title" : {
-      "comment" : "Title of a guided round, from TrainingKit's intro.json",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Insurance: no blackjack"
-          }
-        }
-      }
-    },
-    "intro.insurance.insurance" : {
+    "intro.insurance.insurance.round1" : {
       "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
       "extractionState" : "manual",
       "localizations" : {
@@ -2251,7 +2203,31 @@
         }
       }
     },
-    "intro.insurance.settled.loss.insured" : {
+    "intro.insurance.insurance.round2" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Same offer, other cards. Take insurance and see what it costs when the dealer has no blackjack, or play without it."
+          }
+        }
+      }
+    },
+    "intro.insurance.insurance.round3" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insurance again, once more without a blackjack."
+          }
+        }
+      }
+    },
+    "intro.insurance.settled.loss.round1.insured" : {
       "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
       "extractionState" : "manual",
       "localizations" : {
@@ -2263,7 +2239,7 @@
         }
       }
     },
-    "intro.insurance.settled.loss.uninsured" : {
+    "intro.insurance.settled.loss.round1.uninsured" : {
       "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
       "extractionState" : "manual",
       "localizations" : {
@@ -2275,14 +2251,86 @@
         }
       }
     },
-    "intro.insurance.start" : {
+    "intro.insurance.settled.loss.round3.insured" : {
       "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "When the dealer shows an ace, something special happens. Deal."
+            "value" : "The dealer had 19 and your 16 lost: -2. The insurance chip is lost too: -1. Total: -3. Insurance never helps when the dealer has no blackjack: it only adds to the loss. And it only breaks even if the dealer has a blackjack 1 time in 3. It is less often, so on average insurance loses money: skip it."
+          }
+        }
+      }
+    },
+    "intro.insurance.settled.loss.round3.uninsured" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer had 19 and your 16 lost: -2. With insurance it would have been -3. Insurance only breaks even if the dealer has a blackjack 1 time in 3. It is less often, so on average it loses money: skip it."
+          }
+        }
+      }
+    },
+    "intro.insurance.settled.win.round2.insured" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer had a soft 17 and stopped. Your hand won +2, but the insurance chip is lost: -1. Total: +2 - 1 = +1 instead of +2. Insurance cost you a chip."
+          }
+        }
+      }
+    },
+    "intro.insurance.settled.win.round2.uninsured" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No blackjack, so you win your full 2 chips: +2."
+          }
+        }
+      }
+    },
+    "intro.insurance.start.round1" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When the dealer shows an ace, something special happens. Three rounds will show what it costs and what it saves. Deal."
+          }
+        }
+      }
+    },
+    "intro.insurance.start.round2" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now the dealer shows an ace again, but this time there is no blackjack. Deal."
+          }
+        }
+      }
+    },
+    "intro.insurance.start.round3" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One more: no blackjack again, but this time the dealer will have the better hand. Deal."
           }
         }
       }
@@ -2294,7 +2342,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Insurance: a blackjack"
+            "value" : "Insurance"
           }
         }
       }
@@ -6439,6 +6487,17 @@
         }
       }
     },
+    "Round %lld of %lld · total %@" : {
+      "comment" : "Introduction board subtitle: the round and the units won or lost so far, e.g. 'Round 2 of 3 · total +1'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Round %1$lld of %2$lld · total %3$@"
+          }
+        }
+      }
+    },
     "Round %lld: %@ against %@" : {
       "comment" : "A casino table mistake, e.g. 'Round 4: Hard 16 against 10'",
       "localizations" : {
@@ -6478,6 +6537,31 @@
     },
     "Round down: true count %@" : {
       "comment" : "True count calculation, second line, e.g. 'Round down: true count +2'"
+    },
+    "Round: %@, you are down" : {
+      "comment" : "Table: the round's result, e.g. 'Round: −3, you are down'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Round: %@, you are down"
+          }
+        }
+      }
+    },
+    "Round: %@, you are up" : {
+      "comment" : "Table: the round's result, e.g. 'Round: +2, you are up'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Round: %@, you are up"
+          }
+        }
+      }
+    },
+    "Round: 0, you break even" : {
+      "comment" : "Table: the round's result when nothing was won or lost"
     },
     "Rounds" : {
       "comment" : "Session summary stat: rounds played at the table"

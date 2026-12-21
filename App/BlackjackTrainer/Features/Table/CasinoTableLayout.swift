@@ -227,7 +227,10 @@ private struct UserSpotView: View {
                         .accessibilityLabel(
                             Text("Your bet: \(unitsText(seat.bet))", comment: "VoiceOver: the bet so far"))
                 }
-                if seat.tookInsurance {
+                if showsChips, isSettled, let net = seat.net {
+                    RoundTotal(net: net + (seat.insuranceNet ?? 0), delay: seat.insuranceBet > 0 ? 5200 : 2000)
+                }
+                if seat.tookInsurance && !showsChips {
                     Text("Insured", comment: "Table: the user took insurance")
                         .textRole(.footnote)
                         .foregroundStyle(Palette.onBoardSecondary)
@@ -245,7 +248,7 @@ private struct UserSpotView: View {
                 .foregroundStyle(Palette.onBoardSecondary)
             HandBetChips(
                 bet: Int(seat.insuranceBet.rounded(.up)), isDoubled: false,
-                net: isSettled ? seat.insuranceNet : nil)
+                net: isSettled ? seat.insuranceNet : nil, pace: 1.8, sweepDelay: 900)
         }
         .transition(.move(edge: .bottom).combined(with: .opacity))
     }
@@ -265,9 +268,10 @@ private struct UserSpotView: View {
                         Palette.onBoard.opacity(hand.isActive && seat.hands.count > 1 ? 0.9 : 0), lineWidth: 2)
             }
             if showsChips && seat.bet > 0 {
+                // With insurance on the table it is settled first, then the dealer takes the hand's chips.
                 HandBetChips(
                     bet: seat.bet, isDoubled: hand.hand.isDoubled || hand.isDoubleBetPlaced,
-                    net: isSettled ? hand.net : nil)
+                    net: isSettled ? hand.net : nil, sweepDelay: seat.insuranceBet > 0 ? 3000 : 900)
             }
             if isSettled, let net = hand.net, let outcome = hand.outcome {
                 Text(outcome.title(net: net))
@@ -297,6 +301,45 @@ private struct UserSpotView: View {
                 comment: "VoiceOver: the user's hand and total, e.g. 'Your hand: Ten, Six, Hard 16'")
         }
         return Text("Your hand: \(cards)", comment: "VoiceOver: the user's hand, e.g. 'Your hand: Ten, Six'")
+    }
+}
+
+/// What the whole round came to, once the chips have moved: up, down or even.
+private struct RoundTotal: View {
+    let net: Double
+    /// Milliseconds after the table settles; the chips move first.
+    let delay: Int
+
+    @State private var shown = false
+
+    var body: some View {
+        Label {
+            if net > 0 {
+                Text(
+                    "Round: \(formattedNet(net)), you are up",
+                    comment: "Table: the round's result, e.g. 'Round: +2, you are up'")
+            } else if net < 0 {
+                Text(
+                    "Round: \(formattedNet(net)), you are down",
+                    comment: "Table: the round's result, e.g. 'Round: −3, you are down'")
+            } else {
+                Text("Round: 0, you break even", comment: "Table: the round's result when nothing was won or lost")
+            }
+        } icon: {
+            Image(systemName: net > 0 ? "arrow.up.right" : net < 0 ? "arrow.down.right" : "equal")
+        }
+        .textRole(.footnote)
+        .fontWeight(.semibold)
+        .foregroundStyle(Palette.onBoard)
+        .padding(.horizontal, Spacing.s)
+        .padding(.vertical, Spacing.xxs)
+        .background(Palette.onBoard.opacity(0.15), in: .capsule)
+        .opacity(shown ? 1 : 0)
+        .scaleEffect(shown ? 1 : 0.85)
+        .task {
+            try? await Task.sleep(for: .milliseconds(delay))
+            withAnimation(Motion.standard) { shown = true }
+        }
     }
 }
 

@@ -64,9 +64,16 @@ struct IntroRoundView: View {
 
     private var subtitle: Text? {
         guard let game, game.rounds > 1 else { return nil }
+        guard game.round > 1 || step == .over else {
+            return Text(
+                "Round \(game.round) of \(game.rounds)",
+                comment: "Introduction board subtitle: the round of the guided scenario, e.g. 'Round 2 of 3'")
+        }
         return Text(
-            "Round \(game.round) of \(game.rounds)",
-            comment: "Introduction board subtitle: the round of the guided scenario, e.g. 'Round 2 of 3'")
+            "Round \(game.round) of \(game.rounds) · total \(formattedNet(game.balance))",
+            comment:
+                "Introduction board subtitle: the round and the units won or lost so far, e.g. 'Round 2 of 3 · total +1'"
+        )
     }
 
     // MARK: Bottom
@@ -93,7 +100,9 @@ struct IntroRoundView: View {
                 }
                 InsurancePad { takes in
                     game?.resolveInsurance(takes: takes)
-                    pump()
+                    step = .dealing
+                    // The insurance chips stay a while on the table before the dealer turns anything over.
+                    pump(lingerOnFirstFrame: 1800)
                 }
             case .over:
                 if game?.note == nil {
@@ -151,14 +160,16 @@ struct IntroRoundView: View {
     }
 
     /// Shows the table card by card until the user must act or the round is over.
-    private func pump() {
+    private func pump(lingerOnFirstFrame: Int = 0) {
         running?.cancel()
         running = Task {
+            var linger = lingerOnFirstFrame
             while !Task.isCancelled, let event = game?.next() {
                 switch event {
                 case .frame(let snapshot):
                     withAnimation(Motion.animation(Motion.deal, reduceMotion: reduceMotion)) { table = snapshot }
-                    try? await Task.sleep(for: .milliseconds(reduceMotion ? 150 : 520))
+                    try? await Task.sleep(for: .milliseconds((reduceMotion ? 150 : 520) + linger))
+                    linger = 0
                 case .play(_, let offered):
                     step = .acting(offered: offered)
                     return

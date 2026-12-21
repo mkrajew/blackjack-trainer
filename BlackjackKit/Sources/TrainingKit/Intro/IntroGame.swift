@@ -27,6 +27,8 @@ public struct IntroGame: Sendable {
     public private(set) var note: String?
     /// The round has been dealt and is not settled yet.
     public private(set) var isDealt = false
+    /// Units won (positive) or lost across the rounds settled so far, insurance included.
+    public private(set) var balance = 0.0
     private var table: TableGame
     private var last: TableSnapshot?
     private var announcedTurn = false
@@ -62,7 +64,7 @@ public struct IntroGame: Sendable {
         isDealt = true
         announcedTurn = false
         hasActed = false
-        if round > 1 { note = nil }
+        if round > 1, scenario.note(for: .start, round: round) == nil { note = nil }
     }
 
     /// The next card to show, or the question the player must answer, or the end of the round.
@@ -74,7 +76,7 @@ public struct IntroGame: Sendable {
             return .frame(frame.snapshot)
         case .userInsurance:
             // Without a note of its own the insurance offer is explained by the app; an old note would be stale.
-            note = scenario.note(for: .insurance)?.text
+            note = scenario.note(for: .insurance, round: round)?.text
             return .insurance
         case .userPlay(let turn):
             if !announcedTurn {
@@ -91,6 +93,7 @@ public struct IntroGame: Sendable {
             isDealt = false
             let outcome = last?.userSeat?.hands.first?.outcome
             say(.settled, outcome: outcome, insured: last?.userSeat?.tookInsurance ?? false)
+            if let seat = last?.userSeat { balance += (seat.net ?? 0) + (seat.insuranceNet ?? 0) }
             return .roundOver(last ?? emptyTable)
         }
     }
@@ -114,14 +117,14 @@ public struct IntroGame: Sendable {
         guard !isDealt, !isLastRound else { return false }
         round += 1
         last = nil
-        note = nil
+        note = scenario.note(for: .start, round: round)?.text
         return true
     }
 
     /// A note for the cue replaces the current one; with none, the current note stays, except after a round, which
     /// leaves the table without one.
     private mutating func say(_ cue: IntroScenario.Cue, outcome: Round.Outcome? = nil, insured: Bool = false) {
-        if let found = scenario.note(for: cue, outcome: outcome, insured: insured) {
+        if let found = scenario.note(for: cue, outcome: outcome, insured: insured, round: round) {
             note = found.text
         } else if cue == .settled {
             note = nil
