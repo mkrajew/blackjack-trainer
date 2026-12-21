@@ -4,10 +4,11 @@ How the app teaches, and what the user sees on each screen.
 
 ## Structure
 
-Learning is a **path of five big chapters**. The next chapter unlocks when the previous one is passed. Inside a chapter there are no small levels to click through: **the app adapts difficulty on its own**.
+Learning is an **introduction and a path of five big chapters**. The introduction (chapter 0, "The game") is for players who have never played blackjack: guided rounds at a table, see below. The next chapter unlocks when the previous one is passed. Inside a chapter there are no small levels to click through: **the app adapts difficulty on its own**.
 
 | # | Chapter | Covers | How difficulty grows |
 |---|---|---|---|
+| 0 | **The game** | What blackjack is, a round from deal to payout, card values, soft and hard hands, every move, the dealer's rules, other players at the table | Guided rounds one after the other, then free rounds; no drills, no exam |
 | 1 | **Basic Strategy** | Rules of the game, hard hands, soft hands, pairs, surrender | Hard hands first; soft hands, then pairs are added as mastery grows. Less time per answer. Missed situations come back more often. |
 | 2 | **Running Count** | Hi-Lo card values, continuous counting | Single cards → faster pace → groups of 2–4 cards → full-deck countdown on time → table with several players |
 | 3 | **True Count & Betting** | Converting to true count, estimating decks remaining, bet sizing; lesson "When counting makes sense" | From given numbers to estimating by eye from the discard tray; then everything in one flow |
@@ -60,9 +61,20 @@ Every chapter opens with a short lesson; a lesson can also appear inside a chapt
 
 ### Home (map)
 
-Vertical path with the five chapters. Each has a progress ring and its milestones. The current chapter is highlighted; locked ones are dimmed with "Take the test to skip". Day streak at the top, a big **Continue** button that resumes exactly where the user stopped, at the current difficulty.
+Vertical path with the introduction (numeral 0, its guided rounds listed with ticks and a "skip" link) and the five chapters. Each has a progress ring and its milestones. The current chapter is highlighted; locked ones are dimmed with "Take the test to skip". Day streak at the top, a big **Continue** button that resumes exactly where the user stopped, at the current difficulty.
 
 Main navigation (tabs): **Learn** (map) · **Practice** · **Voice** (placeholder until the voice stage) · **Stats** · **Library**. Settings behind a gear icon.
+
+### Chapter 0 — the game (guided rounds)
+
+A beginner learns by playing, not by reading (D23). Each step is one round at the casino table with the engine's real cards, and a **coach note** over the table explains what is happening at the moment it matters. The total of the user's hand (with Soft/Hard) is always shown under the cards.
+
+1. **Your first hand** — you play against the dealer; face cards count 10; get closer to 21; stand. 2. **Hit** — take cards until you stop. 3. **Going over 21** — bust. 4. **Soft hands and the ace** — soft 17 turns into hard 17. 5. **Blackjack** — pays 3 to 2. 6. **Double down.** 7. **Split a pair.** 8. **Surrender.** 9. **The dealer's rules** — draws to 16, stands on 17 (soft too); a tie is a push. 10. **Other players** — three players at the table; they play their own hands and do not change yours. 11. **Play on your own** — three rounds without hints.
+
+- The first move of a guided round can be narrowed to the one being taught (the other buttons are dimmed); afterwards every move the rules allow is open. Mistakes are not graded: the round simply ends the way the cards fall, and the coach says why.
+- Insurance, if offered, is explained in one sentence with "No" as the advice for now.
+- Always standard rules (D9), whatever the settings.
+- Playing every round to its end passes the chapter and opens chapter 1. It can be skipped at first launch or from the Learn map.
 
 ### Chapter 1 — strategy flashcards
 
@@ -119,7 +131,7 @@ All lessons seen so far, interactive strategy charts for the selected rules, glo
 ### Settings and first launch
 
 - Settings: game rules (decks, dealer hits/stands soft 17, double after split, surrender, blackjack payout), counting system (Hi-Lo at start), penetration, haptics; later voice.
-- First launch: a few screens explaining what the app teaches, then the level question: **"I'm new"** starts chapter 1, **"I know basic strategy"** offers the test-out.
+- First launch: a few screens explaining what the app teaches, then the level question: **"I'm new to blackjack"** starts the introduction, **"I know how to play"** skips it and starts chapter 1, **"I know basic strategy"** skips it and offers the chapter 1 test-out.
 
 ## Voice mode (later stage)
 

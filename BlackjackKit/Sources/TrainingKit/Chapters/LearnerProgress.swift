@@ -11,26 +11,31 @@ public struct LearnerProgress: Hashable, Sendable, Codable {
     public var passedExams: [String: Date]
     /// Ids of the lessons the user has read to the end.
     public var seenLessons: Set<String>
+    /// Ids of the introduction's guided rounds the user has played to the end.
+    public var completedScenarios: Set<String>
 
     public init(
         mastery: MasteryBook = MasteryBook(),
         highestLevels: [DrillKind: Int] = [:],
         passedExams: [String: Date] = [:],
-        seenLessons: Set<String> = []
+        seenLessons: Set<String> = [],
+        completedScenarios: Set<String> = []
     ) {
         self.mastery = mastery
         self.highestLevels = highestLevels
         self.passedExams = passedExams
         self.seenLessons = seenLessons
+        self.completedScenarios = completedScenarios
     }
 
-    /// Progress stored by an earlier version has no `seenLessons`.
+    /// Progress stored by an earlier version has no `seenLessons` or `completedScenarios`.
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         mastery = try container.decode(MasteryBook.self, forKey: .mastery)
         highestLevels = try container.decode([DrillKind: Int].self, forKey: .highestLevels)
         passedExams = try container.decode([String: Date].self, forKey: .passedExams)
         seenLessons = try container.decodeIfPresent(Set<String>.self, forKey: .seenLessons) ?? []
+        completedScenarios = try container.decodeIfPresent(Set<String>.self, forKey: .completedScenarios) ?? []
     }
 
     /// Adds a finished session: its answers go into the mastery book and, for an adaptive session, its levels
@@ -40,6 +45,20 @@ public struct LearnerProgress: Hashable, Sendable, Codable {
         guard summary.adaptiveState != nil else { return }
         let levels = [summary.startLevel, summary.endLevel] + summary.records.map(\.level)
         highestLevels[summary.drill] = max(highestLevels[summary.drill, default: 0], levels.max()!)
+    }
+
+    /// Marks a guided round as played; with every round of its chapter played, the chapter is passed (D23).
+    public mutating func complete(_ scenario: IntroScenario, in library: IntroLibrary, at date: Date) {
+        completedScenarios.insert(scenario.id)
+        let all = library.scenarios(inChapter: scenario.chapter)
+        if all.allSatisfy({ completedScenarios.contains($0.id) }), passedExams[scenario.chapter] == nil {
+            passedExams[scenario.chapter] = date
+        }
+    }
+
+    /// Passes the introduction without playing it, for a player who knows the game.
+    public mutating func skipIntroduction(_ chapter: String, at date: Date) {
+        if passedExams[chapter] == nil { passedExams[chapter] = date }
     }
 
     /// Adds an exam result; a pass is kept with its first date.

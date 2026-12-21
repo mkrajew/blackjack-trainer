@@ -10,6 +10,7 @@ struct LearningPathTests {
     static let lessons = try! LessonLibrary.builtIn()
     static let situations = StrategySituation.all(in: try! StrategyChart.builtIn(for: .standard))
     let start = Date(timeIntervalSince1970: 1_800_000_000)
+    static let introPassed: [String: Date] = ["the-game": Date(timeIntervalSince1970: 1_800_000_000)]
 
     func next(_ progress: LearnerProgress, needingReview: Set<String> = []) -> NextStep? {
         Self.curriculum.nextStep(
@@ -23,14 +24,14 @@ struct LearningPathTests {
     }
 
     func milestone(_ chapter: Int, _ id: String) -> Milestone {
-        Self.curriculum.chapters[chapter - 1].milestones.first { $0.id == id }!
+        Self.curriculum.chapters[chapter].milestones.first { $0.id == id }!
     }
 
     // MARK: - Continue
 
     @Test("Continue: the chapter's unseen lessons in reading order come first")
     func lessonsFirst() {
-        var progress = LearnerProgress()
+        var progress = LearnerProgress(passedExams: Self.introPassed)
         #expect(next(progress) == .lesson(Self.lessons.lesson("rules-of-the-game")!))
         progress.seenLessons = ["rules-of-the-game", "strategy-chart"]
         #expect(next(progress) == .lesson(Self.lessons.lesson("your-moves")!))
@@ -41,7 +42,8 @@ struct LearningPathTests {
 
     @Test("Continue: then the drill of the first milestone not reached, in the chapter's order")
     func milestoneDrills() {
-        var progress = LearnerProgress(seenLessons: ["rules-of-the-game", "your-moves", "strategy-chart"])
+        var progress = LearnerProgress(
+            passedExams: Self.introPassed, seenLessons: ["rules-of-the-game", "your-moves", "strategy-chart"])
         #expect(next(progress) == .drill(.rulesQuiz, milestone: milestone(1, "rules")))
         progress.highestLevels[.rulesQuiz] = 4
         #expect(next(progress) == .drill(.strategyFlashcards, milestone: milestone(1, "hard")))
@@ -54,10 +56,11 @@ struct LearningPathTests {
 
     @Test("Continue: with every milestone reached, the exam; passing it moves on to chapter 2")
     func examThenNextChapter() {
-        var progress = LearnerProgress(seenLessons: ["rules-of-the-game", "your-moves", "strategy-chart"])
+        var progress = LearnerProgress(
+            passedExams: Self.introPassed, seenLessons: ["rules-of-the-game", "your-moves", "strategy-chart"])
         progress.highestLevels[.rulesQuiz] = 4
         for category in StrategySituation.Category.allCases { master(category, in: &progress) }
-        let chapter1 = Self.curriculum.chapters[0]
+        let chapter1 = Self.curriculum.chapter("basic-strategy")!
         #expect(next(progress) == .exam(chapter1))
 
         progress.passedExams[chapter1.id] = start
@@ -69,7 +72,7 @@ struct LearningPathTests {
         progress.highestLevels[.runningCount] = 8
         #expect(next(progress) == .drill(.deckCountdown, milestone: milestone(2, "countdown")))
         progress.highestLevels[.deckCountdown] = 4
-        #expect(next(progress) == .exam(Self.curriculum.chapters[1]))
+        #expect(next(progress) == .exam(Self.curriculum.chapter("running-count")!))
     }
 
     @Test("Continue: a test-out pass skips the chapter, whatever was practised")
@@ -88,10 +91,10 @@ struct LearningPathTests {
         #expect(next(progress) == nil)
         #expect(
             next(progress, needingReview: ["running-count"])
-                == .review(Self.curriculum.chapters[1], .deckCountdown))
+                == .review(Self.curriculum.chapter("running-count")!, .deckCountdown))
         #expect(
             next(progress, needingReview: ["running-count", "basic-strategy"])
-                == .review(Self.curriculum.chapters[0], .strategyFlashcards))
+                == .review(Self.curriculum.chapter("basic-strategy")!, .strategyFlashcards))
     }
 
     // MARK: - Streak

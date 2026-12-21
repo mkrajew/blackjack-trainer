@@ -200,6 +200,26 @@ struct TrainingStoreTests {
             ])
     }
 
+    @Test("Playing every guided round passes the introduction, and it is kept")
+    func introductionRounds() throws {
+        let library = try IntroLibrary.builtIn()
+        let rounds = library.scenarios(inChapter: "the-game")
+        for scenario in rounds.dropLast() { try store.markScenarioPlayed(scenario, date: start) }
+        #expect(store.progress.completedScenarios.count == rounds.count - 1)
+        #expect(store.progress.passedExams["the-game"] == nil)
+        try store.markScenarioPlayed(try #require(rounds.last), date: start)
+        #expect(store.progress.passedExams["the-game"] == start)
+        #expect(TrainingStore(container: container).progress.completedScenarios == Set(rounds.map(\.id)))
+    }
+
+    @Test("Skipping the introduction passes it without playing")
+    func skippingIntroduction() throws {
+        try store.skipIntroduction("the-game", date: start)
+        #expect(store.progress.passedExams["the-game"] == start)
+        #expect(store.progress.completedScenarios.isEmpty)
+        #expect(TrainingStore(container: container).progress.passedExams["the-game"] == start)
+    }
+
     @Test("The stored answers drive the curriculum: a passed chapter needs review after 14 days without practice")
     func feedsCurriculum() throws {
         let curriculum = try Curriculum.builtIn()

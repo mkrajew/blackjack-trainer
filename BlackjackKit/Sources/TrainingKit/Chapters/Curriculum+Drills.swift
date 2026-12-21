@@ -52,7 +52,7 @@ extension Curriculum {
 
     /// Chapters whose drills the user may practise: available and unlocked.
     public func practiceChapters(progress: LearnerProgress) -> [Chapter] {
-        chapters.filter { $0.isAvailable && isUnlocked($0, progress: progress) }
+        chapters.filter { $0.isAvailable && !$0.isIntroduction && isUnlocked($0, progress: progress) }
     }
 }
 

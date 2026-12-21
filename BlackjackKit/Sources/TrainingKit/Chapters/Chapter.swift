@@ -10,6 +10,9 @@ public struct Chapter: Hashable, Sendable, Identifiable {
     public var title: String
     /// `false` for a chapter shown on the map as coming later (D18 E5).
     public var isAvailable: Bool
+    /// The introduction: guided rounds (``IntroScenario``) instead of drills, and no exam. It is passed by playing
+    /// them all, or by skipping it (D23).
+    public var isIntroduction = false
     public var drills: [DrillKind]
     public var milestones: [Milestone]
     public var exam: Exam?
@@ -56,6 +59,7 @@ extension Chapter: Decodable {
     private enum CodingKeys: String, CodingKey {
         case id, number, title, drills, milestones, exam
         case isAvailable = "available"
+        case isIntroduction = "introduction"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -64,6 +68,7 @@ extension Chapter: Decodable {
         number = try container.decode(Int.self, forKey: .number)
         title = try container.decode(String.self, forKey: .title)
         isAvailable = try container.decode(Bool.self, forKey: .isAvailable)
+        isIntroduction = try container.decodeIfPresent(Bool.self, forKey: .isIntroduction) ?? false
         drills = try container.decodeIfPresent([DrillKind].self, forKey: .drills) ?? []
         milestones = try container.decodeIfPresent([Milestone].self, forKey: .milestones) ?? []
         exam = try container.decodeIfPresent(Exam.self, forKey: .exam)

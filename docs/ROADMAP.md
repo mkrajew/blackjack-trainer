@@ -58,6 +58,11 @@ Stages in order. Each stage becomes a GitHub milestone; each bullet becomes one 
 - Library: lessons, interactive strategy chart, glossary.
 - First-launch onboarding with level choice.
 
+## Stage 6b — Introduction (chapter 0)
+
+- Guided rounds as data (`IntroScenario`, `IntroGame` on `TableGame`): stand, hit, bust, soft hand, blackjack, double, split, surrender, dealer's rules, other players, free rounds.
+- Chapter 0 on the Learn map, in Continue and in onboarding (three-way level question); chapter 1 unlocks after it, and nobody with earlier progress is sent back (D23).
+
 ## Stage 7 — Advanced chapters (3–5)
 
 - True count drills incl. discard-tray estimation; betting drill.

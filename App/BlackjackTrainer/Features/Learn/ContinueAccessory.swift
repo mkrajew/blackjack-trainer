@@ -60,7 +60,7 @@ struct ContinueAccessory: View {
 }
 
 #Preview("Continue") {
-    let chapter = try! Curriculum.builtIn().chapters[0]
+    let chapter = try! Curriculum.builtIn().chapters[1]
     TabView {
         Tab("Learn", systemImage: "graduationcap") {
             Color.clear

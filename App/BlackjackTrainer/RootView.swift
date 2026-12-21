@@ -33,6 +33,7 @@ struct RootView: View {
         .fullScreenCover(item: $destination) { destination in
             switch destination {
             case .lesson(let lesson): LessonView(lesson: lesson)
+            case .intro(let scenario): IntroRoundView(scenario: scenario)
             case .practice(let setup): DrillSessionView(setup: setup)
             case .exam(let chapter): ExamSessionView(chapter: chapter)
             }
@@ -70,6 +71,12 @@ struct RootView: View {
         selectedTab = .learn
         withAnimation(Motion.standard) {
             settings.hasSeenOnboarding = true
+        }
+        if level?.skipsIntroduction == true,
+            let intro = try? Curriculum.builtIn().chapters.first(where: \.isIntroduction)
+        {
+            // If saving fails the introduction stays open on the Learn map and can be skipped from there.
+            try? training.skipIntroduction(intro.id)
         }
         destination = level?.destination
     }

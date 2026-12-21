@@ -1,6 +1,13 @@
 {
   "chapters": [
     {
+      "id": "the-game",
+      "number": 0,
+      "title": "chapter.the-game.title",
+      "available": true,
+      "introduction": true
+    },
+    {
       "id": "basic-strategy",
       "number": 1,
       "title": "chapter.basic-strategy.title",

@@ -500,24 +500,24 @@ extension ExamReport {
             chapter: "basic-strategy", passed: passed, correct: 50 - mistakes.count, questions: 50, date: .now,
             mistakes: mistakes)
         return ExamReport(
-            chapter: curriculum.chapters[0],
+            chapter: curriculum.chapters[1],
             result: result,
             review: ExamReview(result: result, situations: situations),
             saved: true,
-            unlocked: passed ? curriculum.chapters[1] : nil
+            unlocked: passed ? curriculum.chapters[2] : nil
         )
     }
 }
 
 #Preview("Start, chapter 1") {
-    let chapter = try! Curriculum.builtIn().chapters[0]
+    let chapter = try! Curriculum.builtIn().chapters[1]
     NavigationStack {
         ExamStartView(chapter: chapter, exam: chapter.exam!, onStart: {})
     }
 }
 
 #Preview("Start, chapter 2, dark") {
-    let chapter = try! Curriculum.builtIn().chapters[1]
+    let chapter = try! Curriculum.builtIn().chapters[2]
     NavigationStack {
         ExamStartView(chapter: chapter, exam: chapter.exam!, onStart: {})
     }
@@ -544,7 +544,7 @@ extension ExamReport {
     NavigationStack {
         ExamResultView(
             report: ExamReport(
-                chapter: curriculum.chapters[1], result: result, review: ExamReview(result: result, situations: []),
+                chapter: curriculum.chapters[2], result: result, review: ExamReview(result: result, situations: []),
                 saved: true),
             onDone: {}, onTryAgain: {}, onPractice: { _ in })
     }

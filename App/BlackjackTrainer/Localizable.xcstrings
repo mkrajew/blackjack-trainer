@@ -113,6 +113,17 @@
     "%@ s, tray with deck marks" : {
       "comment" : "Decks remaining level, e.g. '6 s, tray with deck marks'"
     },
+    "%@ unlocks when you finish the introduction." : {
+      "comment" : "Practice tab footer: chapter 1 is locked until the introduction is done",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%@ unlocks when you finish the introduction."
+          }
+        }
+      }
+    },
     "%@ unlocks when you pass the chapter %lld exam." : {
       "comment" : "Practice tab footer about the next locked chapter, e.g. 'Running count unlocks when you pass the chapter 1 exam.'",
       "localizations" : {
@@ -358,6 +369,17 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$lld of %2$lld right, %3$lld needed to pass"
+          }
+        }
+      }
+    },
+    "%lld of %lld rounds played" : {
+      "comment" : "Learn map: guided rounds played in the introduction, e.g. '3 of 11 rounds played'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld rounds played"
           }
         }
       }
@@ -859,7 +881,7 @@
       "comment" : "Deviation group"
     },
     "Next round" : {
-      "comment" : "Casino table: moves on after the round review"
+      "comment" : "Casino table: moves on after the round review\nIntroduction: deals the next round"
     },
     "No basic strategy chart covers your table rules yet. Change them in Settings." : {},
     "No chart for these rules" : {},
@@ -1241,6 +1263,18 @@
         }
       }
     },
+    "chapter.the-game.title" : {
+      "comment" : "Title from TrainingKit's chapters.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The game"
+          }
+        }
+      }
+    },
     "chapter.true-count-and-betting.title" : {
       "comment" : "Title from TrainingKit's chapters.json",
       "extractionState" : "manual",
@@ -1310,6 +1344,9 @@
     "Days practised: %lld" : {
       "comment" : "Stats calendar: days with practice in the month shown, e.g. 'Days practised: 12'"
     },
+    "Deal" : {
+      "comment" : "Introduction: deals the cards"
+    },
     "Dealer" : {
       "comment" : "Board zone label above the dealer's cards"
     },
@@ -1328,7 +1365,7 @@
       "comment" : "Rules quiz question about the dealer"
     },
     "Done" : {
-      "comment" : "Closes the exam result\nCloses the session summary\nDeck countdown: after the last card, goes to the question"
+      "comment" : "Closes the exam result\nCloses the session summary\nDeck countdown: after the last card, goes to the question\nIntroduction: ends the guided round"
     },
     "Done for today" : {
       "comment" : "Learn map, next to the streak: the user practised today"
@@ -1433,6 +1470,9 @@
     },
     "double after split" : {
       "comment" : "A table rule"
+    },
+    "Finish the introduction to unlock" : {
+      "comment" : "Learn map: chapter 1 is locked until the introduction is done"
     },
     "glossary.basic-strategy.definition" : {
       "comment" : "Glossary definition of 'Basic strategy'",
@@ -2130,6 +2170,9 @@
         }
       }
     },
+    "Guided rounds" : {
+      "comment" : "Learn map: heading above the introduction's rounds"
+    },
     "hit" : {
       "comment" : "A blackjack play inside a sentence, e.g. 'hit against 2'"
     },
@@ -2142,14 +2185,521 @@
     "I know basic strategy" : {
       "comment" : "Onboarding answer: opens the chapter 1 test-out"
     },
-    "I'm new" : {
-      "comment" : "Onboarding answer: starts chapter 1"
+    "I know how to play" : {
+      "comment" : "Onboarding answer: skips the introduction, starts chapter 1"
     },
-    "If you already know basic strategy, pass a test and go straight to counting." : {
-      "comment" : "Onboarding text under the level question"
+    "I know how to play: skip" : {
+      "comment" : "Learn map: passes the introduction without playing it"
+    },
+    "I'm new to blackjack" : {
+      "comment" : "Onboarding answer: starts the introduction"
     },
     "In %@ s" : {
       "comment" : "Deck countdown: how long the user took, e.g. 'In 28.4 s'"
+    },
+    "intro.blackjack.settled.blackjack" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An ace and a 10-value card as your first two cards are a **blackjack**, the best hand. It pays 3 to 2: your bet of 2 wins 3, not just 2."
+          }
+        }
+      }
+    },
+    "intro.blackjack.start" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some rounds are over as soon as the cards are dealt. Tap Deal."
+          }
+        }
+      }
+    },
+    "intro.blackjack.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blackjack"
+          }
+        }
+      }
+    },
+    "intro.bust.dealt" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 and 6 make 16 against a dealer 10. This is a hard spot. Take a card anyway and see what the risk looks like."
+          }
+        }
+      }
+    },
+    "intro.bust.settled.bust" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A king made 26. Over 21 is a **bust**: you lose at once, even if the dealer would have busted too. This is why you do not hit every hand."
+          }
+        }
+      }
+    },
+    "intro.bust.start" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taking cards has a risk. Deal and see."
+          }
+        }
+      }
+    },
+    "intro.bust.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Going over 21"
+          }
+        }
+      }
+    },
+    "intro.double.dealt" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have 11: any 10-value card makes 21, and the dealer shows a weak 6. This is the moment to **double**: you add a second bet equal to your first and take exactly one more card."
+          }
+        }
+      }
+    },
+    "intro.double.settled.win" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You doubled and won, so you win twice as much as a normal hand."
+          }
+        }
+      }
+    },
+    "intro.double.start" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sometimes you can bet more. Deal."
+          }
+        }
+      }
+    },
+    "intro.double.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Double down"
+          }
+        }
+      }
+    },
+    "intro.first-hand.dealt" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You get two cards, the dealer one face up and one face down. Cards 2 to 10 count as their number, and a king, queen or jack counts 10. Your king and 9 make 19. The dealer shows a 7. 19 is a strong hand, so **stand**: take no more cards."
+          }
+        }
+      }
+    },
+    "intro.first-hand.settled.win" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer turned over a 10 for 17 and has to stop there. Your 19 is closer to 21, so you win your bet."
+          }
+        }
+      }
+    },
+    "intro.first-hand.start" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welcome to the table. You play against the dealer, not the other players: get closer to 21 than the dealer, without going over. Tap Deal."
+          }
+        }
+      }
+    },
+    "intro.first-hand.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your first hand"
+          }
+        }
+      }
+    },
+    "intro.free-play.start" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Three rounds with no hints about what to do. The total of your hand is shown under your cards. Deal."
+          }
+        }
+      }
+    },
+    "intro.free-play.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play on your own"
+          }
+        }
+      }
+    },
+    "intro.hit.afterHit" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A 4: now you have 16. Still short, so hit again. You can keep hitting until you stop or go over 21."
+          }
+        }
+      }
+    },
+    "intro.hit.dealt" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7 and 5 make 12, and the dealer shows a 9, so the dealer will probably end near 18. You need more. **Hit** means take one more card."
+          }
+        }
+      }
+    },
+    "intro.hit.settled.win" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "21 is the best total you can reach. The dealer ended on 17, so you win."
+          }
+        }
+      }
+    },
+    "intro.hit.start" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now you decide how many cards to take. Deal."
+          }
+        }
+      }
+    },
+    "intro.hit.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hit: take a card"
+          }
+        }
+      }
+    },
+    "intro.push.dealt" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have 17. The dealer shows a 6 and hides a card. Stand and watch the dealer play."
+          }
+        }
+      }
+    },
+    "intro.push.settled.push" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer's ace and 6 make a soft 17, and at this table the dealer stands on every 17. The dealer must keep drawing up to 16 and always stops from 17. You both have 17: a tie is a **push**, and you keep your bet."
+          }
+        }
+      }
+    },
+    "intro.push.start" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer has no choices, only rules. Deal."
+          }
+        }
+      }
+    },
+    "intro.push.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer's rules"
+          }
+        }
+      }
+    },
+    "intro.soft-hand.afterHit" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A 10 arrived. With the ace as 11 you would have 27, so the ace now counts 1: you have a **hard 17**, and one more card can bust you."
+          }
+        }
+      }
+    },
+    "intro.soft-hand.dealt" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An ace counts 1 or 11, whichever is better for you. With the 6 it counts 11, so you have a **soft 17**. A soft hand cannot bust on the next card, so hitting is safe."
+          }
+        }
+      }
+    },
+    "intro.soft-hand.settled.win" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer had 15, had to take a card and busted. When the dealer goes over 21, every hand still in play wins."
+          }
+        }
+      }
+    },
+    "intro.soft-hand.start" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The ace is the special card. Deal."
+          }
+        }
+      }
+    },
+    "intro.soft-hand.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soft hands and the ace"
+          }
+        }
+      }
+    },
+    "intro.split.afterSplit" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two hands, played one after the other. The first one is 8 and 3: 11, a good hand to double. You can use any move on each hand."
+          }
+        }
+      }
+    },
+    "intro.split.dealt" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pair of eights: 16 is a poor total. **Split** turns each 8 into its own hand with its own bet, and each gets a new card. Tap Split."
+          }
+        }
+      }
+    },
+    "intro.split.start" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pair of equal cards can become two hands. Deal."
+          }
+        }
+      }
+    },
+    "intro.split.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Split a pair"
+          }
+        }
+      }
+    },
+    "intro.surrender.dealt" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "16 against a dealer 10 loses most of the time. **Surrender** gives up the hand right away and returns half your bet. You can only do it as your first move, and not every table offers it."
+          }
+        }
+      }
+    },
+    "intro.surrender.settled.surrender" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You lost half your bet instead of risking all of it."
+          }
+        }
+      }
+    },
+    "intro.surrender.start" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is one more option. Deal."
+          }
+        }
+      }
+    },
+    "intro.surrender.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surrender"
+          }
+        }
+      }
+    },
+    "intro.table.dealt" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other players sit next to you. They play their own hands and what they do does not change yours: everyone plays only against the dealer. You have 15 against the dealer's 10. Hit or stand: your call."
+          }
+        }
+      }
+    },
+    "intro.table.start" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A real table has several players. Deal."
+          }
+        }
+      }
+    },
+    "intro.table.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other players"
+          }
+        }
+      }
     },
     "Keep counting to the very last card." : {
       "comment" : "Exam result: advice on the final count"
@@ -2174,6 +2724,9 @@
     "Learning path not available" : {},
     "late surrender" : {
       "comment" : "A table rule"
+    },
+    "Learn to play blackjack" : {
+      "comment" : "Onboarding title: the game itself"
     },
     "lesson.deviations.border.caption1" : {
       "extractionState" : "manual",
@@ -5747,11 +6300,20 @@
         }
       }
     },
+    "Never played? Sit at a table, get your cards and play a few guided rounds. You learn the rules by playing." : {
+      "comment" : "Onboarding text: the introduction"
+    },
+    "New to blackjack? Start with guided rounds at a table. Already know the game, or basic strategy? Skip ahead." : {
+      "comment" : "Onboarding text under the level question"
+    },
     "no double after split" : {
       "comment" : "A table rule"
     },
     "no surrender" : {
       "comment" : "A table rule"
+    },
+    "Not played yet" : {
+      "comment" : "VoiceOver value of a guided round not played yet"
     },
     "of %lld right · %lld needed to pass" : {
       "comment" : "Exam result under the score, e.g. 'of 50 right · 48 needed to pass'",
@@ -5825,6 +6387,12 @@
     },
     "Play every hand right" : {
       "comment" : "Onboarding title: basic strategy"
+    },
+    "Play: %@" : {
+      "comment" : "Continue: the next step is a guided round of the introduction, e.g. 'Play: Blackjack'"
+    },
+    "Played" : {
+      "comment" : "VoiceOver value of a guided round played to the end"
     },
     "Practice" : {},
     "Practice %@" : {
@@ -5902,6 +6470,17 @@
     "Right answer" : {},
     "Right, the count is %@" : {
       "comment" : "Count check: a right count, e.g. 'Right, the count is +2'"
+    },
+    "Round %lld of %lld" : {
+      "comment" : "Introduction board subtitle: the round of the guided scenario, e.g. 'Round 2 of 3'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Round %1$lld of %2$lld"
+          }
+        }
+      }
     },
     "Rules quiz" : {
       "comment" : "Drill name"
@@ -5995,6 +6574,9 @@
     },
     "Tap a card to add it" : {},
     "Taps you feel for right and wrong answers, count checks and keypad keys." : {},
+    "That is the round. Cards go away and the dealer deals again." : {
+      "comment" : "Introduction: shown after a round without a note"
+    },
     "The chapters could not be loaded." : {
       "comment" : "Learn tab error\nStats tab error"
     },
@@ -6015,6 +6597,9 @@
     },
     "The dealer hits" : {
       "comment" : "Rules quiz answer"
+    },
+    "The dealer shows an ace. Insurance is a side bet, for half your bet, that the dealer has a blackjack. It loses more often than it wins, so say No for now." : {
+      "comment" : "Introduction: explains the insurance offer"
     },
     "The dealer stands" : {
       "comment" : "Rules quiz answer"

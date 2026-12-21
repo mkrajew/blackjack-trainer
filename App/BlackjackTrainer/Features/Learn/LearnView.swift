@@ -188,6 +188,14 @@ private struct DayCell: View {
     .previewEnvironment()
 }
 
+#Preview("Introduction half played") {
+    NavigationStack {
+        LearnMap(path: .preview(.previewIntro), open: { _ in })
+            .navigationTitle("Learn")
+    }
+    .previewEnvironment()
+}
+
 #Preview("New user, no streak") {
     NavigationStack {
         LearnMap(path: .preview(LearnerProgress(), practiceDays: []), open: { _ in })

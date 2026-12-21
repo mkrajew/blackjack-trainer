@@ -30,6 +30,6 @@ A voice mode for training without looking at the screen — on a bike, on a walk
 
 ## Users
 
-- **Beginner** — knows the game loosely, wants to stop losing to bad decisions. Starts at chapter 1.
+- **Beginner** — knows the game loosely, wants to stop losing to bad decisions. Starts with the introduction (chapter 0), then chapter 1.
 - **Aspiring counter** — knows basic strategy, wants to learn counting. Uses the test-out to jump ahead.
 - **On the go** — wants to keep practising when the screen is not an option (voice mode).

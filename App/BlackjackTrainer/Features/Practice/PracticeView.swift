@@ -42,11 +42,19 @@ struct PracticeView: View {
                 if let locked = nextLockedChapter {
                     Section {
                         Label {
-                            Text(
-                                "\(locked.localizedTitle) unlocks when you pass the chapter \(locked.number - 1) exam.",
-                                comment:
-                                    "Practice tab footer about the next locked chapter, e.g. 'Running count unlocks when you pass the chapter 1 exam.'"
-                            )
+                            if curriculum?.chapters.first(where: { $0.number == locked.number - 1 })?.isIntroduction
+                                == true
+                            {
+                                Text(
+                                    "\(locked.localizedTitle) unlocks when you finish the introduction.",
+                                    comment: "Practice tab footer: chapter 1 is locked until the introduction is done")
+                            } else {
+                                Text(
+                                    "\(locked.localizedTitle) unlocks when you pass the chapter \(locked.number - 1) exam.",
+                                    comment:
+                                        "Practice tab footer about the next locked chapter, e.g. 'Running count unlocks when you pass the chapter 1 exam.'"
+                                )
+                            }
                         } icon: {
                             Image(systemName: "lock")
                         }

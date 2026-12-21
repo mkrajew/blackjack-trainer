@@ -36,6 +36,7 @@ let package = Package(
             resources: [
                 .copy("Resources/Chapters"),
                 .copy("Resources/Glossary"),
+                .copy("Resources/Intro"),
                 .copy("Resources/Lessons"),
             ],
             swiftSettings: swiftSettings
