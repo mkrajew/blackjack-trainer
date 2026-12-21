@@ -11,8 +11,8 @@ struct CurriculumTests {
     let start = Date(timeIntervalSince1970: 1_800_000_000)
     let day: TimeInterval = 86_400
 
-    var basicStrategy: Chapter { Self.curriculum.chapters[0] }
-    var runningCount: Chapter { Self.curriculum.chapters[1] }
+    var basicStrategy: Chapter { Self.curriculum.chapter("basic-strategy")! }
+    var runningCount: Chapter { Self.curriculum.chapter("running-count")! }
 
     func chapter(
         _ number: Int,
@@ -39,11 +39,11 @@ struct CurriculumTests {
         let chapters = Self.curriculum.chapters
         #expect(
             chapters.map(\.id) == [
-                "basic-strategy", "running-count", "true-count-and-betting", "deviations", "casino-table",
+                "the-game", "basic-strategy", "running-count", "true-count-and-betting", "deviations", "casino-table",
             ])
         #expect(chapters.allSatisfy { $0.isAvailable })
 
-        let table = chapters[4]
+        let table = chapters[5]
         #expect(table.drills == [.casinoTable])
         #expect(
             table.milestones.map(\.criterion) == [
@@ -53,7 +53,7 @@ struct CurriculumTests {
             table.exam
                 == Exam(drill: .casinoTable, level: 4, questions: 20, passAt: 4, checks: 5, passShare: 0.92))
 
-        let deviations = chapters[3]
+        let deviations = chapters[4]
         #expect(deviations.drills == [.deviations])
         #expect(
             deviations.milestones.map(\.criterion) == [
@@ -64,10 +64,10 @@ struct CurriculumTests {
         )
         #expect(chapters.allSatisfy { $0.title == "chapter.\($0.id).title" })
 
-        #expect(basicStrategy.drills == [.rulesQuiz, .strategyFlashcards])
+        #expect(basicStrategy.drills == [.strategyFlashcards])
         #expect(
             basicStrategy.milestones.map(\.criterion) == [
-                .level(.rulesQuiz, 4), .mastery(.hard, share: 0.9), .mastery(.soft, share: 0.9),
+                .mastery(.hard, share: 0.9), .mastery(.soft, share: 0.9),
                 .mastery(.pairs, share: 0.9), .mastery(.surrender, share: 1),
             ]
         )
@@ -87,7 +87,7 @@ struct CurriculumTests {
         #expect(DeckCountdownDrill.ladder[4] == .init(timeLimit: .seconds(30), hidesCard: true))
         #expect(Self.curriculum.chapter("running-count") == runningCount)
 
-        let trueCount = chapters[2]
+        let trueCount = chapters[3]
         #expect(trueCount.drills == [.decksRemaining, .trueCount, .betting, .countToBet])
         #expect(
             trueCount.milestones.map(\.criterion) == [
@@ -229,29 +229,31 @@ struct CurriculumTests {
         for situation in Self.situations where situation.category == .surrender {
             for _ in 0..<3 { progress.mastery.record(situation.id, correct: true, at: start) }
         }
-        progress.highestLevels[.rulesQuiz] = 4
         let reached = basicStrategy.milestones.map {
             curriculum.isReached($0, progress: progress, situations: Self.situations)
         }
-        #expect(reached == [true, false, false, false, true])
-        #expect(curriculum.milestoneProgress(of: basicStrategy, progress: progress, situations: Self.situations) == 0.4)
+        #expect(reached == [false, false, false, true])
+        #expect(
+            curriculum.milestoneProgress(of: basicStrategy, progress: progress, situations: Self.situations) == 0.25)
         progress.highestLevels[.runningCount] = 5
         #expect(
             runningCount.milestones.map { curriculum.isReached($0, progress: progress, situations: Self.situations) }
                 == [false, true, true, false, false]
         )
-        let empty = curriculum.chapters[2]
+        let empty = curriculum.chapters[3]
         #expect(curriculum.milestoneProgress(of: empty, progress: progress, situations: Self.situations) == 0)
     }
 
-    @Test("Chapter 1 is open from the start; a passed exam opens the next chapter")
+    @Test("Chapter 1 opens with the introduction; a passed exam opens the next chapter")
     func unlocking() {
         let curriculum = Self.curriculum
-        var progress = LearnerProgress()
+        var progress = LearnerProgress(passedExams: ["the-game": start])
         func statuses() -> [Curriculum.Status] {
-            curriculum.chapters.map { curriculum.status(of: $0, progress: progress, records: [], now: start) }
+            curriculum.chapters.dropFirst().map {
+                curriculum.status(of: $0, progress: progress, records: [], now: start)
+            }
         }
-        let trueCount = curriculum.chapters[2]
+        let trueCount = curriculum.chapter("true-count-and-betting")!
         #expect(statuses() == [.open, .locked, .locked, .locked, .locked])
         #expect(curriculum.examToSkip(to: runningCount, progress: progress) == basicStrategy)
         #expect(curriculum.examToSkip(to: basicStrategy, progress: progress) == nil)
@@ -262,11 +264,11 @@ struct CurriculumTests {
         #expect(curriculum.examToSkip(to: trueCount, progress: progress) == runningCount)
         progress.passedExams["running-count"] = start
         #expect(statuses() == [.passed, .passed, .open, .locked, .locked])
-        #expect(curriculum.isUnlocked(curriculum.chapters[3], progress: progress) == false)
-        progress.passedExams["true-count-and-betting"] = start
-        #expect(curriculum.isUnlocked(curriculum.chapters[3], progress: progress))
         #expect(curriculum.isUnlocked(curriculum.chapters[4], progress: progress) == false)
-        #expect(curriculum.examToSkip(to: curriculum.chapters[4], progress: progress) == curriculum.chapters[3])
+        progress.passedExams["true-count-and-betting"] = start
+        #expect(curriculum.isUnlocked(curriculum.chapters[4], progress: progress))
+        #expect(curriculum.isUnlocked(curriculum.chapters[5], progress: progress) == false)
+        #expect(curriculum.examToSkip(to: curriculum.chapters[5], progress: progress) == curriculum.chapters[4])
         progress.passedExams["deviations"] = start
         #expect(statuses() == [.passed, .passed, .passed, .passed, .open])
     }

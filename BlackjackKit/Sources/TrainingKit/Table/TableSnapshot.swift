@@ -14,12 +14,19 @@ public struct TableSnapshot: Hashable, Sendable {
         public var outcome: Round.Outcome?
         /// Units won (positive) or lost (negative), once settled.
         public var net: Double?
+        /// The second bet of a double is on the table but its card has not come yet, so a presenter can show the chips
+        /// going down first. Once the card is dealt, `hand.isDoubled` says the same.
+        public var isDoubleBetPlaced: Bool
 
-        public init(hand: Hand, isActive: Bool = false, outcome: Round.Outcome? = nil, net: Double? = nil) {
+        public init(
+            hand: Hand, isActive: Bool = false, outcome: Round.Outcome? = nil, net: Double? = nil,
+            isDoubleBetPlaced: Bool = false
+        ) {
             self.hand = hand
             self.isActive = isActive
             self.outcome = outcome
             self.net = net
+            self.isDoubleBetPlaced = isDoubleBetPlaced
         }
     }
 
@@ -30,12 +37,21 @@ public struct TableSnapshot: Hashable, Sendable {
         public var bet: Int
         public var isUser: Bool
         public var tookInsurance: Bool
+        /// The insurance bet in units, 0 when declined (half the bet).
+        public var insuranceBet: Double
+        /// Units the insurance won (2 to 1) or lost, once settled.
+        public var insuranceNet: Double?
 
-        public init(hands: [SeatHand], bet: Int, isUser: Bool = false, tookInsurance: Bool = false) {
+        public init(
+            hands: [SeatHand], bet: Int, isUser: Bool = false, tookInsurance: Bool = false, insuranceBet: Double = 0,
+            insuranceNet: Double? = nil
+        ) {
             self.hands = hands
             self.bet = bet
             self.isUser = isUser
             self.tookInsurance = tookInsurance
+            self.insuranceBet = insuranceBet
+            self.insuranceNet = insuranceNet
         }
 
         /// Everything the spot won or lost, once settled.

@@ -4,6 +4,8 @@ import Foundation
 public enum NextStep: Hashable, Sendable {
     /// A lesson of the current chapter the user has not read to the end.
     case lesson(Lesson)
+    /// A guided round of the introduction the user has not played yet.
+    case scenario(IntroScenario)
     /// The drill that works towards the first milestone of the current chapter not reached yet.
     case drill(DrillKind, milestone: Milestone)
     /// Every milestone of the current chapter is reached: its exam.
@@ -16,7 +18,7 @@ extension Curriculum {
     /// The chapter the user works on: the first available chapter that is unlocked and not passed, or `nil` when
     /// every available chapter is passed.
     public func currentChapter(progress: LearnerProgress) -> Chapter? {
-        chapters.first { $0.isAvailable && isUnlocked($0, progress: progress) && progress.passedExams[$0.id] == nil }
+        chapters.first { $0.isAvailable && isUnlocked($0, progress: progress) && !isPassed($0, progress: progress) }
     }
 
     /// The drill that trains a milestone: its drill for a level, strategy flashcards for strategy mastery, the
@@ -35,6 +37,7 @@ extension Curriculum {
     public func nextStep(
         progress: LearnerProgress,
         lessons: LessonLibrary,
+        scenarios: IntroLibrary = .empty,
         situations: [StrategySituation],
         deviations: [DeviationSituation] = Curriculum.standardDeviations,
         needingReview: Set<String> = []
@@ -44,6 +47,10 @@ extension Curriculum {
                 let drill = review.exam?.drill ?? review.drills.first
             else { return nil }
             return .review(review, drill)
+        }
+        if chapter.isIntroduction {
+            return scenarios.scenarios(inChapter: chapter.id)
+                .first { !progress.completedScenarios.contains($0.id) }.map(NextStep.scenario)
         }
         if let lesson = lessons.lessons(inChapter: chapter.id).first(where: { !progress.seenLessons.contains($0.id) }) {
             return .lesson(lesson)

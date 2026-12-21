@@ -2,9 +2,11 @@ import BlackjackCore
 import Foundation
 import TrainingKit
 
-/// Something the Learn map or Continue opens as a full-screen cover: a lesson, a practice session or an exam.
+/// Something the Learn map or Continue opens as a full-screen cover: a lesson, a guided round of the introduction, a
+/// practice session or an exam.
 enum LearnDestination: Identifiable, Hashable {
     case lesson(Lesson)
+    case intro(IntroScenario)
     case practice(PracticeSetup)
     case exam(Chapter)
 
@@ -16,6 +18,7 @@ enum LearnDestination: Identifiable, Hashable {
 struct LearningPath {
     let curriculum: Curriculum
     let lessons: LessonLibrary
+    let scenarios: IntroLibrary
     let progress: LearnerProgress
     let situations: [StrategySituation]
     let deviations: [DeviationSituation]
@@ -34,7 +37,9 @@ struct LearningPath {
         now: Date = .now,
         calendar: Calendar = .current
     ) {
-        guard let curriculum = Self.curriculum, let lessons = Self.lessons else { return nil }
+        guard let curriculum = Self.curriculum, let lessons = Self.lessons, let scenarios = Self.scenarios else {
+            return nil
+        }
         let progress = training.progress
         let situations = (try? StrategyChart.builtIn(for: rules)).map(StrategySituation.all(in:)) ?? []
         var statuses: [String: Curriculum.Status] = [:]
@@ -47,6 +52,7 @@ struct LearningPath {
         self.init(
             curriculum: curriculum,
             lessons: lessons,
+            scenarios: scenarios,
             progress: progress,
             situations: situations,
             deviations: DeviationSituation.builtIn(rules: rules),
@@ -59,6 +65,7 @@ struct LearningPath {
     init(
         curriculum: Curriculum,
         lessons: LessonLibrary,
+        scenarios: IntroLibrary = .empty,
         progress: LearnerProgress,
         situations: [StrategySituation],
         deviations: [DeviationSituation] = Curriculum.standardDeviations,
@@ -67,6 +74,7 @@ struct LearningPath {
     ) {
         self.curriculum = curriculum
         self.lessons = lessons
+        self.scenarios = scenarios
         self.progress = progress
         self.situations = situations
         self.deviations = deviations
@@ -75,6 +83,7 @@ struct LearningPath {
         next = curriculum.nextStep(
             progress: progress,
             lessons: lessons,
+            scenarios: scenarios,
             situations: situations,
             deviations: deviations,
             needingReview: Set(statuses.filter { $0.value == .needsReview }.keys)
@@ -83,6 +92,7 @@ struct LearningPath {
 
     private static let curriculum = try? Curriculum.builtIn()
     private static let lessons = try? LessonLibrary.builtIn()
+    private static let scenarios = try? IntroLibrary.builtIn()
 
     func status(of chapter: Chapter) -> Curriculum.Status {
         statuses[chapter.id] ?? .locked
@@ -101,6 +111,11 @@ struct LearningPath {
         curriculum.share(of: milestone, progress: progress, situations: situations, deviations: deviations)
     }
 
+    /// Guided rounds of the introduction the user has played.
+    func playedRounds(of chapter: Chapter) -> Int {
+        scenarios.scenarios(inChapter: chapter.id).count { progress.completedScenarios.contains($0.id) }
+    }
+
     func milestoneProgress(of chapter: Chapter) -> Double {
         curriculum.milestoneProgress(of: chapter, progress: progress, situations: situations, deviations: deviations)
     }
@@ -109,6 +124,7 @@ struct LearningPath {
     static func destination(of step: NextStep) -> LearnDestination {
         switch step {
         case .lesson(let lesson): .lesson(lesson)
+        case .scenario(let scenario): .intro(scenario)
         case .drill(let drill, _): .practice(PracticeSetup(drill: drill))
         case .exam(let chapter): .exam(chapter)
         case .review(_, let drill): .practice(PracticeSetup(drill: drill))
@@ -124,6 +140,10 @@ extension NextStep {
             String(
                 localized: "Lesson: \(lesson.localizedTitle)",
                 comment: "Continue: the next step is a lesson, e.g. 'Lesson: Your moves'")
+        case .scenario(let scenario):
+            String(
+                localized: "Play: \(scenario.localizedTitle)",
+                comment: "Continue: the next step is a guided round of the introduction, e.g. 'Play: Blackjack'")
         case .drill(let drill, let milestone):
             String(
                 localized: "\(drill.title) · \(milestone.localizedTitle)",
@@ -164,6 +184,7 @@ extension LearningPath {
         return LearningPath(
             curriculum: curriculum,
             lessons: try! LessonLibrary.builtIn(),
+            scenarios: try! IntroLibrary.builtIn(),
             progress: progress,
             situations: StrategySituation.all(in: try! StrategyChart.builtIn(for: .standard)),
             statuses: statuses,
@@ -173,10 +194,16 @@ extension LearningPath {
 }
 
 extension LearnerProgress {
-    /// Chapter 1 in progress: lessons read, rules and hard hands reached.
+    /// The introduction half played.
+    static var previewIntro: LearnerProgress {
+        LearnerProgress(completedScenarios: ["first-hand", "hit", "bust", "soft-hand"])
+    }
+
+    /// Chapter 1 in progress: the introduction passed, lessons read, rules and hard hands reached.
     static var previewChapter1: LearnerProgress {
         var progress = LearnerProgress(
             highestLevels: [.rulesQuiz: 4, .strategyFlashcards: 3],
+            passedExams: ["the-game": .now.addingTimeInterval(-9 * 86_400)],
             seenLessons: ["rules-of-the-game", "your-moves", "strategy-chart"]
         )
         let chart = try! StrategyChart.builtIn(for: .standard)

@@ -10,8 +10,8 @@ struct ExamTests {
     static let advisor = try! StrategyAdvisor(rules: .standard, countingSystem: nil)
     let start = Date(timeIntervalSince1970: 1_800_000_000)
 
-    var strategyExam: Exam { Self.curriculum.chapters[0].exam! }
-    var countingExam: Exam { Self.curriculum.chapters[1].exam! }
+    var strategyExam: Exam { Self.curriculum.chapter("basic-strategy")!.exam! }
+    var countingExam: Exam { Self.curriculum.chapter("running-count")!.exam! }
 
     /// Plays the chapter 1 exam: `wrong` answers wrong, `late` answers right but after `delay`, the rest right
     /// within it.

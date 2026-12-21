@@ -185,6 +185,15 @@ public struct TableGame: Sendable {
     private mutating func apply(_ change: (inout Round) throws -> Void) {
         guard var round else { return }
         let before = round.revealedCards.count
+        let handsBefore = round.spots.map(\.hands.count)
+        var actingHand: (spot: Int, hand: Int)?
+        var cardCountsBefore: [Int] = []
+        var wasDoubled = false
+        if case .player(let spot, let hand) = round.phase {
+            actingHand = (spot, hand)
+            cardCountsBefore = round.spots[spot].hands.map { $0.hand.cards.count }
+            wasDoubled = round.spots[spot].hands[hand].hand.isDoubled
+        }
         do {
             try change(&round)
         } catch {
@@ -192,8 +201,21 @@ public struct TableGame: Sendable {
         }
         self.round = round
         let new = Array(round.revealedCards[before...])
+        // The hands of the acting spot that got a card, one entry per card in the order they were dealt. After a split
+        // the pair is parted first: each of its two hands then holds one card.
+        var deals = CardDeals(spot: actingHand?.spot ?? 0, hands: [], isSplit: false, doubledHand: nil)
+        if let acting = actingHand {
+            let hands = round.spots[acting.spot].hands
+            deals.isSplit = hands.count > handsBefore[acting.spot]
+            if !wasDoubled && hands[acting.hand].hand.isDoubled { deals.doubledHand = acting.hand }
+            var held = cardCountsBefore
+            if deals.isSplit { held.replaceSubrange(acting.hand...acting.hand, with: [1, 1]) }
+            for index in acting.hand..<hands.count where index < held.count {
+                deals.hands += Array(repeating: index, count: max(hands[index].hand.cards.count - held[index], 0))
+            }
+        }
         guard round.phase == .finished else {
-            pending.append(Frame(snapshot: snapshot(of: round, dealerCards: 1, newCards: new.count), cards: new))
+            pending += playerFrames(of: round, cards: new, deals: deals, dealerCards: 1, settled: false)
             return
         }
         // The dealer's cards after the up card come last: the hole card, then the dealer's hits.
@@ -201,15 +223,11 @@ public struct TableGame: Sendable {
         let playerCards = Array(new.dropLast(min(dealerReveals, new.count)))
         let dealerCards = Array(new.suffix(min(dealerReveals, new.count)))
         if dealerCards.isEmpty {
-            pending.append(
-                Frame(
-                    snapshot: snapshot(
-                        of: round, dealerCards: round.dealer.cards.count, settled: true, newCards: playerCards.count),
-                    cards: playerCards))
+            pending += playerFrames(
+                of: round, cards: playerCards, deals: deals, dealerCards: round.dealer.cards.count, settled: true)
             return
         }
-        pending.append(
-            Frame(snapshot: snapshot(of: round, dealerCards: 1, newCards: playerCards.count), cards: playerCards))
+        pending += playerFrames(of: round, cards: playerCards, deals: deals, dealerCards: 1, settled: false)
         let shownBefore = round.dealer.cards.count - dealerCards.count
         for (offset, card) in dealerCards.enumerated() {
             let shown = shownBefore + offset + 1
@@ -217,6 +235,56 @@ public struct TableGame: Sendable {
             pending.append(
                 Frame(snapshot: snapshot(of: round, dealerCards: shown, settled: last, newCards: 1), cards: [card]))
         }
+    }
+
+    /// Which hand each card of one move went to.
+    private struct CardDeals {
+        var spot: Int
+        /// The hand index of each card, in dealing order.
+        var hands: [Int]
+        var isSplit: Bool
+        /// The hand that was doubled by this move: its extra bet goes down before its card.
+        var doubledHand: Int?
+    }
+
+    /// The frames for the player's cards of one move: one frame per card, each added to its hand in turn, so cards
+    /// never arrive together. After a split a frame with the pair parted (one card per hand) comes first.
+    private func playerFrames(
+        of round: Round, cards: [Card], deals: CardDeals, dealerCards: Int, settled: Bool
+    ) -> [Frame] {
+        let final = snapshot(of: round, dealerCards: dealerCards, settled: settled, newCards: cards.count)
+        guard deals.isSplit || deals.doubledHand != nil || cards.count > 1, deals.hands.count == cards.count else {
+            return [Frame(snapshot: final, cards: cards)]
+        }
+        // Take the cards off the hands they were dealt to, last first, to see the table before them.
+        var shown = final
+        shown.isSettled = false
+        shown.newCards = 0
+        for index in deals.hands.reversed() {
+            var hand = shown.seats[deals.spot].hands[index]
+            hand.outcome = nil
+            hand.net = nil
+            hand.hand = Hand(Array(hand.hand.cards.dropLast()), isFromSplit: hand.hand.isFromSplit)
+            shown.seats[deals.spot].hands[index] = hand
+        }
+        var frames: [Frame] = []
+        if deals.isSplit || deals.doubledHand != nil {
+            // The pair parted, or the second bet of a double on the table, before any card arrives.
+            var first = shown
+            if let doubled = deals.doubledHand { first.seats[deals.spot].hands[doubled].isDoubleBetPlaced = true }
+            frames.append(Frame(snapshot: first, cards: []))
+        }
+        for (offset, index) in deals.hands.enumerated() {
+            shown.seats[deals.spot].hands[index].hand = final.seats[deals.spot].hands[index].hand
+            var frame = shown
+            frame.newCards = 1
+            if offset == cards.count - 1 {
+                frame = final
+                frame.newCards = 1
+            }
+            frames.append(Frame(snapshot: frame, cards: [cards[offset]]))
+        }
+        return frames
     }
 
     /// One frame per card of the first deal: a card to each spot, the dealer's up card, a second card to each
@@ -279,7 +347,9 @@ public struct TableGame: Sendable {
                 },
                 bet: Int(spot.bet),
                 isUser: spotIndex == userSpot,
-                tookInsurance: spot.insurance > 0
+                tookInsurance: spot.insurance > 0,
+                insuranceBet: spot.insurance,
+                insuranceNet: settled ? spot.insuranceNet : nil
             )
         }
         let shown = min(dealerCards, round.dealer.cards.count)

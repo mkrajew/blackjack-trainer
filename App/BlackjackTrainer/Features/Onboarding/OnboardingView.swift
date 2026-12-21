@@ -4,21 +4,33 @@ import TrainingKit
 
 /// Where the user starts, picked on the last onboarding screen (docs/LEARNING.md, Settings and first launch).
 enum OnboardingLevel {
-    /// "I'm new": chapter 1 from its first lesson.
+    /// "I'm new to blackjack": the introduction, from its first guided round.
     case new
-    /// "I know basic strategy": the chapter 1 test-out.
+    /// "I know how to play": skips the introduction and starts chapter 1 from its first lesson.
+    case knowsTheGame
+    /// "I know basic strategy": skips the introduction and opens the chapter 1 test-out.
     case knowsBasicStrategy
+
+    /// Whether the answer passes the introduction (D23).
+    var skipsIntroduction: Bool { self != .new }
 
     /// What the answer opens; `nil` if the shipped chapters or lessons cannot be loaded, which leaves the user on
     /// the Learn map.
     var destination: LearnDestination? {
-        guard let chapter = try? Curriculum.builtIn().chapters.first else { return nil }
+        guard let curriculum = try? Curriculum.builtIn(),
+            let basics = curriculum.chapters.first(where: { !$0.isIntroduction })
+        else { return nil }
         switch self {
         case .new:
-            guard let lesson = try? LessonLibrary.builtIn().lessons(inChapter: chapter.id).first else { return nil }
+            guard let intro = curriculum.chapters.first(where: \.isIntroduction),
+                let scenario = try? IntroLibrary.builtIn().scenarios(inChapter: intro.id).first
+            else { return nil }
+            return .intro(scenario)
+        case .knowsTheGame:
+            guard let lesson = try? LessonLibrary.builtIn().lessons(inChapter: basics.id).first else { return nil }
             return .lesson(lesson)
         case .knowsBasicStrategy:
-            return .exam(chapter)
+            return .exam(basics)
         }
     }
 }
@@ -32,7 +44,7 @@ struct OnboardingView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var page: OnboardingPage
 
-    init(page: OnboardingPage = .strategy, onFinish: @escaping (OnboardingLevel?) -> Void) {
+    init(page: OnboardingPage = .game, onFinish: @escaping (OnboardingLevel?) -> Void) {
         _page = State(initialValue: page)
         self.onFinish = onFinish
     }
@@ -87,6 +99,7 @@ struct OnboardingView: View {
 
 /// The onboarding screens, in order.
 enum OnboardingPage: Int, CaseIterable {
+    case game
     case strategy
     case counting
     case training
@@ -106,6 +119,7 @@ private struct IntroductionPage: View {
 
     private var title: Text {
         switch page {
+        case .game: Text("Learn to play blackjack", comment: "Onboarding title: the game itself")
         case .strategy: Text("Play every hand right", comment: "Onboarding title: basic strategy")
         case .counting: Text("Then count the cards", comment: "Onboarding title: card counting")
         case .training, .level: Text("Learn it step by step", comment: "Onboarding title: how training works")
@@ -114,6 +128,10 @@ private struct IntroductionPage: View {
 
     private var message: Text {
         switch page {
+        case .game:
+            Text(
+                "Never played? Sit at a table, get your cards and play a few guided rounds. You learn the rules by playing.",
+                comment: "Onboarding text: the introduction")
         case .strategy:
             Text(
                 "Basic strategy is the best move for every hand against every dealer card: hit, stand, double, split or surrender.",
@@ -131,6 +149,11 @@ private struct IntroductionPage: View {
 
     @ViewBuilder private var picture: some View {
         switch page {
+        case .game:
+            HStack(spacing: Spacing.xs) {
+                PlayingCardView(.king, of: .spades, width: PlayingCardView.Width.player)
+                PlayingCardView(.ace, of: .hearts, width: PlayingCardView.Width.player)
+            }
         case .strategy:
             HStack(spacing: Spacing.xs) {
                 PlayingCardView(.ace, of: .spades, width: PlayingCardView.Width.player)
@@ -180,15 +203,21 @@ private struct LevelQuestion: View {
             OnboardingText(
                 title: Text("Where do you start?", comment: "Onboarding title: the level question"),
                 message: Text(
-                    "If you already know basic strategy, pass a test and go straight to counting.",
+                    "New to blackjack? Start with guided rounds at a table. Already know the game, or basic strategy? Skip ahead.",
                     comment: "Onboarding text under the level question"))
             VStack(spacing: Spacing.s) {
                 Button {
                     onChoose(.new)
                 } label: {
-                    Text("I'm new", comment: "Onboarding answer: starts chapter 1")
+                    Text("I'm new to blackjack", comment: "Onboarding answer: starts the introduction")
                 }
                 .buttonStyle(.primary)
+                Button {
+                    onChoose(.knowsTheGame)
+                } label: {
+                    Text("I know how to play", comment: "Onboarding answer: skips the introduction, starts chapter 1")
+                }
+                .buttonStyle(.secondary)
                 Button {
                     onChoose(.knowsBasicStrategy)
                 } label: {
@@ -239,8 +268,12 @@ private struct OnboardingText: View {
     }
 }
 
-#Preview("Basic strategy") {
+#Preview("The game") {
     OnboardingView(onFinish: { _ in })
+}
+
+#Preview("Basic strategy") {
+    OnboardingView(page: .strategy, onFinish: { _ in })
 }
 
 #Preview("Counting, dark") {

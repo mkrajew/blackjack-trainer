@@ -12,11 +12,11 @@ struct LessonTests {
         library = try LessonLibrary.builtIn()
     }
 
-    @Test("Chapter 1 has three lessons, chapters 2 and 3 two each")
+    @Test("The introduction keeps the rulebook lessons, chapter 1 the chart, chapters 2 and 3 two each")
     func builtIn() throws {
         #expect(
-            library.lessons(inChapter: "basic-strategy").map(\.id)
-                == ["rules-of-the-game", "your-moves", "strategy-chart"])
+            library.lessons(inChapter: "the-game").map(\.id) == ["rules-of-the-game", "your-moves"])
+        #expect(library.lessons(inChapter: "basic-strategy").map(\.id) == ["strategy-chart"])
         #expect(library.lessons(inChapter: "running-count").map(\.id) == ["hi-lo-values", "running-count"])
         #expect(
             library.lessons(inChapter: "true-count-and-betting").map(\.id)

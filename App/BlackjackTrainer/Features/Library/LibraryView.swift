@@ -2,7 +2,7 @@ import DesignSystem
 import SwiftUI
 import TrainingKit
 
-/// Library tab: the strategy chart, the glossary and the lessons finished so far.
+/// Library tab: the strategy chart, the glossary, the introduction's rulebook and the lessons finished so far.
 struct LibraryView: View {
     @Environment(TrainingStore.self) private var training
     @State private var lesson: Lesson?
@@ -54,10 +54,14 @@ struct LibraryView: View {
         }
     }
 
-    /// In reading order; lessons not finished yet are left out.
+    /// In reading order; lessons not finished yet are left out, except the introduction's rulebook, which is always
+    /// there to look things up.
     private var seenLessons: [Lesson] {
         let seen = training.progress.seenLessons
-        return lessons?.lessons.filter { seen.contains($0.id) } ?? []
+        return lessons?.lessons.filter {
+            seen.contains($0.id) || curriculum?.chapter($0.chapter)?.isIntroduction == true
+        }
+            ?? []
     }
 }
 
@@ -71,10 +75,15 @@ private struct LessonRow: View {
                 Text(LocalizedStringKey(lesson.title))
                     .textRole(.rowTitle)
                 if let chapter {
-                    Text(
-                        "Chapter \(chapter.number): \(chapter.localizedTitle)",
-                        comment: "Practice tab section, e.g. 'Chapter 1: Basic strategy'"
-                    )
+                    Group {
+                        if chapter.isIntroduction {
+                            Text("Rulebook", comment: "Library: the introduction's reference lessons")
+                        } else {
+                            Text(
+                                "Chapter \(chapter.number): \(chapter.localizedTitle)",
+                                comment: "Practice tab section, e.g. 'Chapter 1: Basic strategy'")
+                        }
+                    }
                     .textRole(.footnote)
                     .foregroundStyle(Palette.textSecondary)
                 }

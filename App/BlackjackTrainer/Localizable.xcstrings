@@ -1,6 +1,50 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ · %@" : {
+      "comment" : "Continue: the drill and the milestone it works towards, e.g. 'Strategy flashcards · Hard hands'\nSession summary: the drill and its settings, e.g. 'Running count · A card every 1 s'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@ · %lld of %lld" : {
+      "comment" : "Drill board subtitle: the level in words, then the question number, e.g. '5 s per hand · 3 of 20'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$lld of %3$lld"
+          }
+        }
+      }
+    },
+    "%@ ÷ %@ → %@ → %@" : {
+      "comment" : "Toast after a right bet: the whole calculation, e.g. '+6 ÷ 3 → +2 → 2 units'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ ÷ %2$@ → %3$@ → %4$@"
+          }
+        }
+      }
+    },
+    "%@ ÷ %@ = %@" : {
+      "comment" : "True count calculation, e.g. '+5 ÷ 2.5 = +2.00'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ ÷ %2$@ = %3$@"
+          }
+        }
+      }
+    },
     "%@ against %@" : {
       "comment" : "A flashcard mistake in the summary, e.g. 'Soft 17 against 3'\nPart of a strategy rule, e.g. 'double against 3–6' or 'hit against 2 and 7–A'\nStats tab: a strategy hand, e.g. 'Hard 16 against Ten'",
       "localizations" : {
@@ -113,6 +157,17 @@
     "%@ s, tray with deck marks" : {
       "comment" : "Decks remaining level, e.g. '6 s, tray with deck marks'"
     },
+    "%@ unlocks when you finish the introduction." : {
+      "comment" : "Practice tab footer: chapter 1 is locked until the introduction is done",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%@ unlocks when you finish the introduction."
+          }
+        }
+      }
+    },
     "%@ unlocks when you pass the chapter %lld exam." : {
       "comment" : "Practice tab footer about the next locked chapter, e.g. 'Running count unlocks when you pass the chapter 1 exam.'",
       "localizations" : {
@@ -135,52 +190,16 @@
         }
       }
     },
-    "%@ · %@" : {
-      "comment" : "Continue: the drill and the milestone it works towards, e.g. 'Strategy flashcards · Hard hands'\nSession summary: the drill and its settings, e.g. 'Running count · A card every 1 s'",
+    "%@–%@" : {
+      "comment" : "A range of card ranks, e.g. '2–6'\nA range of dealer cards, e.g. '3–6'",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "%1$@ · %2$@"
+            "value" : "%1$@–%2$@"
           }
         }
       }
-    },
-    "%@ · %lld of %lld" : {
-      "comment" : "Drill board subtitle: the level in words, then the question number, e.g. '5 s per hand · 3 of 20'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ · %2$lld of %3$lld"
-          }
-        }
-      }
-    },
-    "%@ ÷ %@ = %@" : {
-      "comment" : "True count calculation, e.g. '+5 ÷ 2.5 = +2.00'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ ÷ %2$@ = %3$@"
-          }
-        }
-      }
-    },
-    "%@ ÷ %@ → %@ → %@" : {
-      "comment" : "Toast after a right bet: the whole calculation, e.g. '+6 ÷ 3 → +2 → 2 units'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ ÷ %2$@ → %3$@ → %4$@"
-          }
-        }
-      }
-    },
-    "%@+" : {
-      "comment" : "Bet ramp table: this true count or more, e.g. '+5+'"
     },
     "%@, %lld answered" : {
       "comment" : "VoiceOver value of a day in the accuracy chart, e.g. '85%, 20 answered'",
@@ -222,7 +241,7 @@
       }
     },
     "%@: %lld missed" : {
-      "comment" : "Exam result: mistakes in one deviation group, e.g. 'Key plays: 2 missed'\nExam result: mistakes in one flashcard category, e.g. 'Soft hands: 2 missed'\nExam result: mistakes in one step of count to bet, e.g. 'True count: 2 missed'",
+      "comment" : "Exam result: mistakes in one deviation group, e.g. 'Key plays: 2 missed'\nExam result: mistakes in one flashcard category, e.g. 'Soft hands: 2 missed'\nExam result: mistakes in one step of count to bet, e.g. 'True count: 2 missed'\nExam result: mistakes of one kind at the casino table, e.g. 'Plays: 2 missed'",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -232,16 +251,8 @@
         }
       }
     },
-    "%@–%@" : {
-      "comment" : "A range of card ranks, e.g. '2–6'\nA range of dealer cards, e.g. '3–6'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@–%2$@"
-          }
-        }
-      }
+    "%@+" : {
+      "comment" : "Bet ramp table: this true count or more, e.g. '+5+'"
     },
     "%lld cards left are %@ decks; to the nearest half deck, %@." : {
       "comment" : "Decks feedback, e.g. '178 cards left are 3.42 decks; to the nearest half deck, 3.5.'",
@@ -362,6 +373,17 @@
         }
       }
     },
+    "%lld of %lld rounds played" : {
+      "comment" : "Learn map: guided rounds played in the introduction, e.g. '3 of 11 rounds played'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld rounds played"
+          }
+        }
+      }
+    },
     "%lld of %lld wrong" : {
       "comment" : "Stats tab: how often a hand was answered wrong, e.g. '3 of 10 wrong'",
       "localizations" : {
@@ -459,6 +481,9 @@
           }
         }
       }
+    },
+    "≤%@" : {
+      "comment" : "Bet ramp table: this true count or less, e.g. '≤+1'"
     },
     "1 deck" : {
       "comment" : "Decks remaining: exactly one deck"
@@ -649,20 +674,20 @@
       "comment" : "Drill description"
     },
     "Bets" : {
-      "comment" : "Session summary stat: bets placed"
+      "comment" : "Casino table: one kind of answer\nSession summary stat: bets placed"
     },
     "Betting" : {
       "comment" : "Drill name: bet from the true count\nSettings section header"
     },
     "Blackjack" : {
-      "comment" : "Rules quiz answer: a natural 21"
+      "comment" : "A hand of an ace and a ten-valued card\nRules quiz answer: a natural 21"
     },
     "Blackjack %@" : {
       "comment" : "Table result of a hand, e.g. 'Blackjack +1.5'"
     },
     "Blackjack pays" : {},
     "Bust" : {
-      "comment" : "Rules quiz answer: over 21"
+      "comment" : "A hand over 21\nRules quiz answer: over 21"
     },
     "Bust %@" : {
       "comment" : "Table result of a hand, e.g. 'Bust −1'"
@@ -735,464 +760,6 @@
     "Chapter exam" : {
       "comment" : "Exam board subtitle"
     },
-    "Continuous shuffling machine" : {
-      "comment" : "Shoe versus machine demo: chart title"
-    },
-    "Count accuracy" : {
-      "comment" : "Casino table summary row"
-    },
-    "Count every card at the table, the other players' and the dealer's too." : {
-      "comment" : "Exam result: advice on running count checks at the casino table"
-    },
-    "Count the cards as they come." : {
-      "comment" : "Count to bet: hint while the round is dealt"
-    },
-    "Count to bet" : {
-      "comment" : "Drill name: the chained flow from cards to bet"
-    },
-    "Dealer: %@, %@" : {
-      "comment" : "VoiceOver: the dealer's cards and total, e.g. 'Dealer: Ten, Seven, 17'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Dealer: %1$@, %2$@"
-          }
-        }
-      }
-    },
-    "Dealer: %@, hole card face down" : {
-      "comment" : "VoiceOver: the dealer's cards, e.g. 'Dealer: Ten, hole card face down'"
-    },
-    "Dealer: no cards yet" : {
-      "comment" : "VoiceOver: the dealer before the deal"
-    },
-    "Decks remaining" : {
-      "comment" : "Board label in the chapter 3 drills\nCount to bet step\nDrill name: judge decks left from the discard tray"
-    },
-    "Deviations" : {
-      "comment" : "Drill name: plays that change with the count"
-    },
-    "Deviations need a table with four to eight decks where the dealer stands on soft 17. Change the rules in Settings." : {},
-    "Discard tray" : {
-      "comment" : "Label under the discard tray in the chapter 3 drills"
-    },
-    "Discard tray with %lld cards" : {
-      "comment" : "A decks remaining mistake in the summary, e.g. 'Discard tray with 120 cards'"
-    },
-    "Discard tray: %@ of a %lld-deck shoe" : {
-      "comment" : "VoiceOver label of the shoe and discard tray, e.g. 'Discard tray: 42 % of a 6-deck shoe'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Discard tray: %1$@ of a %2$lld-deck shoe"
-          }
-        }
-      }
-    },
-    "Divide by the decks remaining and always round down, also below zero." : {
-      "comment" : "Exam result: advice on the true count step"
-    },
-    "Divide the running count by the decks remaining and round down." : {
-      "comment" : "Drill description"
-    },
-    "Don't take insurance" : {
-      "comment" : "Feedback panel title"
-    },
-    "Doubles and twelves" : {
-      "comment" : "Deviation group"
-    },
-    "Fab 4 surrenders" : {
-      "comment" : "Deviation group"
-    },
-    "Glossary" : {},
-    "Hard" : {
-      "comment" : "Strategy chart tab: hard hands"
-    },
-    "Highest true count %@ · %lld of %lld rounds at +2 or more" : {
-      "comment" : "Shoe versus machine demo, e.g. 'Highest true count +5 · 14 of 100 rounds at +2 or more'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Highest true count %1$@ · %2$lld of %3$lld rounds at +2 or more"
-          }
-        }
-      }
-    },
-    "How many decks are left in the shoe?" : {
-      "comment" : "Decks remaining drill question"
-    },
-    "How many decks are left?" : {
-      "comment" : "Count to bet: decks remaining step"
-    },
-    "How many units to bet at each true count, for the betting drills. Units only, never money." : {
-      "comment" : "Settings footer under the bet ramp"
-    },
-    "How much do you bet?" : {
-      "comment" : "Betting drill question"
-    },
-    "Insurance" : {
-      "comment" : "The insurance decision, in a list of mistakes"
-    },
-    "Insurance at TC %@" : {
-      "comment" : "A deviation mistake in the summary"
-    },
-    "Insurance?" : {
-      "comment" : "Casino table prompt when the dealer shows an ace"
-    },
-    "Insured" : {
-      "comment" : "Table: the user took insurance"
-    },
-    "Judge the discard tray in half decks and take it from the shoe's decks." : {
-      "comment" : "Exam result: advice on the decks remaining step"
-    },
-    "Key plays" : {
-      "comment" : "Deviation group"
-    },
-    "Lessons you finish appear here, ready to read again." : {},
-    "Loss %@" : {
-      "comment" : "Table result of a hand, e.g. 'Loss −1'"
-    },
-    "More of the Illustrious 18" : {
-      "comment" : "Deviation group"
-    },
-    "Next round" : {
-      "comment" : "Casino table: moves on after the round review"
-    },
-    "No basic strategy chart covers your table rules yet. Change them in Settings." : {},
-    "No chart for these rules" : {},
-    "No checks" : {
-      "comment" : "Casino table summary: no count checks in the session"
-    },
-    "No deviations for these rules" : {},
-    "No insurance" : {
-      "comment" : "Deviations answer"
-    },
-    "Pass with %@ of bets and plays right and %lld of %lld count checks" : {
-      "comment" : "Exam condition of the casino table, e.g. 'Pass with 92 % of bets and plays right and 4 of 5 count checks'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Pass with %1$@ of bets and plays right and %2$lld of %3$lld count checks"
-          }
-        }
-      }
-    },
-    "Place your bet" : {
-      "comment" : "Casino table prompt before the deal"
-    },
-    "Play basic strategy and switch to a deviation once the true count reaches its index." : {
-      "comment" : "Exam result: advice on plays at the casino table"
-    },
-    "Player %lld: %@" : {
-      "comment" : "VoiceOver: a virtual player's cards, e.g. 'Player 2: Ten, Six'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Player %1$lld: %2$@"
-          }
-        }
-      }
-    },
-    "Plays" : {
-      "comment" : "Casino table: one kind of answer"
-    },
-    "Push" : {
-      "comment" : "Table result: the hand ties the dealer"
-    },
-    "Ramp shown, no time limit" : {
-      "comment" : "Betting level"
-    },
-    "Read the discard tray: how many decks are left?" : {
-      "comment" : "Drill description"
-    },
-    "Reference" : {
-      "comment" : "Library section with the strategy chart and the glossary"
-    },
-    "Replay" : {
-      "comment" : "Session summary: plays a casino table mistake again\nTitle of the casino table mistake replay"
-    },
-    "Restore default" : {},
-    "Round" : {
-      "comment" : "Chart axis: round number"
-    },
-    "Round %lld: %@ against %@" : {
-      "comment" : "A casino table mistake, e.g. 'Round 4: Hard 16 against 10'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Round %1$lld: %2$@ against %3$@"
-          }
-        }
-      }
-    },
-    "Round %lld: %lld to fix" : {
-      "comment" : "Casino table panel after a round with mistakes, e.g. 'Round 4: 2 to fix'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Round %1$lld: %2$lld to fix"
-          }
-        }
-      }
-    },
-    "Round %lld: a play" : {
-      "comment" : "A casino table mistake"
-    },
-    "Round %lld: insurance" : {
-      "comment" : "A casino table mistake, e.g. 'Round 5: insurance'"
-    },
-    "Round %lld: running count check" : {
-      "comment" : "A casino table mistake, e.g. 'Round 6: running count check'"
-    },
-    "Round %lld: the bet" : {
-      "comment" : "A casino table mistake, e.g. 'Round 3: the bet'"
-    },
-    "Round %lld: true count check" : {
-      "comment" : "A casino table mistake, e.g. 'Round 6: true count check'"
-    },
-    "Round down: true count %@" : {
-      "comment" : "True count calculation, second line, e.g. 'Round down: true count +2'"
-    },
-    "Rounds" : {
-      "comment" : "Session summary stat: rounds played at the table"
-    },
-    "Running count %@ ÷ %@ decks, rounded down: %@." : {
-      "comment" : "Casino table feedback, e.g. 'Running count +7 ÷ 2.5 decks, rounded down: +2.'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Running count %1$@ ÷ %2$@ decks, rounded down: %3$@."
-          }
-        }
-      }
-    },
-    "Running count at this moment: %@" : {
-      "comment" : "Casino table replay: the count the user should have had"
-    },
-    "Running count checks" : {
-      "comment" : "Casino table: one kind of answer"
-    },
-    "Running count when you joined" : {
-      "comment" : "Count to bet: the count before the round"
-    },
-    "Share" : {
-      "comment" : "Chart axis: share of rounds"
-    },
-    "Shoe" : {
-      "comment" : "Label under the shoe in the chapter 3 drills"
-    },
-    "Shoe with a cut card" : {
-      "comment" : "Shoe versus machine demo: chart title"
-    },
-    "Simulate again" : {
-      "comment" : "Lesson demo button: play the rounds again"
-    },
-    "Sit down" : {
-      "comment" : "Casino table: starts the first round"
-    },
-    "Soft" : {
-      "comment" : "Strategy chart tab: soft hands"
-    },
-    "Start from the count you are given and add every card of the round." : {
-      "comment" : "Exam result: advice on the running count step"
-    },
-    "Strategy chart" : {},
-    "Surrender %@" : {
-      "comment" : "Table result of a hand, e.g. 'Surrender −0.5'"
-    },
-    "Table of %lld · round %lld" : {
-      "comment" : "Casino table board subtitle: the user and the other players, then the round, e.g. 'Table of 4 · round 4'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Table of %1$lld · round %2$lld"
-          }
-        }
-      }
-    },
-    "Table of %lld, %@ s per decision, feedback after the round" : {
-      "comment" : "Casino table level, e.g. 'Table of 4, 7 s per decision, feedback after the round'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Table of %1$lld, %2$@ s per decision, feedback after the round"
-          }
-        }
-      }
-    },
-    "Table of %lld, %@ s per decision, feedback at the end" : {
-      "comment" : "Casino table level, e.g. 'Table of 6, 4 s per decision, feedback at the end'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Table of %1$lld, %2$@ s per decision, feedback at the end"
-          }
-        }
-      }
-    },
-    "Table of %lld, %@ s per decision, hints" : {
-      "comment" : "Casino table level, e.g. 'Table of 3, 10 s per decision, hints'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Table of %1$lld, %2$@ s per decision, hints"
-          }
-        }
-      }
-    },
-    "Table of %lld, no time limit, hints" : {
-      "comment" : "Casino table level: the user and the other players, e.g. 'Table of 2, no time limit, hints'"
-    },
-    "Table view: dealer and %lld players, a card every %@ s" : {
-      "comment" : "Running count level, e.g. 'Table view: dealer and 3 players, a card every 0.8 s'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Table view: dealer and %1$lld players, a card every %2$@ s"
-          }
-        }
-      }
-    },
-    "Take insurance" : {
-      "comment" : "Deviations answer"
-    },
-    "Take insurance only at or above its index." : {
-      "comment" : "Exam result: advice on insurance at the casino table"
-    },
-    "Take the insurance" : {
-      "comment" : "Feedback panel title"
-    },
-    "The cut card after %@ of the shoe" : {
-      "comment" : "Penetration demo, e.g. 'The cut card after 75 % of the shoe'"
-    },
-    "The default ramp is a common teaching example, not a rule: the right ramp depends on your bankroll and how much risk you take. This app only trains the habit and never deals with money." : {
-      "comment" : "Bet ramp footer"
-    },
-    "The running count so far is %@. Keep counting every card from here." : {
-      "comment" : "Casino table: the count when the user sits down, e.g. 'The running count so far is +3. …'"
-    },
-    "The running count was %@." : {
-      "comment" : "Casino table feedback after a running count check, e.g. 'The running count was +4.'"
-    },
-    "The true count is %@" : {
-      "comment" : "True count feedback, e.g. 'The true count is +2'"
-    },
-    "Tray" : {
-      "comment" : "Label under the small discard tray on the casino table"
-    },
-    "True count" : {
-      "comment" : "Board badge label in the deviations drill\nBoard label in the chapter 3 drills\nCount to bet step\nDrill name"
-    },
-    "True count %@" : {
-      "comment" : "A betting mistake in the summary, e.g. 'True count +3'\nBet ramp row, e.g. 'True count +3'"
-    },
-    "True count %@ or less" : {
-      "comment" : "Bet ramp row, e.g. 'True count +1 or less'"
-    },
-    "True count %@ or more" : {
-      "comment" : "Bet ramp row, e.g. 'True count +5 or more'"
-    },
-    "True count checks" : {
-      "comment" : "Casino table: one kind of answer"
-    },
-    "Unlock every chapter" : {},
-    "Unlocking chapters lets you try their lessons, drills and exams before passing the exams before them. Your progress stays as it is." : {},
-    "What's the running count now?" : {
-      "comment" : "Count to bet: running count step"
-    },
-    "What's the true count?" : {
-      "comment" : "True count drill question"
-    },
-    "Wrong bets" : {
-      "comment" : "Casino table summary row"
-    },
-    "Wrong plays" : {
-      "comment" : "Casino table summary row"
-    },
-    "You bet %@" : {
-      "comment" : "Betting feedback, e.g. 'You bet 2 units'"
-    },
-    "You declined insurance" : {
-      "comment" : "Feedback panel"
-    },
-    "You join a table mid-shoe" : {
-      "comment" : "Casino table: panel before the first round"
-    },
-    "You took insurance" : {
-      "comment" : "Feedback panel"
-    },
-    "Your bet: %@" : {
-      "comment" : "VoiceOver: the bet so far"
-    },
-    "Your decks" : {
-      "comment" : "Count to bet: the user's own decks remaining"
-    },
-    "Your hand" : {},
-    "Your hand on the left, the dealer's card on top. Tap a cell to see why." : {},
-    "Your hand: %@" : {
-      "comment" : "VoiceOver: the user's hand, e.g. 'Your hand: Ten, Six'"
-    },
-    "Your hand: %@, %@" : {
-      "comment" : "VoiceOver: the user's hand and its result, e.g. 'Your hand: Ten, Nine, Win +1'\nVoiceOver: the user's hand and total, e.g. 'Your hand: Ten, Six, Hard 16'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Your hand: %1$@, %2$@"
-          }
-        }
-      }
-    },
-    "Your play" : {
-      "comment" : "Casino table prompt on the user's turn"
-    },
-    "Your ramp at %@: %@" : {
-      "comment" : "True count calculation, third line, e.g. 'Your ramp at +2: 2 units'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Your ramp at %1$@: %2$@"
-          }
-        }
-      }
-    },
-    "Your running count" : {
-      "comment" : "Count to bet: the user's own running count"
-    },
-    "Your table doesn't allow %@ here, so %@ instead." : {
-      "comment" : "Chart cell detail, e.g. 'Your table doesn't allow surrender here, so hit instead.'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Your table doesn't allow %1$@ here, so %2$@ instead."
-          }
-        }
-      }
-    },
-    "Your table has no double after split, so %@ instead." : {
-      "comment" : "Chart cell detail, e.g. 'Your table has no double after split, so hit instead.'"
-    },
-    "Your table: %@." : {
-      "comment" : "Under the strategy chart, e.g. 'Your table: 6 decks, dealer stands on soft 17, …'"
-    },
-    "Your true count" : {
-      "comment" : "Count to bet: the user's own true count"
-    },
     "chapter.basic-strategy.title" : {
       "comment" : "Title from TrainingKit's chapters.json",
       "extractionState" : "manual",
@@ -1241,6 +808,18 @@
         }
       }
     },
+    "chapter.the-game.title" : {
+      "comment" : "Title from TrainingKit's chapters.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The game"
+          }
+        }
+      }
+    },
     "chapter.true-count-and-betting.title" : {
       "comment" : "Title from TrainingKit's chapters.json",
       "extractionState" : "manual",
@@ -1252,6 +831,9 @@
           }
         }
       }
+    },
+    "Charts" : {
+      "comment" : "Tab bar: the strategy charts"
     },
     "Check %lld, after %lld cards" : {
       "comment" : "A running count mistake in the summary, e.g. 'Check 3, after 12 cards'",
@@ -1283,6 +865,9 @@
     "Continue" : {
       "comment" : "Button that moves on after the feedback\nContinue accessory title"
     },
+    "Continuous shuffling machine" : {
+      "comment" : "Shoe versus machine demo: chart title"
+    },
     "Correct" : {
       "comment" : "VoiceOver value of the tapped choice when it was right"
     },
@@ -1292,8 +877,20 @@
     "Correct, %@" : {
       "comment" : "Toast after a right count, e.g. 'Correct, +2'"
     },
+    "Count accuracy" : {
+      "comment" : "Casino table summary row"
+    },
     "Count after the deck" : {
       "comment" : "The deck countdown's final count"
+    },
+    "Count every card at the table, the other players' and the dealer's too." : {
+      "comment" : "Exam result: advice on running count checks at the casino table"
+    },
+    "Count the cards as they come." : {
+      "comment" : "Count to bet: hint while the round is dealt"
+    },
+    "Count to bet" : {
+      "comment" : "Drill name: the chained flow from cards to bet"
     },
     "Counting" : {},
     "Counting system" : {},
@@ -1310,42 +907,101 @@
     "Days practised: %lld" : {
       "comment" : "Stats calendar: days with practice in the month shown, e.g. 'Days practised: 12'"
     },
+    "Deal" : {
+      "comment" : "Introduction: deals the cards"
+    },
     "Dealer" : {
       "comment" : "Board zone label above the dealer's cards"
-    },
-    "Dealer on soft 17" : {},
-    "Deck countdown" : {
-      "comment" : "Drill name: count a whole deck"
-    },
-    "Decks" : {},
-    "Deletes every session, answer, exam result and level. Your settings stay." : {},
-    "Design system" : {},
-    "Developer" : {},
-    "Difficulty" : {
-      "comment" : "Practice settings section"
-    },
-    "Does the dealer hit or stand?" : {
-      "comment" : "Rules quiz question about the dealer"
-    },
-    "Done" : {
-      "comment" : "Closes the exam result\nCloses the session summary\nDeck countdown: after the last card, goes to the question"
-    },
-    "Done for today" : {
-      "comment" : "Learn map, next to the streak: the user practised today"
-    },
-    "Double" : {
-      "comment" : "A blackjack play: double the bet, take one card"
     },
     "dealer hits soft 17" : {
       "comment" : "A table rule"
     },
+    "Dealer on soft 17" : {},
     "dealer stands on soft 17" : {
       "comment" : "A table rule"
+    },
+    "Dealer: %@, %@" : {
+      "comment" : "VoiceOver: the dealer's cards and total, e.g. 'Dealer: Ten, Seven, 17'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Dealer: %1$@, %2$@"
+          }
+        }
+      }
+    },
+    "Dealer: %@, hole card face down" : {
+      "comment" : "VoiceOver: the dealer's cards, e.g. 'Dealer: Ten, hole card face down'"
+    },
+    "Dealer: no cards yet" : {
+      "comment" : "VoiceOver: the dealer before the deal"
+    },
+    "Deck countdown" : {
+      "comment" : "Drill name: count a whole deck"
+    },
+    "Decks" : {},
+    "Decks remaining" : {
+      "comment" : "Board label in the chapter 3 drills\nCount to bet step\nDrill name: judge decks left from the discard tray"
+    },
+    "Deletes every session, answer, exam result and level. Your settings stay." : {},
+    "Design system" : {},
+    "Developer" : {},
+    "Deviations" : {
+      "comment" : "Drill name: plays that change with the count"
+    },
+    "Deviations need a table with four to eight decks where the dealer stands on soft 17. Change the rules in Settings." : {},
+    "Difficulty" : {
+      "comment" : "Practice settings section"
+    },
+    "Discard tray" : {
+      "comment" : "Label under the discard tray in the chapter 3 drills"
+    },
+    "Discard tray with %lld cards" : {
+      "comment" : "A decks remaining mistake in the summary, e.g. 'Discard tray with 120 cards'"
+    },
+    "Discard tray: %@ of a %lld-deck shoe" : {
+      "comment" : "VoiceOver label of the shoe and discard tray, e.g. 'Discard tray: 42 % of a 6-deck shoe'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Discard tray: %1$@ of a %2$lld-deck shoe"
+          }
+        }
+      }
+    },
+    "Divide by the decks remaining and always round down, also below zero." : {
+      "comment" : "Exam result: advice on the true count step"
+    },
+    "Divide the running count by the decks remaining and round down." : {
+      "comment" : "Drill description"
+    },
+    "Does the dealer hit or stand?" : {
+      "comment" : "Rules quiz question about the dealer"
+    },
+    "Don't take insurance" : {
+      "comment" : "Feedback panel title"
+    },
+    "Done" : {
+      "comment" : "Closes the casino table replay\nCloses the exam result\nCloses the session summary\nDeck countdown: after the last card, goes to the question\nIntroduction: ends the guided round"
+    },
+    "Done for today" : {
+      "comment" : "Learn map, next to the streak: the user practised today"
     },
     "double" : {
       "comment" : "A blackjack play inside a sentence, e.g. 'double against 3–6'"
     },
+    "Double" : {
+      "comment" : "A blackjack play: double the bet, take one card"
+    },
+    "double after split" : {
+      "comment" : "A table rule"
+    },
     "Double after split" : {},
+    "Doubles and twelves" : {
+      "comment" : "Deviation group"
+    },
     "Every chapter passed. Pick a drill in Practice." : {
       "comment" : "Continue accessory when every chapter is passed"
     },
@@ -1358,7 +1014,6 @@
     "Every rules topic" : {
       "comment" : "Rules quiz level"
     },
-    "Exam not available" : {},
     "Exam · %lld of %lld" : {
       "comment" : "Exam board subtitle: the question number, e.g. 'Exam · 3 of 50'",
       "localizations" : {
@@ -1370,8 +1025,15 @@
         }
       }
     },
+    "Exam not available" : {},
     "Expanded" : {
       "comment" : "VoiceOver value of an expanded chapter"
+    },
+    "Fab 4 surrenders" : {
+      "comment" : "Deviation group"
+    },
+    "Finish the introduction to unlock" : {
+      "comment" : "Learn map: chapter 1 is locked until the introduction is done"
     },
     "Fixed" : {
       "comment" : "Practice setting: the user picks the level"
@@ -1394,46 +1056,7 @@
       "comment" : "Drill description"
     },
     "Game rules" : {},
-    "Groups of %lld–%lld every %@ s" : {
-      "comment" : "Running count level, e.g. 'Groups of 2–4 every 0.8 s'",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Groups of %1$lld–%2$lld every %3$@ s"
-          }
-        }
-      }
-    },
-    "Hand totals hidden" : {
-      "comment" : "Exam condition"
-    },
-    "Hands" : {
-      "comment" : "Practice settings section: which flashcard hands to ask\nSession summary stat: hands seen\nStats tab: picker of the part of the strategy chart"
-    },
-    "Hands-free training" : {},
-    "Haptics" : {},
-    "Hard %lld" : {
-      "comment" : "A hard hand total, e.g. 'Hard 16'"
-    },
-    "Hard hands" : {
-      "comment" : "Flashcard category"
-    },
-    "Hard hands first; soft hands, pairs and surrender join as you master the ones before." : {
-      "comment" : "Practice settings: explains progressive flashcard categories"
-    },
-    "Hard totals" : {
-      "comment" : "Rules quiz level"
-    },
-    "High" : {
-      "comment" : "Card group: cards that lower the count"
-    },
-    "Hit" : {
-      "comment" : "A blackjack play: take another card"
-    },
-    "double after split" : {
-      "comment" : "A table rule"
-    },
+    "Glossary" : {},
     "glossary.basic-strategy.definition" : {
       "comment" : "Glossary definition of 'Basic strategy'",
       "extractionState" : "manual",
@@ -2130,11 +1753,77 @@
         }
       }
     },
+    "Groups of %lld–%lld every %@ s" : {
+      "comment" : "Running count level, e.g. 'Groups of 2–4 every 0.8 s'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Groups of %1$lld–%2$lld every %3$@ s"
+          }
+        }
+      }
+    },
+    "Guided rounds" : {
+      "comment" : "Learn map: heading above the introduction's rounds"
+    },
+    "Hand totals hidden" : {
+      "comment" : "Exam condition"
+    },
+    "Hands" : {
+      "comment" : "Practice settings section: which flashcard hands to ask\nSession summary stat: hands seen\nStats tab: picker of the part of the strategy chart"
+    },
+    "Hands-free training" : {},
+    "Haptics" : {},
+    "Hard" : {
+      "comment" : "Strategy chart tab: hard hands"
+    },
+    "Hard %lld" : {
+      "comment" : "A hard hand total, e.g. 'Hard 16'"
+    },
+    "Hard hands" : {
+      "comment" : "Flashcard category"
+    },
+    "Hard hands first; soft hands, pairs and surrender join as you master the ones before." : {
+      "comment" : "Practice settings: explains progressive flashcard categories"
+    },
+    "Hard totals" : {
+      "comment" : "Rules quiz level"
+    },
+    "High" : {
+      "comment" : "Card group: cards that lower the count"
+    },
+    "Highest true count %@ · %lld of %lld rounds at +2 or more" : {
+      "comment" : "Shoe versus machine demo, e.g. 'Highest true count +5 · 14 of 100 rounds at +2 or more'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Highest true count %1$@ · %2$lld of %3$lld rounds at +2 or more"
+          }
+        }
+      }
+    },
     "hit" : {
       "comment" : "A blackjack play inside a sentence, e.g. 'hit against 2'"
     },
+    "Hit" : {
+      "comment" : "A blackjack play: take another card"
+    },
     "Hits" : {
       "comment" : "Dealer on soft 17: the dealer takes another card"
+    },
+    "How many decks are left in the shoe?" : {
+      "comment" : "Decks remaining drill question"
+    },
+    "How many decks are left?" : {
+      "comment" : "Count to bet: decks remaining step"
+    },
+    "How many units to bet at each true count, for the betting drills. Units only, never money." : {
+      "comment" : "Settings footer under the bet ramp"
+    },
+    "How much do you bet?" : {
+      "comment" : "Betting drill question"
     },
     "How often you answer each hand wrong, from your latest %lld answers to it. The chart follows the rules in Settings." : {
       "comment" : "Stats tab: what the strategy heatmap shows, e.g. 'latest 10 answers'"
@@ -2142,14 +1831,812 @@
     "I know basic strategy" : {
       "comment" : "Onboarding answer: opens the chapter 1 test-out"
     },
-    "I'm new" : {
-      "comment" : "Onboarding answer: starts chapter 1"
+    "I know how to play" : {
+      "comment" : "Onboarding answer: skips the introduction, starts chapter 1"
     },
-    "If you already know basic strategy, pass a test and go straight to counting." : {
-      "comment" : "Onboarding text under the level question"
+    "I know how to play: skip" : {
+      "comment" : "Learn map: passes the introduction without playing it"
+    },
+    "I'm new to blackjack" : {
+      "comment" : "Onboarding answer: starts the introduction"
     },
     "In %@ s" : {
       "comment" : "Deck countdown: how long the user took, e.g. 'In 28.4 s'"
+    },
+    "Insurance" : {
+      "comment" : "Casino table: one kind of answer\nTable: label beside the chips of the insurance bet\nThe insurance decision, in a list of mistakes"
+    },
+    "Insurance at TC %@" : {
+      "comment" : "A deviation mistake in the summary"
+    },
+    "Insurance?" : {
+      "comment" : "Casino table prompt when the dealer shows an ace"
+    },
+    "Insured" : {
+      "comment" : "Table: the user took insurance"
+    },
+    "intro.blackjack.settled.blackjack" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An ace and a 10-value card as your first two cards are a **blackjack**, the best hand. It pays 3 to 2: your bet of 2 wins 3, not just 2."
+          }
+        }
+      }
+    },
+    "intro.blackjack.start" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some rounds are over as soon as the cards are dealt. Tap Deal."
+          }
+        }
+      }
+    },
+    "intro.blackjack.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blackjack"
+          }
+        }
+      }
+    },
+    "intro.bust.dealt" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 and 6 make 16 against a dealer 10. This is a hard spot. Take a card anyway and see what the risk looks like."
+          }
+        }
+      }
+    },
+    "intro.bust.settled.bust" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A king made 26. Over 21 is a **bust**: you lose at once and the dealer takes your chips, even if the dealer would have busted too. This is why you do not hit every hand."
+          }
+        }
+      }
+    },
+    "intro.bust.start" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taking cards has a risk. Deal and see."
+          }
+        }
+      }
+    },
+    "intro.bust.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Going over 21"
+          }
+        }
+      }
+    },
+    "intro.dealer-soft-17.dealt" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have 17. The dealer shows a 6 and hides a card. Stand and watch the dealer play."
+          }
+        }
+      }
+    },
+    "intro.dealer-soft-17.settled.push" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer's ace and 6 make a soft 17, and at this table the dealer stands on every 17, soft ones too. You both have 17, so it is a push again."
+          }
+        }
+      }
+    },
+    "intro.dealer-soft-17.start" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One more thing about the dealer. Deal."
+          }
+        }
+      }
+    },
+    "intro.dealer-soft-17.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer and soft 17"
+          }
+        }
+      }
+    },
+    "intro.double.dealt" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have 11: any 10-value card makes 21, and the dealer shows a weak 6. This is the moment to **double**: you put down a second bet equal to your first (2 more chips) and take exactly one more card."
+          }
+        }
+      }
+    },
+    "intro.double.settled.win" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You doubled and won, so you win twice as many chips as with a normal hand: 4 instead of 2."
+          }
+        }
+      }
+    },
+    "intro.double.start" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sometimes you can bet more. Deal."
+          }
+        }
+      }
+    },
+    "intro.double.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Double down"
+          }
+        }
+      }
+    },
+    "intro.first-hand.dealt" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You get two cards, the dealer one face up and one face down. Cards 2 to 10 count as their number, and a king, queen or jack counts 10. Your king and 9 make 19. The dealer shows a 7. 19 is a strong hand, so **stand**: take no more cards. Then the dealer plays: the dealer always draws up to 16 and stops from 17. If you finish closer to 21, you win as many chips as you bet."
+          }
+        }
+      }
+    },
+    "intro.first-hand.settled.win" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer had no choice: with 13 the dealer must take cards until reaching 17 or more. A 4 made 17, so the dealer stopped. Your 19 is closer to 21, so you **win your bet**: the dealer pays you 2 more chips, the same as you put down, and you keep your own."
+          }
+        }
+      }
+    },
+    "intro.first-hand.start" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welcome to the table. You play against the dealer, not the other players: get closer to 21 than the dealer, without going over. Your bet is the stack of chips in front of you. Tap Deal."
+          }
+        }
+      }
+    },
+    "intro.first-hand.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your first hand"
+          }
+        }
+      }
+    },
+    "intro.free-play.start" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Three rounds with no hints about what to do. The total of your hand is shown under your cards. Deal."
+          }
+        }
+      }
+    },
+    "intro.free-play.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play on your own"
+          }
+        }
+      }
+    },
+    "intro.hit.afterHit" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A 4: now you have 16. Still short, so hit again. You can keep hitting until you stop or go over 21."
+          }
+        }
+      }
+    },
+    "intro.hit.dealt" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7 and 5 make 12, and the dealer shows a 9, so the dealer will probably end near 18. You need more. **Hit** means take one more card."
+          }
+        }
+      }
+    },
+    "intro.hit.settled.win" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "21 is the best total you can reach. The dealer ended on 17, so you win."
+          }
+        }
+      }
+    },
+    "intro.hit.start" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now you decide how many cards to take. Deal."
+          }
+        }
+      }
+    },
+    "intro.hit.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hit: take a card"
+          }
+        }
+      }
+    },
+    "intro.insurance.dealt.round2" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have 19 and the dealer has no blackjack, so the round goes on. Stand."
+          }
+        }
+      }
+    },
+    "intro.insurance.dealt.round3" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "16 is a weak hand against the dealer's ace. Stand and see."
+          }
+        }
+      }
+    },
+    "intro.insurance.insurance.round1" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer shows an ace, so the face-down card may make a blackjack. **Insurance** is a side bet of half your bet: 1 more chip. If the dealer has a blackjack it pays 2 to 1, which cancels the 2 you lose on your hand. If not, you lose the insurance chip and play on. Take it this time to see how it works."
+          }
+        }
+      }
+    },
+    "intro.insurance.insurance.round2" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Same offer, other cards. Take insurance and see what it costs when the dealer has no blackjack, or play without it."
+          }
+        }
+      }
+    },
+    "intro.insurance.insurance.round3" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insurance again, once more without a blackjack."
+          }
+        }
+      }
+    },
+    "intro.insurance.settled.loss.round1.insured" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer had a blackjack (ace and king), so your hand lost 2 chips. But insurance paid 2 to 1: +2. Total: -2 + 2 = 0. You break even, and your insurance chip stays yours."
+          }
+        }
+      }
+    },
+    "intro.insurance.settled.loss.round1.uninsured" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer had a blackjack, so you lose your 2 chips. With insurance you would have lost nothing: the 2 won on the insurance bet would cancel the 2 lost on the hand."
+          }
+        }
+      }
+    },
+    "intro.insurance.settled.loss.round3.insured" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer had 19 and your 16 lost: -2. The insurance chip is lost too: -1. Total: -3. Insurance never helps when the dealer has no blackjack: it only adds to the loss. And it only breaks even if the dealer has a blackjack 1 time in 3. It is less often, so on average insurance loses money: skip it."
+          }
+        }
+      }
+    },
+    "intro.insurance.settled.loss.round3.uninsured" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer had 19 and your 16 lost: -2. With insurance it would have been -3. Insurance only breaks even if the dealer has a blackjack 1 time in 3. It is less often, so on average it loses money: skip it."
+          }
+        }
+      }
+    },
+    "intro.insurance.settled.win.round2.insured" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer had a soft 17 and stopped. Your hand won +2, but the insurance chip is lost: -1. Total: +2 - 1 = +1 instead of +2. Insurance cost you a chip. (With a tie it would have been 0 - 1 = -1.)"
+          }
+        }
+      }
+    },
+    "intro.insurance.settled.win.round2.uninsured" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No blackjack, so you win your full 2 chips: +2."
+          }
+        }
+      }
+    },
+    "intro.insurance.start.round1" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When the dealer shows an ace, something special happens. Three rounds will show what it costs and what it saves. Deal."
+          }
+        }
+      }
+    },
+    "intro.insurance.start.round2" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now the dealer shows an ace again, but this time there is no blackjack. Deal."
+          }
+        }
+      }
+    },
+    "intro.insurance.start.round3" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One more: no blackjack again, but this time the dealer will have the better hand. Deal."
+          }
+        }
+      }
+    },
+    "intro.insurance.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insurance"
+          }
+        }
+      }
+    },
+    "intro.push.dealt" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have 18. The dealer shows a 9 and hides a card. Stand and see."
+          }
+        }
+      }
+    },
+    "intro.push.settled.push" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer also has 18. A tie is a **push**: you keep your bet, and neither of you wins or loses."
+          }
+        }
+      }
+    },
+    "intro.push.start" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What if you and the dealer end up even? Deal."
+          }
+        }
+      }
+    },
+    "intro.push.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A tie: push"
+          }
+        }
+      }
+    },
+    "intro.soft-hand.afterHit" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A 10 arrived. With the ace as 11 you would have 27, so the ace now counts 1: you have a **hard 17**, and one more card can bust you."
+          }
+        }
+      }
+    },
+    "intro.soft-hand.dealt" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An ace counts 1 or 11, whichever is better for you. With the 6 it counts 11, so you have a **soft 17**. A soft hand cannot bust on the next card, so hitting is safe."
+          }
+        }
+      }
+    },
+    "intro.soft-hand.settled.win" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dealer had 15, had to take a card and busted. When the dealer goes over 21, every hand still in play wins."
+          }
+        }
+      }
+    },
+    "intro.soft-hand.start" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The ace is the special card. Deal."
+          }
+        }
+      }
+    },
+    "intro.soft-hand.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soft hands and the ace"
+          }
+        }
+      }
+    },
+    "intro.split.afterSplit" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two hands, played one after the other. The first one is 8 and 3: 11, a good hand to double. You can use any move on each hand."
+          }
+        }
+      }
+    },
+    "intro.split.dealt" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pair of eights: 16 is a poor total. **Split** turns each 8 into its own hand with its own bet: you put another 2 chips next to the first, and each hand gets a new card. Tap Split."
+          }
+        }
+      }
+    },
+    "intro.split.start" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pair of equal cards can become two hands. Deal."
+          }
+        }
+      }
+    },
+    "intro.split.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Split a pair"
+          }
+        }
+      }
+    },
+    "intro.surrender.dealt" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "16 against a dealer 10 loses most of the time. **Surrender** gives up the hand right away and returns half your bet. You can only do it as your first move, and not every table offers it."
+          }
+        }
+      }
+    },
+    "intro.surrender.settled.surrender" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You lost half your bet instead of risking all of it."
+          }
+        }
+      }
+    },
+    "intro.surrender.start" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is one more option. Deal."
+          }
+        }
+      }
+    },
+    "intro.surrender.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surrender"
+          }
+        }
+      }
+    },
+    "intro.table.dealt" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other players sit next to you. They play their own hands and what they do does not change yours: everyone plays only against the dealer. You have 15 against the dealer's 10. Hit or stand: your call."
+          }
+        }
+      }
+    },
+    "intro.table.start" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A real table has several players. Deal."
+          }
+        }
+      }
+    },
+    "intro.table.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other players"
+          }
+        }
+      }
+    },
+    "intro.twenty-one.dealt" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have a pair of sevens: 14. The dealer shows a 10. Hit and see what you get."
+          }
+        }
+      }
+    },
+    "intro.twenty-one.settled.win" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "21, but with three cards, so it is not a blackjack. It wins, but pays only 1 to 1. A blackjack is an ace and a 10-value card as the first two cards, and it beats any other 21. A dealer blackjack beats your 21 made of three cards; two 21s of three cards tie."
+          }
+        }
+      }
+    },
+    "intro.twenty-one.start" : {
+      "comment" : "The coach's note during a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not every 21 is a blackjack. Deal."
+          }
+        }
+      }
+    },
+    "intro.twenty-one.title" : {
+      "comment" : "Title of a guided round, from TrainingKit's intro.json",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "21 is not always blackjack"
+          }
+        }
+      }
+    },
+    "Judge the discard tray in half decks and take it from the shoe's decks." : {
+      "comment" : "Exam result: advice on the decks remaining step"
     },
     "Keep counting to the very last card." : {
       "comment" : "Exam result: advice on the final count"
@@ -2160,20 +2647,29 @@
     "Keep the count steady while the cards go by." : {
       "comment" : "Exam result: advice on count checks"
     },
+    "Key plays" : {
+      "comment" : "Deviation group"
+    },
     "Know this already? Pass the exam to skip ahead." : {
       "comment" : "Learn map, under the exam button: test-out"
     },
     "Last %lld days" : {
       "comment" : "Stats tab: the period the charts cover, e.g. 'Last 30 days'"
     },
+    "late surrender" : {
+      "comment" : "A table rule"
+    },
     "Late surrender" : {},
     "Learn" : {},
     "Learn it step by step" : {
       "comment" : "Onboarding title: how training works"
     },
+    "Learn to play blackjack" : {
+      "comment" : "Onboarding title: the game itself"
+    },
     "Learning path not available" : {},
-    "late surrender" : {
-      "comment" : "A table rule"
+    "Lesson: %@" : {
+      "comment" : "Continue: the next step is a lesson, e.g. 'Lesson: Your moves'"
     },
     "lesson.deviations.border.caption1" : {
       "extractionState" : "manual",
@@ -5167,6 +5663,83 @@
         }
       }
     },
+    "lesson.your-moves.insurance.caption1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An ace and a 10-value card: the dealer's blackjack."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.insurance.text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When the dealer's face-up card is an ace, you can take **insurance**: a side bet of half your bet, that the dealer's face-down card makes a blackjack."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.insurance.text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**The dealer has a blackjack.** Insurance pays 2 to 1. That cancels the loss of your hand: you break even (-2 + 2 = 0). Without insurance you lose your bet."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.insurance.text3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**The dealer has no blackjack.** The insurance bet is lost at once and you play your hand as usual. Hand wins: +2 - 1 = +1. Hand ties (push): 0 - 1 = -1. Hand loses: -2 - 1 = -3."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.insurance.text4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insurance only breaks even if the dealer has a blackjack 1 time in 3. It happens less often, so on average it loses money: skip it."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.insurance.text5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At this table the dealer has two cards from the start and checks for a blackjack right away when an ace or a 10-value card shows. If there is none, the game goes on. Some European casinos deal the dealer's second card only after you have played; this app teaches the first style."
+          }
+        }
+      }
+    },
+    "lesson.your-moves.insurance.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insurance"
+          }
+        }
+      }
+    },
     "lesson.your-moves.split.caption1" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5299,6 +5872,17 @@
         }
       }
     },
+    "lesson.your-moves.summary.point6" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insurance: half your bet, pays 2 to 1 on a dealer blackjack. On average it loses money, so skip it."
+          }
+        }
+      }
+    },
     "lesson.your-moves.summary.title" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5365,12 +5949,10 @@
         }
       }
     },
-    "Lesson: %@" : {
-      "comment" : "Continue: the next step is a lesson, e.g. 'Lesson: Your moves'"
-    },
     "Lessons" : {
       "comment" : "Learn map: heading above a chapter's lessons\nLibrary section with the lessons already read"
     },
+    "Lessons you finish appear here, ready to read again." : {},
     "Level" : {
       "comment" : "Practice setting: how the level is chosen"
     },
@@ -5406,8 +5988,12 @@
     "Longest streak" : {
       "comment" : "Stats tab stat: most days in a row ever"
     },
+    "Lose" : {},
     "Lose %@" : {
       "comment" : "Rules quiz answer: the player loses, e.g. 'Lose 10'"
+    },
+    "Loss %@" : {
+      "comment" : "Table result of a hand, e.g. 'Loss −1'"
     },
     "Low" : {
       "comment" : "Card group: cards that raise the count"
@@ -5435,18 +6021,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pairs"
-          }
-        }
-      }
-    },
-    "milestone.basic-strategy.rules" : {
-      "comment" : "Title from TrainingKit's chapters.json",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Know the rules"
           }
         }
       }
@@ -5631,62 +6205,6 @@
         }
       }
     },
-    "Milestones reached" : {
-      "comment" : "Session summary: no milestone left for this drill"
-    },
-    "Mistakes to review" : {
-      "comment" : "Session summary section title"
-    },
-    "More counting systems will come in a later version." : {},
-    "Most missed" : {
-      "comment" : "Stats tab: the strategy hands answered wrong most often"
-    },
-    "Needs review" : {
-      "comment" : "Learn map badge on a passed chapter"
-    },
-    "Neutral" : {
-      "comment" : "Card group: cards that do not change the count"
-    },
-    "Next" : {
-      "comment" : "Onboarding: shows the next screen"
-    },
-    "Next card" : {
-      "comment" : "Deck countdown: flips the next card"
-    },
-    "Next month" : {
-      "comment" : "Stats calendar button"
-    },
-    "No answer" : {
-      "comment" : "Session summary: the time ran out"
-    },
-    "No answer in time, right: %@" : {
-      "comment" : "Session summary: a timed out answer"
-    },
-    "No answer in time, the count was %@" : {
-      "comment" : "Session summary: a count that timed out"
-    },
-    "No answers in this chapter in the last %lld days." : {
-      "comment" : "Stats tab: a chapter without answers in the charts' period, e.g. 'last 30 days'"
-    },
-    "No basic strategy chart covers these rules yet, so strategy drills cannot use them." : {},
-    "No hints or feedback until the end" : {
-      "comment" : "Exam condition"
-    },
-    "No practice" : {
-      "comment" : "VoiceOver: a day without practice in the calendar"
-    },
-    "No statistics yet" : {},
-    "No strategy chart for these rules" : {},
-    "No streak yet" : {
-      "comment" : "Learn map: no practice yesterday or today"
-    },
-    "Not read yet" : {
-      "comment" : "VoiceOver value of an unread lesson"
-    },
-    "Not yet" : {
-      "comment" : "Exam result title when the exam was not passed"
-    },
-    "Nothing was deleted. Try again later." : {},
     "milestone.true-count-and-betting.betting" : {
       "comment" : "Title from TrainingKit's chapters.json",
       "extractionState" : "manual",
@@ -5747,12 +6265,95 @@
         }
       }
     },
+    "Milestones reached" : {
+      "comment" : "Session summary: no milestone left for this drill"
+    },
+    "Mistakes to review" : {
+      "comment" : "Session summary section title"
+    },
+    "More counting systems will come in a later version." : {},
+    "More of the Illustrious 18" : {
+      "comment" : "Deviation group"
+    },
+    "Most missed" : {
+      "comment" : "Stats tab: the strategy hands answered wrong most often"
+    },
+    "Needs review" : {
+      "comment" : "Learn map badge on a passed chapter"
+    },
+    "Neutral" : {
+      "comment" : "Card group: cards that do not change the count"
+    },
+    "Never played? Sit at a table, get your cards and play a few guided rounds. You learn the rules by playing." : {
+      "comment" : "Onboarding text: the introduction"
+    },
+    "New to blackjack? Start with guided rounds at a table. Already know the game, or basic strategy? Skip ahead." : {
+      "comment" : "Onboarding text under the level question"
+    },
+    "Next" : {
+      "comment" : "Onboarding: shows the next screen"
+    },
+    "Next card" : {
+      "comment" : "Deck countdown: flips the next card"
+    },
+    "Next month" : {
+      "comment" : "Stats calendar button"
+    },
+    "Next round" : {
+      "comment" : "Casino table: moves on after the round review\nIntroduction: deals the next round"
+    },
+    "Next: %@" : {
+      "comment" : "Introduction: goes on to the next guided round"
+    },
+    "No answer" : {
+      "comment" : "Session summary: the time ran out"
+    },
+    "No answer in time, right: %@" : {
+      "comment" : "Session summary: a timed out answer"
+    },
+    "No answer in time, the count was %@" : {
+      "comment" : "Session summary: a count that timed out"
+    },
+    "No answers in this chapter in the last %lld days." : {
+      "comment" : "Stats tab: a chapter without answers in the charts' period, e.g. 'last 30 days'"
+    },
+    "No basic strategy chart covers these rules yet, so strategy drills cannot use them." : {},
+    "No basic strategy chart covers your table rules yet. Change them in Settings." : {},
+    "No chart for these rules" : {},
+    "No checks" : {
+      "comment" : "Casino table summary: no count checks in the session"
+    },
+    "No deviations for these rules" : {},
     "no double after split" : {
       "comment" : "A table rule"
+    },
+    "No hints or feedback until the end" : {
+      "comment" : "Exam condition"
+    },
+    "No insurance" : {
+      "comment" : "Deviations answer"
+    },
+    "No practice" : {
+      "comment" : "VoiceOver: a day without practice in the calendar"
+    },
+    "No statistics yet" : {},
+    "No strategy chart for these rules" : {},
+    "No streak yet" : {
+      "comment" : "Learn map: no practice yesterday or today"
     },
     "no surrender" : {
       "comment" : "A table rule"
     },
+    "Not played yet" : {
+      "comment" : "VoiceOver value of a guided round not played yet"
+    },
+    "Not read yet" : {
+      "comment" : "VoiceOver value of an unread lesson"
+    },
+    "Not yet" : {
+      "comment" : "Exam result title when the exam was not passed"
+    },
+    "Nothing was deleted. Try again later." : {},
     "of %lld right · %lld needed to pass" : {
       "comment" : "Exam result under the score, e.g. 'of 50 right · 48 needed to pass'",
       "localizations" : {
@@ -5774,6 +6375,9 @@
     "One deck in %@ s" : {
       "comment" : "Exam condition, e.g. 'One deck in 30 s'"
     },
+    "Optional. Read the rules again whenever you want, now or later." : {
+      "comment" : "Learn map: under the Rulebook heading"
+    },
     "Pair of %@s" : {
       "comment" : "A pair of number cards, e.g. 'Pair of 8s'"
     },
@@ -5788,6 +6392,17 @@
     },
     "Pass the chapter %lld exam to unlock" : {
       "comment" : "Learn map: a locked chapter, e.g. 'Pass the chapter 1 exam to unlock'"
+    },
+    "Pass with %@ of bets and plays right and %lld of %lld count checks" : {
+      "comment" : "Exam condition of the casino table, e.g. 'Pass with 92 % of bets and plays right and 4 of 5 count checks'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Pass with %1$@ of bets and plays right and %2$lld of %3$lld count checks"
+          }
+        }
+      }
     },
     "Pass with %lld of %lld right" : {
       "comment" : "Exam condition, e.g. 'Pass with 48 of 50 right'",
@@ -5820,11 +6435,37 @@
     "Pick at least one kind of hand." : {
       "comment" : "Practice settings: no flashcard category chosen"
     },
+    "Place your bet" : {
+      "comment" : "Casino table prompt before the deal"
+    },
     "Play again" : {
       "comment" : "Replays a lesson animation"
     },
+    "Play basic strategy and switch to a deviation once the true count reaches its index." : {
+      "comment" : "Exam result: advice on plays at the casino table"
+    },
     "Play every hand right" : {
       "comment" : "Onboarding title: basic strategy"
+    },
+    "Play: %@" : {
+      "comment" : "Continue: the next step is a guided round of the introduction, e.g. 'Play: Blackjack'"
+    },
+    "Played" : {
+      "comment" : "VoiceOver value of a guided round played to the end"
+    },
+    "Player %lld: %@" : {
+      "comment" : "VoiceOver: a virtual player's cards, e.g. 'Player 2: Ten, Six'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Player %1$lld: %2$@"
+          }
+        }
+      }
+    },
+    "Plays" : {
+      "comment" : "Casino table: one kind of answer"
     },
     "Practice" : {},
     "Practice %@" : {
@@ -5861,11 +6502,17 @@
       "comment" : "Stats tab: title of the accuracy and answer time charts"
     },
     "Progress could not be reset" : {},
+    "Push" : {
+      "comment" : "Table result: the hand ties the dealer"
+    },
     "Push: nothing won or lost" : {
       "comment" : "Rules quiz answer: a tie"
     },
     "Questions" : {
       "comment" : "Session summary stat: questions answered"
+    },
+    "Ramp shown, no time limit" : {
+      "comment" : "Betting level"
     },
     "Reached" : {
       "comment" : "VoiceOver value of a reached milestone"
@@ -5873,8 +6520,19 @@
     "Read" : {
       "comment" : "VoiceOver value of a lesson read to the end"
     },
+    "Read the discard tray: how many decks are left?" : {
+      "comment" : "Drill description"
+    },
+    "Reference" : {
+      "comment" : "Library section with the strategy chart and the glossary"
+    },
+    "Replay" : {
+      "comment" : "Session summary: plays a casino table mistake again\nTitle of the casino table mistake replay"
+    },
+    "Reset" : {},
     "Reset progress" : {},
     "Reset progress?" : {},
+    "Restore default" : {},
     "Restore defaults" : {},
     "Resume" : {
       "comment" : "Button that continues a paused drill"
@@ -5903,14 +6561,130 @@
     "Right, the count is %@" : {
       "comment" : "Count check: a right count, e.g. 'Right, the count is +2'"
     },
+    "Round" : {
+      "comment" : "Chart axis: round number"
+    },
+    "Round %lld of %lld" : {
+      "comment" : "Introduction board subtitle: the round of the guided scenario, e.g. 'Round 2 of 3'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Round %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Round %lld of %lld · total %@" : {
+      "comment" : "Introduction board subtitle: the round and the units won or lost so far, e.g. 'Round 2 of 3 · total +1'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Round %1$lld of %2$lld · total %3$@"
+          }
+        }
+      }
+    },
+    "Round %lld: %@ against %@" : {
+      "comment" : "A casino table mistake, e.g. 'Round 4: Hard 16 against 10'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Round %1$lld: %2$@ against %3$@"
+          }
+        }
+      }
+    },
+    "Round %lld: %lld to fix" : {
+      "comment" : "Casino table panel after a round with mistakes, e.g. 'Round 4: 2 to fix'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Round %1$lld: %2$lld to fix"
+          }
+        }
+      }
+    },
+    "Round %lld: a play" : {
+      "comment" : "A casino table mistake"
+    },
+    "Round %lld: insurance" : {
+      "comment" : "A casino table mistake, e.g. 'Round 5: insurance'"
+    },
+    "Round %lld: running count check" : {
+      "comment" : "A casino table mistake, e.g. 'Round 6: running count check'"
+    },
+    "Round %lld: the bet" : {
+      "comment" : "A casino table mistake, e.g. 'Round 3: the bet'"
+    },
+    "Round %lld: true count check" : {
+      "comment" : "A casino table mistake, e.g. 'Round 6: true count check'"
+    },
+    "Round down: true count %@" : {
+      "comment" : "True count calculation, second line, e.g. 'Round down: true count +2'"
+    },
+    "Round: %@, you are down" : {
+      "comment" : "Table: the round's result, e.g. 'Round: −3, you are down'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Round: %@, you are down"
+          }
+        }
+      }
+    },
+    "Round: %@, you are up" : {
+      "comment" : "Table: the round's result, e.g. 'Round: +2, you are up'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Round: %@, you are up"
+          }
+        }
+      }
+    },
+    "Round: 0, you break even" : {
+      "comment" : "Table: the round's result when nothing was won or lost"
+    },
+    "Rounds" : {
+      "comment" : "Session summary stat: rounds played at the table"
+    },
+    "Rulebook" : {
+      "comment" : "Learn map: heading above the introduction's reference lessons\nLibrary: the introduction's reference lessons"
+    },
     "Rules quiz" : {
       "comment" : "Drill name"
     },
     "Running count" : {
       "comment" : "Board label in the chapter 3 drills\nCount to bet step\nDrill name"
     },
+    "Running count %@ ÷ %@ decks, rounded down: %@." : {
+      "comment" : "Casino table feedback, e.g. 'Running count +7 ÷ 2.5 decks, rounded down: +2.'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Running count %1$@ ÷ %2$@ decks, rounded down: %3$@."
+          }
+        }
+      }
+    },
+    "Running count at this moment: %@" : {
+      "comment" : "Casino table replay: the count the user should have had"
+    },
+    "Running count checks" : {
+      "comment" : "Casino table: one kind of answer"
+    },
     "Running count checks: %lld off" : {
       "comment" : "Exam result: wrong count checks during the deck, e.g. 'Running count checks: 1 off'"
+    },
+    "Running count when you joined" : {
+      "comment" : "Count to bet: the count before the round"
     },
     "Running count: %@" : {
       "comment" : "The running count, signed, e.g. +2"
@@ -5925,6 +6699,15 @@
       "comment" : "Session summary title"
     },
     "Settings" : {},
+    "Share" : {
+      "comment" : "Chart axis: share of rounds"
+    },
+    "Shoe" : {
+      "comment" : "Label under the shoe in the chapter 3 drills"
+    },
+    "Shoe with a cut card" : {
+      "comment" : "Shoe versus machine demo: chart title"
+    },
     "Short lessons, drills that adjust to your pace and an exam at the end of each chapter. For learning only: no real money." : {
       "comment" : "Onboarding text: how training works"
     },
@@ -5932,8 +6715,17 @@
     "Shuffle" : {
       "comment" : "Running count drill: the shoe is shuffled"
     },
+    "Simulate again" : {
+      "comment" : "Lesson demo button: play the rounds again"
+    },
+    "Sit down" : {
+      "comment" : "Casino table: starts the first round"
+    },
     "Skip" : {
       "comment" : "Onboarding: closes the introduction"
+    },
+    "Soft" : {
+      "comment" : "Strategy chart tab: soft hands"
     },
     "Soft %lld" : {
       "comment" : "A soft hand total, e.g. 'Soft 17'"
@@ -5959,6 +6751,9 @@
     "Start" : {
       "comment" : "Starts a practice session"
     },
+    "Start from the count you are given and add every card of the round." : {
+      "comment" : "Exam result: advice on the running count step"
+    },
     "Start over" : {},
     "Start the exam" : {
       "comment" : "Exam start screen button"
@@ -5974,6 +6769,7 @@
     "Still worth a look" : {
       "comment" : "Exam result section title after a pass with mistakes"
     },
+    "Strategy chart" : {},
     "Strategy drills need a basic strategy chart for your table rules. Change the rules in Settings." : {},
     "Strategy flashcards" : {
       "comment" : "Drill name"
@@ -5987,14 +6783,87 @@
     "Surrender" : {
       "comment" : "A blackjack play: give up half the bet\nFlashcard category"
     },
+    "Surrender %@" : {
+      "comment" : "Table result of a hand, e.g. 'Surrender −0.5'"
+    },
+    "Table of %lld · round %lld" : {
+      "comment" : "Casino table board subtitle: the user and the other players, then the round, e.g. 'Table of 4 · round 4'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Table of %1$lld · round %2$lld"
+          }
+        }
+      }
+    },
+    "Table of %lld, %@ s per decision, feedback after the round" : {
+      "comment" : "Casino table level, e.g. 'Table of 4, 7 s per decision, feedback after the round'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Table of %1$lld, %2$@ s per decision, feedback after the round"
+          }
+        }
+      }
+    },
+    "Table of %lld, %@ s per decision, feedback at the end" : {
+      "comment" : "Casino table level, e.g. 'Table of 6, 4 s per decision, feedback at the end'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Table of %1$lld, %2$@ s per decision, feedback at the end"
+          }
+        }
+      }
+    },
+    "Table of %lld, %@ s per decision, hints" : {
+      "comment" : "Casino table level, e.g. 'Table of 3, 10 s per decision, hints'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Table of %1$lld, %2$@ s per decision, hints"
+          }
+        }
+      }
+    },
+    "Table of %lld, no time limit, hints" : {
+      "comment" : "Casino table level: the user and the other players, e.g. 'Table of 2, no time limit, hints'"
+    },
+    "Table view: dealer and %lld players, a card every %@ s" : {
+      "comment" : "Running count level, e.g. 'Table view: dealer and 3 players, a card every 0.8 s'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Table view: dealer and %1$lld players, a card every %2$@ s"
+          }
+        }
+      }
+    },
+    "Take insurance" : {
+      "comment" : "Deviations answer"
+    },
+    "Take insurance only at or above its index." : {
+      "comment" : "Exam result: advice on insurance at the casino table"
+    },
     "Take the chapter %lld exam" : {
       "comment" : "Learn map: starts the chapter exam"
+    },
+    "Take the insurance" : {
+      "comment" : "Feedback panel title"
     },
     "Take the test to skip" : {
       "comment" : "Learn map: starts the exam that unlocks this chapter"
     },
     "Tap a card to add it" : {},
     "Taps you feel for right and wrong answers, count checks and keypad keys." : {},
+    "That is the round. Cards go away and the dealer deals again." : {
+      "comment" : "Introduction: shown after a round without a note"
+    },
     "The chapters could not be loaded." : {
       "comment" : "Learn tab error\nStats tab error"
     },
@@ -6011,13 +6880,22 @@
       "comment" : "Running count drill after a shuffle, e.g. 'The count starts again at 0.'"
     },
     "The count was %@" : {
-      "comment" : "Count check: the right count, e.g. 'The count was +2'"
+      "comment" : "Casino table feedback title after a count check, e.g. 'The count was +4'\nCount check: the right count, e.g. 'The count was +2'"
+    },
+    "The cut card after %@ of the shoe" : {
+      "comment" : "Penetration demo, e.g. 'The cut card after 75 % of the shoe'"
     },
     "The dealer hits" : {
       "comment" : "Rules quiz answer"
     },
+    "The dealer shows an ace. Insurance is a side bet of half your bet that the dealer has a blackjack. It pays 2 to 1, which cancels the loss of your hand; if there is no blackjack you lose the insurance chips. That happens more often than not, so say No for now." : {
+      "comment" : "Introduction: explains the insurance offer"
+    },
     "The dealer stands" : {
       "comment" : "Rules quiz answer"
+    },
+    "The default ramp is a common teaching example, not a rule: the right ramp depends on your bankroll and how much risk you take. This app only trains the habit and never deals with money." : {
+      "comment" : "Bet ramp footer"
     },
     "The hidden card" : {
       "comment" : "Exam result: the hidden card's group was wrong\nThe deck countdown's hidden card question"
@@ -6033,6 +6911,15 @@
     },
     "The right play is %@" : {
       "comment" : "Feedback panel title, e.g. 'The right play is Double'"
+    },
+    "The running count so far is %@. Keep counting every card from here." : {
+      "comment" : "Casino table: the count when the user sits down, e.g. 'The running count so far is +3. …'"
+    },
+    "The running count was %@." : {
+      "comment" : "Casino table feedback after a running count check, e.g. 'The running count was +4.'"
+    },
+    "The true count is %@" : {
+      "comment" : "True count feedback, e.g. 'The true count is +2'"
     },
     "Then count the cards" : {
       "comment" : "Onboarding title: card counting"
@@ -6074,9 +6961,29 @@
       "comment" : "Drill description"
     },
     "Train with the screen locked: cards read aloud, count checks and strategy questions. Coming in a later version." : {},
-    "Try again" : {
-      "comment" : "Exam result: back to the exam start screen"
+    "Tray" : {
+      "comment" : "Label under the small discard tray on the casino table"
     },
+    "True count" : {
+      "comment" : "Board badge label in the deviations drill\nBoard label in the chapter 3 drills\nCount to bet step\nDrill name"
+    },
+    "True count %@" : {
+      "comment" : "A betting mistake in the summary, e.g. 'True count +3'\nBet ramp row, e.g. 'True count +3'"
+    },
+    "True count %@ or less" : {
+      "comment" : "Bet ramp row, e.g. 'True count +1 or less'"
+    },
+    "True count %@ or more" : {
+      "comment" : "Bet ramp row, e.g. 'True count +5 or more'"
+    },
+    "True count checks" : {
+      "comment" : "Casino table: one kind of answer"
+    },
+    "Try again" : {
+      "comment" : "Casino table replay: answer the same situation again\nExam result: back to the exam start screen"
+    },
+    "Unlock every chapter" : {},
+    "Unlocking chapters lets you try their lessons, drills and exams before passing the exams before them. Your progress stays as it is." : {},
     "Version" : {},
     "Voice" : {},
     "Well done." : {
@@ -6088,8 +6995,14 @@
     "What to improve" : {
       "comment" : "Exam result section title"
     },
+    "What's the running count now?" : {
+      "comment" : "Count to bet: running count step"
+    },
     "What's the running count?" : {
       "comment" : "Count check sheet title"
+    },
+    "What's the true count?" : {
+      "comment" : "Casino table count check title\nTrue count drill question"
     },
     "Where do you start?" : {
       "comment" : "Onboarding title: the level question"
@@ -6100,8 +7013,9 @@
     "Which of these can you do now?" : {
       "comment" : "Rules quiz question about allowed actions"
     },
+    "Win" : {},
     "Win %@" : {
-      "comment" : "Rules quiz answer: the player wins, e.g. 'Win 15'"
+      "comment" : "Rules quiz answer: the player wins, e.g. 'Win 15'\nTable result of a hand, e.g. 'Win +2'"
     },
     "With the Hi-Lo system you keep a running count of the cards you have seen, so you know when the deck turns in your favor." : {
       "comment" : "Onboarding text: card counting"
@@ -6109,8 +7023,17 @@
     "Wrong" : {
       "comment" : "VoiceOver value of the tapped choice when it was wrong"
     },
+    "Wrong bets" : {
+      "comment" : "Casino table summary row"
+    },
+    "Wrong plays" : {
+      "comment" : "Casino table summary row"
+    },
     "You" : {
       "comment" : "Board zone label under the player's cards\nSession summary: label before the user's play"
+    },
+    "You bet %@" : {
+      "comment" : "Betting feedback, e.g. 'You bet 2 units'\nCasino table feedback, e.g. 'You bet 2 units'"
     },
     "You bet %@. What do you win or lose?" : {
       "comment" : "Rules quiz question about a finished round, e.g. 'You bet 10. What do you win or lose?'"
@@ -6118,11 +7041,17 @@
     "You chose %@" : {
       "comment" : "Deck countdown: the group the user chose, e.g. 'You chose High'\nFeedback panel, e.g. 'You chose Stand'"
     },
+    "You declined insurance" : {
+      "comment" : "Feedback panel"
+    },
     "You doubled" : {
       "comment" : "Rules quiz: the player doubled this hand"
     },
+    "You join a table mid-shoe" : {
+      "comment" : "Casino table: panel before the first round"
+    },
     "You said %@" : {
-      "comment" : "Card values feedback, e.g. 'You said +1'\nCount check: the user's wrong count, e.g. 'You said +1'\nCount feedback, e.g. 'You said +3'\nDecks feedback, e.g. 'You said 3 decks'"
+      "comment" : "Card values feedback, e.g. 'You said +1'\nCasino table feedback, e.g. 'You said +3'\nCount check: the user's wrong count, e.g. 'You said +1'\nCount feedback, e.g. 'You said +3'\nDecks feedback, e.g. 'You said 3 decks'"
     },
     "You said %@, right: %@" : {
       "comment" : "Session summary: a wrong answer in words",
@@ -6149,13 +7078,75 @@
     "You surrendered" : {
       "comment" : "Rules quiz: the player surrendered this hand"
     },
+    "You took insurance" : {
+      "comment" : "Feedback panel"
+    },
+    "You win %@" : {
+      "comment" : "VoiceOver: the chips won in a round"
+    },
     "Your accuracy, answer times and strategy mistakes will appear here after your first session." : {},
     "Your answer, not right" : {},
     "Your answers still count for mastery, but your level does not change." : {
       "comment" : "Practice settings: explains a fixed level"
     },
-    "≤%@" : {
-      "comment" : "Bet ramp table: this true count or less, e.g. '≤+1'"
+    "Your bet: %@" : {
+      "comment" : "VoiceOver: the bet so far"
+    },
+    "Your decks" : {
+      "comment" : "Count to bet: the user's own decks remaining"
+    },
+    "Your hand" : {},
+    "Your hand on the left, the dealer's card on top. Tap a cell to see why." : {},
+    "Your hand: %@" : {
+      "comment" : "VoiceOver: the user's hand, e.g. 'Your hand: Ten, Six'"
+    },
+    "Your hand: %@, %@" : {
+      "comment" : "VoiceOver: the user's hand and its result, e.g. 'Your hand: Ten, Nine, Win +1'\nVoiceOver: the user's hand and total, e.g. 'Your hand: Ten, Six, Hard 16'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Your hand: %1$@, %2$@"
+          }
+        }
+      }
+    },
+    "Your play" : {
+      "comment" : "Casino table prompt on the user's turn"
+    },
+    "Your ramp at %@: %@" : {
+      "comment" : "True count calculation, third line, e.g. 'Your ramp at +2: 2 units'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Your ramp at %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "Your running count" : {
+      "comment" : "Count to bet: the user's own running count"
+    },
+    "Your table doesn't allow %@ here, so %@ instead." : {
+      "comment" : "Chart cell detail, e.g. 'Your table doesn't allow surrender here, so hit instead.'",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Your table doesn't allow %1$@ here, so %2$@ instead."
+          }
+        }
+      }
+    },
+    "Your table has no double after split, so %@ instead." : {
+      "comment" : "Chart cell detail, e.g. 'Your table has no double after split, so hit instead.'"
+    },
+    "Your table: %@." : {
+      "comment" : "Under the strategy chart, e.g. 'Your table: 6 decks, dealer stands on soft 17, …'"
+    },
+    "Your true count" : {
+      "comment" : "Count to bet: the user's own true count"
     }
   },
   "version" : "1.0"

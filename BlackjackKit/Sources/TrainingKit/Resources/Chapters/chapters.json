@@ -1,13 +1,19 @@
 {
   "chapters": [
     {
+      "id": "the-game",
+      "number": 0,
+      "title": "chapter.the-game.title",
+      "available": true,
+      "introduction": true
+    },
+    {
       "id": "basic-strategy",
       "number": 1,
       "title": "chapter.basic-strategy.title",
       "available": true,
-      "drills": ["rulesQuiz", "strategyFlashcards"],
+      "drills": ["strategyFlashcards"],
       "milestones": [
-        { "id": "rules", "title": "milestone.basic-strategy.rules", "kind": "level", "drill": "rulesQuiz", "level": 4 },
         { "id": "hard", "title": "milestone.basic-strategy.hard", "kind": "mastery", "category": "hard", "share": 0.9 },
         { "id": "soft", "title": "milestone.basic-strategy.soft", "kind": "mastery", "category": "soft", "share": 0.9 },
         { "id": "pairs", "title": "milestone.basic-strategy.pairs", "kind": "mastery", "category": "pairs", "share": 0.9 },

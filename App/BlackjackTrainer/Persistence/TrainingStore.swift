@@ -91,6 +91,34 @@ final class TrainingStore {
         progress = newProgress
     }
 
+    /// Remembers that the user played a guided round to its end; with every round of its chapter played, the
+    /// introduction is passed (D23).
+    func markScenarioPlayed(_ scenario: IntroScenario, date: Date = .now) throws {
+        guard let library = try? IntroLibrary.builtIn() else { return }
+        var newProgress = progress
+        newProgress.complete(scenario, in: library, at: date)
+        try save(newProgress)
+    }
+
+    /// Passes the introduction without playing it, for a player who knows the game.
+    func skipIntroduction(_ chapter: String, date: Date = .now) throws {
+        var newProgress = progress
+        newProgress.skipIntroduction(chapter, at: date)
+        try save(newProgress)
+    }
+
+    private func save(_ newProgress: LearnerProgress) throws {
+        guard newProgress != progress else { return }
+        do {
+            try saveState(progress: newProgress, adaptiveStates: adaptiveStates)
+            try context.save()
+        } catch {
+            context.rollback()
+            throw error
+        }
+        progress = newProgress
+    }
+
     /// The latest `limit` answers of these drills, oldest first: what `Curriculum.needsReview` and
     /// `Curriculum.status` need for a chapter (pass `Curriculum.reviewWindow`).
     func answers(for drills: Set<DrillKind>, limit: Int) throws -> [AnswerRecord] {

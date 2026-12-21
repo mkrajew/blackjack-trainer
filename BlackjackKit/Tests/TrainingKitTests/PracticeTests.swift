@@ -176,7 +176,7 @@ struct PracticeTests {
 
     @Test("Practice offers the drills of unlocked chapters only")
     func practiceChapters() {
-        var progress = LearnerProgress()
+        var progress = LearnerProgress(passedExams: ["the-game": .now])
         #expect(Self.curriculum.practiceChapters(progress: progress).map(\.id) == ["basic-strategy"])
         progress.passedExams["basic-strategy"] = .now
         #expect(

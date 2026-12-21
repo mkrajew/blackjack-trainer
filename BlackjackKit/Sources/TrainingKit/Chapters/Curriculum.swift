@@ -1,11 +1,11 @@
 import BlackjackCore
 import Foundation
 
-/// The five chapters, validated on load, and what the user's results mean for them: milestones, unlocking,
+/// The chapters (the introduction and the five of the path), validated on load, and what the user's results mean for them: milestones, unlocking,
 /// test-out and "needs review" (D18 E1–E8).
 public struct Curriculum: Hashable, Sendable {
     public enum ValidationError: Error, Hashable, Sendable {
-        /// Chapters must be numbered 1, 2, 3, … in file order.
+        /// Chapters must be numbered in file order, from 0 (an introduction first) or from 1.
         case chapterOrder
         case duplicateID(String)
         /// An available chapter without drills.
@@ -74,6 +74,16 @@ public struct Curriculum: Hashable, Sendable {
         chapters.first { $0.id == id }
     }
 
+    /// Whether the chapter is done: its exam is passed. The introduction is also done once any later chapter's exam
+    /// is passed, so a player who tested out of the basics, or started before it existed, is never sent back (D23).
+    public func isPassed(_ chapter: Chapter, progress: LearnerProgress) -> Bool {
+        if progress.passedExams[chapter.id] != nil { return true }
+        guard chapter.isIntroduction, let index = chapters.firstIndex(where: { $0.id == chapter.id }) else {
+            return false
+        }
+        return chapters[(index + 1)...].contains { progress.passedExams[$0.id] != nil }
+    }
+
     // MARK: - Progress
 
     /// Whether the user has reached a milestone. `situations` and `deviations` are the strategy and deviation
@@ -110,9 +120,10 @@ public struct Curriculum: Hashable, Sendable {
         return Double(reached) / Double(chapter.milestones.count)
     }
 
-    /// Chapter 1 is open from the start; passing a chapter's exam opens the next one (D18 E6).
+    /// The first chapter is open from the start; passing a chapter's exam opens the next one (D18 E6).
     public func isUnlocked(_ chapter: Chapter, progress: LearnerProgress) -> Bool {
-        chapter.number == 1 || progress.passedExams[chapters[chapter.number - 2].id] != nil
+        guard let index = chapters.firstIndex(where: { $0.id == chapter.id }) else { return false }
+        return index == 0 || isPassed(chapters[index - 1], progress: progress)
     }
 
     public func status(
@@ -123,15 +134,17 @@ public struct Curriculum: Hashable, Sendable {
     ) -> Status {
         guard chapter.isAvailable else { return .comingLater }
         guard isUnlocked(chapter, progress: progress) else { return .locked }
-        guard progress.passedExams[chapter.id] != nil else { return .open }
+        guard isPassed(chapter, progress: progress) else { return .open }
         return needsReview(chapter, progress: progress, records: records, now: now) ? .needsReview : .passed
     }
 
     /// The exam behind "Take the test to skip" on a locked chapter: the exam of the open chapter before it, if
     /// that chapter has one (D18 E6).
     public func examToSkip(to chapter: Chapter, progress: LearnerProgress) -> Chapter? {
-        guard chapter.isAvailable, !isUnlocked(chapter, progress: progress) else { return nil }
-        let previous = chapters[chapter.number - 2]
+        guard chapter.isAvailable, !isUnlocked(chapter, progress: progress),
+            let index = chapters.firstIndex(where: { $0.id == chapter.id })
+        else { return nil }
+        let previous = chapters[index - 1]
         guard isUnlocked(previous, progress: progress), previous.exam != nil else { return nil }
         return previous
     }
@@ -140,7 +153,7 @@ public struct Curriculum: Hashable, Sendable {
     /// practice since), or when fewer than ``reviewAccuracy`` of its last ``reviewWindow`` answers were right
     /// (D18 E7). `records` may hold every drill's answers; only the chapter's drills count.
     public func needsReview(_ chapter: Chapter, progress: LearnerProgress, records: [AnswerRecord], now: Date) -> Bool {
-        guard let passed = progress.passedExams[chapter.id] else { return false }
+        guard !chapter.isIntroduction, let passed = progress.passedExams[chapter.id] else { return false }
         let own = records.filter { chapter.drills.contains($0.drill) }.sorted { $0.date < $1.date }
         let lastPractice = max(passed, own.last?.date ?? passed)
         if now.timeIntervalSince(lastPractice) >= Self.reviewAfter { return true }
@@ -152,11 +165,16 @@ public struct Curriculum: Hashable, Sendable {
     // MARK: - Validation
 
     private static func validate(_ chapters: [Chapter]) throws(ValidationError) {
-        guard chapters.enumerated().allSatisfy({ $0.offset + 1 == $0.element.number }) else { throw .chapterOrder }
+        let first = chapters.first?.number ?? 1
+        guard first == 0 || first == 1, chapters.enumerated().allSatisfy({ $0.offset + first == $0.element.number })
+        else { throw .chapterOrder }
+        guard chapters.dropFirst().allSatisfy({ !$0.isIntroduction }) else { throw .chapterOrder }
         var ids: Set<String> = []
         for chapter in chapters {
             guard ids.insert(chapter.id).inserted else { throw .duplicateID(chapter.id) }
-            guard !chapter.isAvailable || !chapter.drills.isEmpty else { throw .noDrills(chapter: chapter.id) }
+            guard !chapter.isAvailable || chapter.isIntroduction || !chapter.drills.isEmpty else {
+                throw .noDrills(chapter: chapter.id)
+            }
             var milestoneIDs: Set<String> = []
             for milestone in chapter.milestones {
                 guard milestoneIDs.insert(milestone.id).inserted else {
@@ -176,6 +194,9 @@ public struct Curriculum: Hashable, Sendable {
                 case .level(let drill, let level):
                     try requireLevel(level, of: drill, in: chapter)
                 }
+            }
+            if chapter.isIntroduction && (chapter.exam != nil || !chapter.milestones.isEmpty) {
+                throw .impossibleExam(chapter: chapter.id)
             }
             if let exam = chapter.exam {
                 try requireLevel(exam.level, of: exam.drill, in: chapter)

@@ -96,7 +96,11 @@ struct ChapterRow: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel(
-            Text("Chapter \(chapter.number): \(chapter.localizedTitle)", comment: "VoiceOver label of a chapter row"))
+            chapter.isIntroduction
+                ? Text(chapter.localizedTitle)
+                : Text(
+                    "Chapter \(chapter.number): \(chapter.localizedTitle)", comment: "VoiceOver label of a chapter row")
+        )
     }
 
     @ViewBuilder private var statusLine: some View {
@@ -107,12 +111,25 @@ struct ChapterRow: View {
                 .foregroundStyle(Palette.textTertiary)
         case .locked:
             Label {
-                Text(
-                    "Pass the chapter \(chapter.number - 1) exam to unlock",
-                    comment: "Learn map: a locked chapter, e.g. 'Pass the chapter 1 exam to unlock'")
+                if path.curriculum.chapters.first(where: { $0.number == chapter.number - 1 })?.isIntroduction == true {
+                    Text(
+                        "Finish the introduction to unlock",
+                        comment: "Learn map: chapter 1 is locked until the introduction is done")
+                } else {
+                    Text(
+                        "Pass the chapter \(chapter.number - 1) exam to unlock",
+                        comment: "Learn map: a locked chapter, e.g. 'Pass the chapter 1 exam to unlock'")
+                }
             } icon: {
                 Image(systemName: "lock")
             }
+            .textRole(.footnote)
+            .foregroundStyle(Palette.textSecondary)
+        case .open where chapter.isIntroduction:
+            Text(
+                "\(path.playedRounds(of: chapter)) of \(path.scenarios.scenarios(inChapter: chapter.id).count) rounds played",
+                comment: "Learn map: guided rounds played in the introduction, e.g. '3 of 11 rounds played'"
+            )
             .textRole(.footnote)
             .foregroundStyle(Palette.textSecondary)
         case .open:
@@ -154,6 +171,7 @@ private struct NeedsReviewBadge: View {
 
 /// An expanded chapter: milestone segments and list, lessons, and the exam.
 private struct ChapterDetails: View {
+    @Environment(TrainingStore.self) private var training
     let chapter: Chapter
     let path: LearningPath
     let status: Curriculum.Status
@@ -170,8 +188,42 @@ private struct ChapterDetails: View {
                 segments
                 milestones
             }
+            introRounds
             lessons
             exam
+        }
+    }
+
+    @ViewBuilder private var introRounds: some View {
+        let rounds = path.scenarios.scenarios(inChapter: chapter.id)
+        if chapter.isIntroduction && !rounds.isEmpty {
+            VStack(alignment: .leading, spacing: 0) {
+                Text("Guided rounds", comment: "Learn map: heading above the introduction's rounds")
+                    .textRole(.footnote)
+                    .foregroundStyle(Palette.textSecondary)
+                    .accessibilityAddTraits(.isHeader)
+                ForEach(rounds) { scenario in
+                    Button {
+                        open(.intro(scenario))
+                    } label: {
+                        IntroRoundRow(
+                            scenario: scenario, played: path.progress.completedScenarios.contains(scenario.id))
+                    }
+                    .buttonStyle(.plain)
+                }
+                if status == .open {
+                    Button {
+                        // If saving fails the introduction stays open; the rounds are still there to play.
+                        try? training.skipIntroduction(chapter.id)
+                    } label: {
+                        Text(
+                            "I know how to play: skip", comment: "Learn map: passes the introduction without playing it"
+                        )
+                    }
+                    .buttonStyle(.textLink)
+                    .frame(minHeight: HitTarget.minimum)
+                }
+            }
         }
     }
 
@@ -224,10 +276,23 @@ private struct ChapterDetails: View {
         let lessons = path.lessons.lessons(inChapter: chapter.id)
         if !lessons.isEmpty {
             VStack(alignment: .leading, spacing: 0) {
-                Text("Lessons", comment: "Learn map: heading above a chapter's lessons")
+                if chapter.isIntroduction {
+                    Text("Rulebook", comment: "Learn map: heading above the introduction's reference lessons")
+                        .textRole(.footnote)
+                        .foregroundStyle(Palette.textSecondary)
+                        .accessibilityAddTraits(.isHeader)
+                    Text(
+                        "Optional. Read the rules again whenever you want, now or later.",
+                        comment: "Learn map: under the Rulebook heading"
+                    )
                     .textRole(.footnote)
-                    .foregroundStyle(Palette.textSecondary)
-                    .accessibilityAddTraits(.isHeader)
+                    .foregroundStyle(Palette.textTertiary)
+                } else {
+                    Text("Lessons", comment: "Learn map: heading above a chapter's lessons")
+                        .textRole(.footnote)
+                        .foregroundStyle(Palette.textSecondary)
+                        .accessibilityAddTraits(.isHeader)
+                }
                 ForEach(lessons) { lesson in
                     Button {
                         open(.lesson(lesson))
@@ -271,6 +336,36 @@ private struct ChapterDetails: View {
         return String(
             localized: "Know this already? Pass the exam to skip ahead.",
             comment: "Learn map, under the exam button: test-out")
+    }
+}
+
+private struct IntroRoundRow: View {
+    let scenario: IntroScenario
+    let played: Bool
+
+    var body: some View {
+        HStack(spacing: Spacing.s) {
+            Image(systemName: played ? "checkmark.circle.fill" : "play.circle")
+                .foregroundStyle(played ? Palette.accent : Palette.textSecondary)
+                .frame(width: 24)
+                .accessibilityHidden(true)
+            Text(scenario.localizedTitle)
+                .textRole(.body)
+                .foregroundStyle(Palette.textPrimary)
+                .multilineTextAlignment(.leading)
+            Spacer(minLength: 0)
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(Palette.textTertiary)
+                .accessibilityHidden(true)
+        }
+        .frame(minHeight: HitTarget.minimum)
+        .contentShape(.rect)
+        .accessibilityElement(children: .combine)
+        .accessibilityValue(
+            played
+                ? Text("Played", comment: "VoiceOver value of a guided round played to the end")
+                : Text("Not played yet", comment: "VoiceOver value of a guided round not played yet"))
     }
 }
 

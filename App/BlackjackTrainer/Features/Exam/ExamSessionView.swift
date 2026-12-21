@@ -240,22 +240,22 @@ extension LiveDrill {
 }
 
 #Preview("Chapter 1 exam") {
-    ExamSessionView(chapter: try! Curriculum.builtIn().chapters[0])
+    ExamSessionView(chapter: try! Curriculum.builtIn().chapters[1])
         .previewEnvironment()
 }
 
 #Preview("Chapter 3 exam") {
-    ExamSessionView(chapter: try! Curriculum.builtIn().chapters[2])
+    ExamSessionView(chapter: try! Curriculum.builtIn().chapters[3])
         .previewEnvironment()
 }
 
 #Preview("Chapter 5 exam") {
-    ExamSessionView(chapter: try! Curriculum.builtIn().chapters[4])
+    ExamSessionView(chapter: try! Curriculum.builtIn().chapters[5])
         .previewEnvironment()
 }
 
 #Preview("Chapter 2 exam, dark") {
-    ExamSessionView(chapter: try! Curriculum.builtIn().chapters[1])
+    ExamSessionView(chapter: try! Curriculum.builtIn().chapters[2])
         .previewEnvironment()
         .preferredColorScheme(.dark)
 }
