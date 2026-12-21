@@ -1844,7 +1844,7 @@
       "comment" : "Deck countdown: how long the user took, e.g. 'In 28.4 s'"
     },
     "Insurance" : {
-      "comment" : "Casino table: one kind of answer\nThe insurance decision, in a list of mistakes"
+      "comment" : "Casino table: one kind of answer\nThe insurance decision, in a list of mistakes\nTable: label beside the chips of the insurance bet"
     },
     "Insurance at TC %@" : {
       "comment" : "A deviation mistake in the summary"
@@ -2174,7 +2174,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The dealer shows an ace and may have a blackjack with a 10-value card face down. **Insurance** is a side bet of half your bet that pays 2 to 1 if the dealer has a blackjack. On average it loses money, so skip it. Take it here to see how it works, or not."
+            "value" : "The dealer shows an ace and may have a blackjack with a 10-value card face down. **Insurance** is a side bet of half your bet (1 more chip) that pays 2 to 1 if the dealer has a blackjack. On average it loses money, so skip it. Take it here to see how it works, or not."
           }
         }
       }
@@ -5768,6 +5768,7 @@
     "Longest streak" : {
       "comment" : "Stats tab stat: most days in a row ever"
     },
+    "Lose" : {},
     "Lose %@" : {
       "comment" : "Rules quiz answer: the player loses, e.g. 'Lose 10'"
     },
@@ -6308,6 +6309,7 @@
     "Replay" : {
       "comment" : "Session summary: plays a casino table mistake again\nTitle of the casino table mistake replay"
     },
+    "Reset" : {},
     "Reset progress" : {},
     "Reset progress?" : {},
     "Restore default" : {},
@@ -6630,7 +6632,7 @@
     "The dealer hits" : {
       "comment" : "Rules quiz answer"
     },
-    "The dealer shows an ace. Insurance is a side bet, for half your bet, that the dealer has a blackjack. It loses more often than it wins, so say No for now." : {
+    "The dealer shows an ace. Insurance is a side bet, for half your bet (you put down more chips), that the dealer has a blackjack. It loses more often than it wins, so say No for now." : {
       "comment" : "Introduction: explains the insurance offer"
     },
     "The dealer stands" : {
@@ -6755,6 +6757,7 @@
     "Which of these can you do now?" : {
       "comment" : "Rules quiz question about allowed actions"
     },
+    "Win" : {},
     "Win %@" : {
       "comment" : "Rules quiz answer: the player wins, e.g. 'Win 15'\nTable result of a hand, e.g. 'Win +2'"
     },

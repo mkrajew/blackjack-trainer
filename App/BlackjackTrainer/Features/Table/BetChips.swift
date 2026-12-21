@@ -101,6 +101,14 @@ struct HandBetChips: View {
     private var groups: [Int] { isDoubled ? [bet, bet] : [bet] }
     private var wager: Int { groups.reduce(0, +) }
     private var isLoss: Bool { (net ?? 0) < 0 }
+    /// Units the dealer takes: all of them, or half after a surrender.
+    private var lostUnits: Int { net.map { $0 < 0 ? Int((-$0).rounded(.up)) : 0 } ?? 0 }
+    /// What the number beside the pile says: the bet, the doubled bet once the stacks join, what is left once the
+    /// dealer has taken some.
+    private var shownUnits: Int {
+        if swept { return max(wager - lostUnits, 0) }
+        return merged ? wager : bet
+    }
     private var step: CGFloat { size * 0.18 }
 
     private var placed: [Placed] {
@@ -123,18 +131,19 @@ struct HandBetChips: View {
     var body: some View {
         HStack(spacing: Spacing.xs) {
             pile
-            Text(merged ? wager : bet, format: .number)
+            Text(shownUnits, format: .number)
                 .textRole(.footnote)
                 .monospacedDigit()
                 .foregroundStyle(Palette.onBoard)
                 .contentTransition(.numericText())
+                .opacity(shownUnits == 0 ? 0 : 1)
             if let net, net > 0 {
                 Image(systemName: "plus")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Palette.onBoardSecondary)
                     .accessibilityHidden(true)
                 ChipStack(units: Int(net.rounded(.down)), isWin: true, size: size)
-                    .transition(.move(edge: .top).combined(.opacity))
+                    .transition(.move(edge: .top).combined(with: .opacity))
             }
         }
         .offset(y: entered ? 0 : 36)
@@ -142,6 +151,7 @@ struct HandBetChips: View {
         .animation(Motion.animation(Motion.standard, reduceMotion: reduceMotion), value: isDoubled)
         .animation(Motion.animation(Motion.standard, reduceMotion: reduceMotion), value: merged)
         .animation(Motion.animation(Motion.standard, reduceMotion: reduceMotion), value: net)
+        .animation(Motion.animation(Motion.standard, reduceMotion: reduceMotion), value: shownUnits)
         .onAppear { withAnimation(Motion.animation(Motion.standard, reduceMotion: reduceMotion)) { entered = true } }
         .onChange(of: isDoubled) { _, doubled in
             guard doubled else { return }
@@ -177,7 +187,7 @@ struct HandBetChips: View {
                             - (isTaken && swept && !reduceMotion ? 340 : 0)
                     )
                     .opacity(isTaken && swept ? 0 : 1)
-                    .transition(.move(edge: .bottom).combined(.opacity))
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
         .frame(

@@ -37,12 +37,21 @@ public struct TableSnapshot: Hashable, Sendable {
         public var bet: Int
         public var isUser: Bool
         public var tookInsurance: Bool
+        /// The insurance bet in units, 0 when declined (half the bet).
+        public var insuranceBet: Double
+        /// Units the insurance won (2 to 1) or lost, once settled.
+        public var insuranceNet: Double?
 
-        public init(hands: [SeatHand], bet: Int, isUser: Bool = false, tookInsurance: Bool = false) {
+        public init(
+            hands: [SeatHand], bet: Int, isUser: Bool = false, tookInsurance: Bool = false, insuranceBet: Double = 0,
+            insuranceNet: Double? = nil
+        ) {
             self.hands = hands
             self.bet = bet
             self.isUser = isUser
             self.tookInsurance = tookInsurance
+            self.insuranceBet = insuranceBet
+            self.insuranceNet = insuranceNet
         }
 
         /// Everything the spot won or lost, once settled.

@@ -211,6 +211,9 @@ private struct UserSpotView: View {
                 }
             }
             .frame(minHeight: 66 * 1.4 + 8)
+            if showsChips && seat.insuranceBet > 0 {
+                insurance
+            }
             HStack(spacing: Spacing.xs) {
                 BoardZoneLabel(Text("You", comment: "Board zone label under the player's cards"))
                 if seat.bet > 0 && !showsChips {
@@ -231,6 +234,20 @@ private struct UserSpotView: View {
                 }
             }
         }
+    }
+
+    /// The insurance bet: half the bet, put down next to the hands; paid 2 to 1 if the dealer has a blackjack, taken
+    /// by the dealer if not.
+    private var insurance: some View {
+        HStack(spacing: Spacing.s) {
+            Text("Insurance", comment: "Table: label beside the chips of the insurance bet")
+                .textRole(.footnote)
+                .foregroundStyle(Palette.onBoardSecondary)
+            HandBetChips(
+                bet: Int(seat.insuranceBet.rounded(.up)), isDoubled: false,
+                net: isSettled ? seat.insuranceNet : nil)
+        }
+        .transition(.move(edge: .bottom).combined(.opacity))
     }
 
     private func handView(_ hand: TableSnapshot.SeatHand) -> some View {

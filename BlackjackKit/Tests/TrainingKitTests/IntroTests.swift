@@ -239,6 +239,9 @@ struct IntroTests {
                 }
             }
             #expect(final?.dealerHand.isBlackjack == true)
+            // The side bet is half the bet, paid 2 to 1 on a dealer blackjack.
+            #expect(final?.userSeat?.insuranceBet == (takes ? 1 : 0))
+            #expect(final?.userSeat?.insuranceNet == (takes ? 2 : nil))
             return (final?.userSeat?.hands.first?.net, asked)
         }
         let declined = try play(takes: false)

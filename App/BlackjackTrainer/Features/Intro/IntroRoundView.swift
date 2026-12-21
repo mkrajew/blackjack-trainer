@@ -123,7 +123,7 @@ struct IntroRoundView: View {
     }
 
     private var insuranceText: LocalizedStringKey {
-        "The dealer shows an ace. Insurance is a side bet, for half your bet, that the dealer has a blackjack. It loses more often than it wins, so say No for now."
+        "The dealer shows an ace. Insurance is a side bet, for half your bet (you put down more chips), that the dealer has a blackjack. It loses more often than it wins, so say No for now."
     }
 
     private var overText: LocalizedStringKey {

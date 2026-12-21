@@ -347,7 +347,9 @@ public struct TableGame: Sendable {
                 },
                 bet: Int(spot.bet),
                 isUser: spotIndex == userSpot,
-                tookInsurance: spot.insurance > 0
+                tookInsurance: spot.insurance > 0,
+                insuranceBet: spot.insurance,
+                insuranceNet: settled ? spot.insuranceNet : nil
             )
         }
         let shown = min(dealerCards, round.dealer.cards.count)
